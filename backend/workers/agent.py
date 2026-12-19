@@ -1,0 +1,26 @@
+import asyncio
+import os
+from uuid import UUID
+
+from celery import Celery
+
+from app.runtime import execute
+
+celery = Celery("origins", broker=os.getenv("BROKER_URL", "amqp://origins:local@localhost:55672//"))
+celery.conf.update(
+    task_default_queue="agent",
+    task_acks_late=True,
+    worker_prefetch_multiplier=1,
+    broker_transport_options={"confirm_publish": True},
+    task_ignore_result=True,
+    task_publish_retry=False,
+    broker_connection_timeout=4,
+    accept_content=["json"],
+    task_serializer="json",
+    worker_hijack_root_logger=False,
+)
+
+
+@celery.task(name="origins.answer")
+def answer(rid):
+    asyncio.run(execute(UUID(rid)))

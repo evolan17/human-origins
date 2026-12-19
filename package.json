@@ -1,0 +1,31 @@
+{
+  "name": "human-origins",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "docker compose up --build -d --wait",
+    "seed": "docker compose exec -T api python -m app.seed",
+    "migrate": "docker compose exec -T api alembic upgrade head",
+    "admin": "docker compose exec api python -m app.bootstrap",
+    "acceptance": "node infra/acceptance.mjs",
+    "smoke": "docker compose exec -T agent-worker python -m app.smoke",
+    "stop": "docker compose down",
+    "build": "pnpm -r run build",
+    "lint": "eslint apps packages --max-warnings 0",
+    "check": "pnpm -r run check",
+    "test": "vitest run packages",
+    "e2e": "playwright test",
+    "generate": "pnpm --filter @origins/api exec openapi-typescript ../../contracts/openapi.json -o schema.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.x",
+    "@types/react": "19.x",
+    "@types/react-dom": "19.x",
+    "typescript": "6.0.x",
+    "@playwright/test": "1.60.x",
+    "vitest": "4.1.x",
+    "eslint": "10.x",
+    "typescript-eslint": "8.x",
+    "prettier": "3.8.x"
+  }
+}

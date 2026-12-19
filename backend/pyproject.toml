@@ -1,0 +1,22 @@
+[project]
+name = "human-origins"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+ "fastapi>=0.135,<1", "uvicorn[standard]>=0.41,<1",
+ "sqlalchemy>=2.0.48,<2.1","psycopg[binary]>=3.3,<4",
+ "alembic>=1.18,<2","pydantic[email]>=2.12,<3","argon2-cffi>=25,<26",
+ "celery>=5.6,<6","redis>=7,<8","httpx>=0.28,<0.29","websockets>=16,<17"
+]
+
+[dependency-groups]
+dev = ["pytest>=9,<10","ruff>=0.15,<1","jsonschema>=4.25,<5"]
+
+[tool.ruff]
+line-length = 105
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

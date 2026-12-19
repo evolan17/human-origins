@@ -1,0 +1,138 @@
+$ playwright test "chat"
+
+Running 3 tests using 1 worker
+
+
+[1A[2K(node:46712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+
+[1A[2K(node:46712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1A[2K[1/3] e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 1280
+[1A[2K  1) e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 1280 ───────────────────────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('.history .row')
+    Expected: [32m2[39m
+    Received: [31m3[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 5000ms[22m
+    [2m  - waiting for locator('.history .row')[22m
+    [2m    - locator resolved to 1 element[22m
+    [2m    - unexpected value "1"[22m
+    [2m    13 × locator resolved to 3 elements[22m
+    [2m       - unexpected value "3"[22m
+
+
+      46 |  await expect(page.locator('.user')).toHaveCount(0)
+      47 |  await page.goto('/me')
+    > 48 |  await expect(page.locator('.history .row')).toHaveCount(2)
+         |                                              ^
+      49 |  await page.getByText('退出登录').click()
+      50 |  await page.waitForURL('**/')
+      51 |  await login(page,email,password)
+        at D:\project\human-origins\e2e\chat.spec.ts:48:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\chat-阶段对话和重新登录-1280\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\chat-阶段对话和重新登录-1280\error-context.md
+
+
+
+
+[1A[2K(node:45488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K(node:45488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2/3] e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 768
+[1A[2K  2) e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 768 ────────────────────────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('.history .row')
+    Expected: [32m2[39m
+    Received: [31m3[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 5000ms[22m
+    [2m  - waiting for locator('.history .row')[22m
+    [2m    - locator resolved to 1 element[22m
+    [2m    - unexpected value "1"[22m
+    [2m    13 × locator resolved to 3 elements[22m
+    [2m       - unexpected value "3"[22m
+
+
+      46 |  await expect(page.locator('.user')).toHaveCount(0)
+      47 |  await page.goto('/me')
+    > 48 |  await expect(page.locator('.history .row')).toHaveCount(2)
+         |                                              ^
+      49 |  await page.getByText('退出登录').click()
+      50 |  await page.waitForURL('**/')
+      51 |  await login(page,email,password)
+        at D:\project\human-origins\e2e\chat.spec.ts:48:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\chat-阶段对话和重新登录-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\chat-阶段对话和重新登录-768\error-context.md
+
+
+
+[1A[2K(node:32404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:32404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[3/3] e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 360
+[1A[2K  3) e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 360 ────────────────────────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('.history .row')
+    Expected: [32m2[39m
+    Received: [31m3[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 5000ms[22m
+    [2m  - waiting for locator('.history .row')[22m
+    [2m    - locator resolved to 0 elements[22m
+    [2m    - unexpected value "0"[22m
+    [2m    13 × locator resolved to 3 elements[22m
+    [2m       - unexpected value "3"[22m
+
+
+      46 |  await expect(page.locator('.user')).toHaveCount(0)
+      47 |  await page.goto('/me')
+    > 48 |  await expect(page.locator('.history .row')).toHaveCount(2)
+         |                                              ^
+      49 |  await page.getByText('退出登录').click()
+      50 |  await page.waitForURL('**/')
+      51 |  await login(page,email,password)
+        at D:\project\human-origins\e2e\chat.spec.ts:48:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\chat-阶段对话和重新登录-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\chat-阶段对话和重新登录-360\error-context.md
+
+
+[1A[2K  3 failed
+    e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 1280 ────────────────────────────────────────────────────────
+    e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 768 ─────────────────────────────────────────────────────────
+    e2e\chat.spec.ts:12:40 › 阶段对话和重新登录 360 ─────────────────────────────────────────────────────────
+[ELIFECYCLE] Command failed with exit code 1.

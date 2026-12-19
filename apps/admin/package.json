@@ -1,0 +1,17 @@
+{
+  "name": "admin",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.x",
+    "react-dom": "19.2.x",
+    "@origins/api": "workspace:*",
+    "antd": "6.x",
+    "react-router-dom": "7.x",
+    "vite": "8.0.x",
+    "@vitejs/plugin-react": "6.x"
+  }
+}

@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+packages/api-client/schema.ts
+packages/realtime/events.ts
+apps/web/next-env.d.ts
+**/.next
+**/dist
+**/node_modules

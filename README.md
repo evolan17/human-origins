@@ -1,1 +1,104 @@
 # human-origins
+
+人间来处　·　与过去的人相遇，理解今天的世界。
+
+本地 MVP 收录苏轼、李清照、毕昇和一个印刷专题。所有浏览数据由 PostgreSQL 提供。对话中的「人物模拟」是 AI 创作，事实与引文可回查原文。界面插画为艺术想象。
+
+## 本地启动
+
+使用 Linux 容器模式的 Docker Desktop 或 Docker Engine 和 Compose v2.24.4 及以上版本。根目录运行以下 PowerShell 命令。首次构建需要联网，已有 `.env` 时保留原文件。
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose config --quiet
+docker compose up --build -d --wait
+docker compose ps
+```
+
+浏览器请使用 [首页](http://localhost:8080/)、[人物馆](http://localhost:8080/people)、[印刷专题](http://localhost:8080/origins/printing)、[编研台](http://localhost:8080/admin/)。[就绪检查](http://localhost:8080/api/v1/health/ready) 和 [OpenAPI](http://localhost:8080/api/v1/openapi.json) 走同一网关。默认 Origin 是 `http://localhost:8080`，改用 IP 或其他域名时要同步修改 APP_ORIGIN 并重建服务。
+
+Nginx 只绑定 127.0.0.1。管理端编译后由 Nginx 直接托管。Web、API、agent-worker、outbox-relay、PostgreSQL、RabbitMQ 和 Redis 在 Compose 内网通信。示例数据库与队列口令只供本机开发。生产环境需自行部署 TLS、设置 APP_ENV=production、匹配的 HTTPS Origin 和独立强口令。连接串中的用户名和口令使用 URL 安全字符。不要将 .env、会话信息、完整 Compose 展开配置或密钥提交到仓库。
+
+### 创建管理员
+
+```powershell
+docker compose exec api python -m app.bootstrap
+```
+
+交互输入一个未注册的邮箱和 10–128 位密码。公开注册只能创建普通用户，命令也不会提升已有账号。自动化环境可从秘密管理器设置宿主进程的 ADMIN_EMAIL 和 ADMIN_PASSWORD，然后执行 `docker compose exec -T -e ADMIN_EMAIL -e ADMIN_PASSWORD api python -m app.bootstrap`。默认 Compose 不会把这两个变量注入常驻服务。
+
+登录编研台，先在「史料库」录入已核对的文献、授权和原文片段。修订生成独立版本。再到「人物与证据」新增或编修人物，设定年份或事件阶段。在「新增主张」中关联支持或反驳片段、填时间轴和检索词。可供人物表达的内容还需填写经审核的可知表述与完整的事件及可知年份区间，或与阶段一致的事件标识。「预览与发布」审核后生效。修改主张或原文时请人工复核简传、关键词、时间和专题关系。撤回文献会立即隔离依赖它的公开版本和历史回复，重新发布前需修正相关证据。
+
+### 模型与对话
+
+在根目录 .env 设置以下变量。无密钥时仍可注册、管理资料、浏览和创建会话，发送问题会明确提示模型未配置。
+
+| 服务端变量 | 配置 |
+| --- | --- |
+| LLM_PROVIDER | `openai-compatible`，本轮仅实现此协议 |
+| LLM_BASE_URL | 供应商的 API 根地址，默认 `https://api.openai.com/v1`，程序会拼接 `/chat/completions` |
+| LLM_API_KEY | 供应商发放的密钥，只注入 worker |
+| LLM_MODEL | 所选供应商支持的确切模型名称，无内置默认模型 |
+| LLM_TIMEOUT_SECONDS | 每次运行总超时，默认 60 秒 |
+| LLM_MAX_OUTPUT_TOKENS | 两次尝试合计的最大输出预算，默认 1200 |
+
+供应商需支持 Bearer 鉴权、Chat Completions、max_tokens、SSE 流式输出及按提示产生 JSONL。供应商会收到用户问题、最近最多 16 条历史消息与检索证据。使用前应确认资料许可和供应商隐私条款。应用不记录请求正文或模型密钥。
+
+```powershell
+docker compose up -d --wait --force-recreate api agent-worker outbox-relay
+docker compose exec -T agent-worker python -m app.smoke
+```
+
+烟测会在本地注册随机测试账号，通过网关在苏轼 1083 年会话中付费调用两轮，检查运行状态、降级标记和引用，输出 run ID、耗时及块类型。无配置则报告 BLOCKED，退出码非零。不会自动启用测试供应商。人工复核可从档案选阶段进入对话，再从「我的馆藏」恢复或删除记录。
+
+### 数据和停止
+
+API 启动时自动迁移、按 slug 跳过已有档案并导入种子。以下命令也可单独执行。停止命令保留数据库卷。
+
+```powershell
+docker compose exec -T api alembic upgrade head
+docker compose exec -T api alembic check
+docker compose exec -T api python -m app.seed
+docker compose logs --tail 50 api agent-worker outbox-relay
+docker compose down
+```
+
+## 构建和测试
+
+在已启动的本地 Compose 上执行后端检查。pytest 使用临时新库和独立任务队列，退出时只清理本轮临时库。测试供应商在测试进程内监听回环端口，不发起付费调用。
+
+```powershell
+docker compose exec -T api ruff check app workers migrations tests
+docker compose exec -T api ruff format --check app workers migrations tests
+docker compose exec -T api pytest -q
+```
+
+宿主机准备 Node.js 24 和 pnpm 11.25.0。依赖版本分别锁在 pnpm-lock.yaml 和 backend/uv.lock。
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium --only-shell
+pnpm lint
+pnpm check
+pnpm test
+pnpm build
+pnpm acceptance
+```
+
+`pnpm acceptance` 用独立 Compose 项目 origins-qa 和端口 18080 在本地运行完整浏览器验收，临时创建随机管理员和测试数据，结束后停止该测试栈，保留独立数据卷。请为此脚本保留该项目名和端口。需要验证默认无密钥提示时，另在未配置模型的 8080 栈执行 `pnpm e2e`，会创建测试用户与会话。该命令不适用于已配置付费模型的环境。
+
+修改契约后在仓库根目录重新生成。使用 uv 0.11.2 和 Python 3.14，生成无需连接数据库。
+
+```powershell
+uv sync --directory backend --frozen
+uv run --directory backend --frozen python -m app.main
+pnpm generate
+```
+
+## 代码和证据
+
+- `apps/web` 用 Next.js App Router、Tailwind CSS、shadcn/ui 风格的本地 Button、TanStack Query 和 Zustand，`apps/admin` 用 Vite、React Router 和 Ant Design。
+- `backend/app` 包含鉴权、版本审核、检索、模型适配、会话及 WebSocket。迁移见 `backend/migrations/versions`。原文定位、授权和取得日期见 `seed/archives.json` 与 `backend/app/seed.py`。
+- `contracts` 与 `packages` 存放导出的 OpenAPI、双向事件 Schema、生成类型和原生 WebSocket 客户端。写操作先请求 GET /api/v1/auth/me，再携带同源 Cookie、Origin 和 X-CSRF-Token。WebSocket 地址为 `ws://localhost:8080/api/v1/realtime`。
+- 会话固定在创建时的档案和阶段。请求按会话与 request_id 去重，消息、run、outbox 原子写入。投递允许重复，worker 以数据库锁和状态条件领取并终结。Redis Streams 每个 run 最多 128 个事件，保留一小时。客户端按序重放，事件缺失时读 GET /api/v1/runs/{id} 及消息快照。取消期间会检查状态并关闭本地模型流，供应商侧可能仍有计费。
+- [验收记录](docs/mvp/acceptance.md) · [最小评测集](evaluations/cases.json) · [插画来源及提示词](docs/mvp/art.md)

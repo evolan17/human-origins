@@ -1,0 +1,136 @@
+$ playwright test "catalog"
+
+Running 4 tests using 1 worker
+
+
+[1A[2K(node:44668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+
+[1A[2K(node:44668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1A[2K[1/4] e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 1280
+[1A[2K  1) e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 1280 ────────────────────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('.excerpt:target')
+    Expected substring: [32m"沙湖"[39m
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for locator('.excerpt:target')[22m
+
+
+      18 |  await check()
+      19 |  await page.locator('.proof').first().click()
+    > 20 |  await expect(page.locator('.excerpt:target')).toContainText('沙湖')
+         |                                                ^
+      21 |  await check()
+      22 |  await page.goto('/origins/printing')
+      23 |  await page.getByRole('button',{name:/06/}).click()
+        at D:\project\human-origins\e2e\catalog.spec.ts:20:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog-查阅人物、原文和专题-1280\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog-查阅人物、原文和专题-1280\error-context.md
+
+
+
+[1A[2K(node:37088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:37088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2/4] e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 768
+[1A[2K  2) e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 768 ─────────────────────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('.excerpt:target')
+    Expected substring: [32m"沙湖"[39m
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for locator('.excerpt:target')[22m
+
+
+      18 |  await check()
+      19 |  await page.locator('.proof').first().click()
+    > 20 |  await expect(page.locator('.excerpt:target')).toContainText('沙湖')
+         |                                                ^
+      21 |  await check()
+      22 |  await page.goto('/origins/printing')
+      23 |  await page.getByRole('button',{name:/06/}).click()
+        at D:\project\human-origins\e2e\catalog.spec.ts:20:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog-查阅人物、原文和专题-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog-查阅人物、原文和专题-768\error-context.md
+
+
+
+[1A[2K(node:37912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:37912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[3/4] e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 360
+[1A[2K  3) e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 360 ─────────────────────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('.excerpt:target')
+    Expected substring: [32m"沙湖"[39m
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for locator('.excerpt:target')[22m
+
+
+      18 |  await check()
+      19 |  await page.locator('.proof').first().click()
+    > 20 |  await expect(page.locator('.excerpt:target')).toContainText('沙湖')
+         |                                                ^
+      21 |  await check()
+      22 |  await page.goto('/origins/printing')
+      23 |  await page.getByRole('button',{name:/06/}).click()
+        at D:\project\human-origins\e2e\catalog.spec.ts:20:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog-查阅人物、原文和专题-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog-查阅人物、原文和专题-360\error-context.md
+
+
+
+
+[1A[2K(node:9252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K(node:9252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[4/4] e2e\catalog.spec.ts:33:5 › 登录回跳与收藏持久化
+[1A[2K  3 failed
+    e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 1280 ─────────────────────────────────────────────────────
+    e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 768 ──────────────────────────────────────────────────────
+    e2e\catalog.spec.ts:4:39 › 查阅人物、原文和专题 360 ──────────────────────────────────────────────────────
+  1 passed (25.2s)
+[ELIFECYCLE] Command failed with exit code 1.

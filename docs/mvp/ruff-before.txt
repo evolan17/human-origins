@@ -1,0 +1,68 @@
+app\auth.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\bootstrap.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\catalog.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\conversations.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\conversations.py:16:12: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\conversations.py:17:16: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\conversations.py:83:13: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\conversations.py:88:36: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\conversations.py:147:12: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\conversations.py:177:22: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\db.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\editor.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\editor.py:138:12: C401 Unnecessary generator (rewrite as a set comprehension)
+app\editor.py:251:12: C401 Unnecessary generator (rewrite as a set comprehension)
+app\gateway.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+app\gateway.py:41:9: SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+app\main.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\main.py:25:22: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\main.py:44:12: F401 [*] `os` imported but unused
+app\realtime.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\runtime.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\runtime.py:22:13: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:57:24: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:58:23: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:69:14: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:83:13: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:87:12: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:99:28: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:107:16: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:123:12: C408 Unnecessary `dict()` call (rewrite as a literal)
+app\runtime.py:181:12: BLE001 Do not catch blind exception: `Exception`
+app\seed.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+app\seed.py:33:32: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\conftest.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+tests\provider.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+tests\provider.py:4:14: RUF012 Mutable default value for class attribute
+tests\provider.py:20:20: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\provider.py:22:20: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\provider.py:25:20: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\provider.py:26:20: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\provider.py:29:32: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_catalog.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+tests\test_editor.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+tests\test_editor.py:19:10: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_editor.py:19:159: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_editor.py:23:9: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_editor.py:23:108: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_editor.py:28:11: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_runtime.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+tests\test_runtime.py:1:8: F401 [*] `json` imported but unused
+tests\test_runtime.py:2:8: F401 [*] `time` imported but unused
+tests\test_runtime.py:13:28: F401 [*] `app.db.Run` imported but unused
+tests\test_runtime.py:13:49: F401 [*] `app.db.Claim` imported but unused
+tests\test_runtime.py:29:11: RUF059 Unpacked variable `h` is never used
+tests\test_runtime.py:35:12: RUF059 Unpacked variable `bh` is never used
+tests\test_runtime.py:38:13: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_runtime.py:43:21: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_runtime.py:43:58: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_runtime.py:47:28: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_runtime.py:54:38: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_runtime.py:58:12: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests\test_runtime.py:77:5: SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+workers\agent.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+workers\relay.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+workers\relay.py:22:16: BLE001 Do not catch blind exception: `Exception`
+workers\relay.py:44:16: BLE001 Do not catch blind exception: `Exception`
+Found 66 errors.
+[*] 23 fixable with `--fix` (37 unsafe fixes available with `--fix --unsafe-fixes`).

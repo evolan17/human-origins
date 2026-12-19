@@ -1,0 +1,95 @@
+ Image human-origins-api:0.1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 518B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 272B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.14.5-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 154B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 10.98kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/python:3.14.5-slim@sha256:c845af9399020c7e562969a13689e929074a10fd057acd1b1fad06a2fb068e97
+#6 resolve docker.io/library/python:3.14.5-slim@sha256:c845af9399020c7e562969a13689e929074a10fd057acd1b1fad06a2fb068e97 0.0s done
+#6 DONE 0.0s
+
+#7 [2/7] WORKDIR /srv
+#7 CACHED
+
+#8 [3/7] RUN pip install --no-cache-dir uv==0.11.2
+#8 CACHED
+
+#9 [4/7] COPY backend/pyproject.toml backend/uv.lock ./
+#9 CACHED
+
+#10 [5/7] RUN uv sync --frozen
+#10 CACHED
+
+#11 [6/7] COPY backend/ ./
+#11 DONE 0.1s
+
+#12 [7/7] COPY seed/ /seed/
+#12 DONE 0.1s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:76378766cb8dc622bb43366fee1b673535741462280ec3dd30f049d093290f4f 0.0s done
+#13 exporting config sha256:0c69e45ca020a346c0ca4a3dafe4df967d0b95a51f37d001cd8adfae41f22a70 0.0s done
+#13 exporting attestation manifest sha256:a079beb1b598227f91a6fe90b07d425b59b3c5c01cdb97d7de5c3cbd2420e323 0.1s done
+#13 exporting manifest list sha256:b1356dcb386598e223b7651746f0ae9ed62042f3870c939fcd097999457e8eb5
+#13 exporting manifest list sha256:b1356dcb386598e223b7651746f0ae9ed62042f3870c939fcd097999457e8eb5 0.0s done
+#13 naming to docker.io/library/human-origins-api:0.1 done
+#13 unpacking to docker.io/library/human-origins-api:0.1 0.1s done
+#13 DONE 0.5s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image human-origins-api:0.1 Built 
+ Container human-origins-api-run-0f6adda1bc91 Creating 
+ Container human-origins-api-run-0f6adda1bc91 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: /srv
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 6 items
+
+tests/test_catalog.py ..                                                 [ 33%]
+tests/test_editor.py .                                                   [ 50%]
+tests/test_runtime.py ..F
+
+=================================== FAILURES ===================================
+_____________________________ test_agent_pipeline ______________________________
+tests/test_runtime.py:175: in test_agent_pipeline
+    assert events[-1]["payload"]["block"]["kind"]=="simulation"
+E   AssertionError: assert 'fact' == 'simulation'
+E     
+E     - simulation
+E     + fact
+----------------------------- Captured stdout call -----------------------------
+{"route": "/auth/me", "method": "GET", "status": 200, "ms": 1}
+{"route": "/auth/register", "method": "POST", "status": 200, "ms": 41}
+{"route": "/auth/me", "method": "GET", "status": 200, "ms": 2}
+{"route": "/persons/{slug}", "method": "GET", "status": 200, "ms": 5}
+{"route": "/conversations", "method": "POST", "status": 200, "ms": 8}
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /srv/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_runtime.py::test_agent_pipeline - AssertionError: assert 'f...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+=================== 1 failed, 5 passed, 1 warning in 13.81s ====================
+

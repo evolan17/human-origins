@@ -1,0 +1,24 @@
+{
+  "name": "web",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "start": "next start",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.x",
+    "react-dom": "19.2.x",
+    "@origins/api": "workspace:*",
+    "next": "16.2.x",
+    "tailwindcss": "4.2.x",
+    "@tailwindcss/postcss": "4.2.x",
+    "@tanstack/react-query": "5.x",
+    "zustand": "5.x",
+    "lucide-react": "0.577.x",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.x",
+    "@radix-ui/react-slot": "1.x"
+  }
+}

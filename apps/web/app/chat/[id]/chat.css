@@ -1,0 +1,218 @@
+.room {
+  height: calc(100dvh - var(--header));
+  display: grid;
+  grid-template-columns: minmax(245px, 22%) 1fr minmax(270px, 25%);
+  max-width: 1720px;
+  margin: auto;
+  overflow: hidden;
+}
+.room aside {
+  height: 100%;
+  overflow: auto;
+  border-radius: 0;
+  padding: 30px 9%;
+  border-width: 0 1px;
+  position: relative;
+}
+.left .portrait {
+  max-width: 148px;
+  margin: auto;
+  border-radius: 50%;
+}
+.left > small,
+.left h2 {
+  text-align: center;
+  display: block;
+}
+.left h2 {
+  margin: 20px 0 3px;
+}
+.room p {
+  line-height: 1.9;
+}
+.left .stage,
+.shelf {
+  border-top: 1px solid #ccc3ae;
+  padding-top: 20px;
+  margin: 22px 0;
+}
+.right {
+  background: #f6f2e9;
+}
+.right blockquote {
+  font-size: 20px;
+  border-left: 3px solid var(--gold);
+  padding-left: 16px;
+}
+.shelf button,
+.warning button,
+.bubble button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #865027;
+  padding: 7px 0;
+}
+.center {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fffdf7;
+}
+.topline {
+  padding: 15px 6%;
+  border-bottom: 1px solid var(--line);
+}
+.topline strong {
+  font: 600 20px/1.4 var(--serif);
+}
+.topline small {
+  display: block;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.transcript {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 32px 6%;
+}
+.intro {
+  margin: 8vh auto 12%;
+  max-width: 440px;
+}
+.intro h2 {
+  margin: 18px 0;
+}
+.intro p {
+  margin-top: 14px;
+  color: var(--muted);
+}
+.bubble {
+  max-width: 92%;
+  margin-bottom: 24px;
+}
+.bubble small {
+  letter-spacing: 0.08em;
+  color: #755230;
+}
+.bubble p {
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+.simulation p,
+.quote p {
+  font: 20px/1.95 var(--serif);
+}
+.quote p {
+  background: var(--paper);
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+}
+.bubble.user {
+  text-align: right;
+  margin-left: auto;
+}
+.user p {
+  color: white;
+  text-align: left;
+  width: fit-content;
+  background: #28493f;
+  margin-left: auto;
+  border-radius: 13px 2px 13px 13px;
+  padding: 10px 19px;
+}
+.warning {
+  color: #92462b;
+  font-size: 14px;
+  padding: 15px 20px;
+  margin-bottom: 18px;
+  background: #f8eee1;
+}
+.composer {
+  margin: 10px 5% 26px;
+  border: 1px solid #c1baac;
+  border-radius: 10px;
+  padding: 13px 15px;
+  box-shadow: 0 5px 20px #4938180d;
+}
+.composer:focus-within {
+  border-color: var(--green);
+}
+.composer textarea {
+  width: 100%;
+  resize: none;
+  outline: none;
+  background: transparent;
+}
+.panel,
+.dismiss,
+.shade {
+  display: none;
+}
+@media (max-width: 980px) {
+  .room {
+    display: flex;
+  }
+  .center {
+    width: 100%;
+  }
+  .topline {
+    text-align: center;
+    gap: 10px;
+    padding: 12px 4%;
+  }
+  .topline strong {
+    font-size: 17px;
+  }
+  .panel,
+  .dismiss,
+  .shade {
+    display: block;
+  }
+  .dismiss {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .room aside {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: min(86vw, 330px);
+    z-index: 30;
+    padding: 38px 22px;
+  }
+  .show-left .left,
+  .show-right .right {
+    display: block;
+  }
+  .right {
+    right: 0;
+  }
+  .shade {
+    position: fixed;
+    inset: 0;
+    background: #162b2570;
+    z-index: 20;
+  }
+  .composer {
+    margin: 6px 4% 16px;
+    padding: 10px;
+  }
+  .composer small {
+    font-size: 12px;
+  }
+  .transcript {
+    padding: 20px 5%;
+  }
+  .bubble {
+    max-width: 97%;
+  }
+  .composer button {
+    padding: 7px 14px;
+    min-height: 39px;
+  }
+}

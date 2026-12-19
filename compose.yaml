@@ -1,0 +1,111 @@
+name: human-origins
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: ${COMPOSE_PROJECT_NAME}-api:0.1
+  environment: &env
+    DATABASE_URL: postgresql+psycopg://origins:${POSTGRES_PASSWORD:-local}@postgres:5432/origins
+    REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    BROKER_URL: amqp://origins:${RABBITMQ_PASSWORD:-local}@rabbitmq:5672//
+    APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+    APP_ENV: ${APP_ENV:-local}
+    LLM_PROVIDER: ${LLM_PROVIDER:-openai-compatible}
+    LLM_MODEL: ${LLM_MODEL:-}
+    LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-1200}
+    LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:18.4-alpine
+    environment:
+      POSTGRES_DB: origins
+      POSTGRES_USER: origins
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local}
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","origins"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:8.2.5-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  rabbitmq:
+    image: rabbitmq:4.3.1-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: origins
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-local}
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","ping"]
+      interval: 10s
+      timeout: 8s
+      retries: 20
+  api:
+    <<: *backend
+    command: sh -c "alembic upgrade head && python -m app.seed && exec uvicorn app.main:app --host 0.0.0.0 --no-access-log"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health/ready')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  agent-worker:
+    pull_policy: never
+    image: ${COMPOSE_PROJECT_NAME}-api:0.1
+    depends_on:
+      api: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    environment:
+      <<: *env
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    user: "65534:65534"
+    command: celery -A workers.agent:celery worker -Q agent --pool=solo --concurrency=1 --loglevel=WARNING
+    healthcheck:
+      test: ["CMD-SHELL","celery -A workers.agent:celery inspect ping -t 4 | grep -q pong"]
+      interval: 25s
+      timeout: 9s
+      retries: 10
+  outbox-relay:
+    pull_policy: never
+    image: ${COMPOSE_PROJECT_NAME}-api:0.1
+    depends_on:
+      api: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    environment: *env
+    command: python -m workers.relay
+    healthcheck:
+      test: ["CMD","python","-c","from app.db import engine; engine.connect()"]
+      interval: 15s
+  web:
+    image: ${COMPOSE_PROJECT_NAME}-web:0.1
+    build: {context: ., dockerfile: infra/frontend.Dockerfile, target: web}
+    environment:
+      API_INTERNAL: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 6s
+      timeout: 5s
+      retries: 20
+  nginx:
+    image: ${COMPOSE_PROJECT_NAME}-nginx:0.1
+    build: {context: ., dockerfile: infra/frontend.Dockerfile, target: gateway}
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      web: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1/api/v1/health/ready"]
+      interval: 6s
+      timeout: 4s
+      retries: 15
+volumes:
+  pgdata:
+

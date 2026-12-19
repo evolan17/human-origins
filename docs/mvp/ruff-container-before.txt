@@ -1,0 +1,34 @@
+app/__init__.py:1:1: EXE002 The file is executable but no shebang is present
+app/auth.py:1:1: EXE002 The file is executable but no shebang is present
+app/bootstrap.py:1:1: EXE002 The file is executable but no shebang is present
+app/catalog.py:1:1: EXE002 The file is executable but no shebang is present
+app/conversations.py:1:1: EXE002 The file is executable but no shebang is present
+app/db.py:1:1: EXE002 The file is executable but no shebang is present
+app/editor.py:1:1: EXE002 The file is executable but no shebang is present
+app/gateway.py:1:1: EXE002 The file is executable but no shebang is present
+app/main.py:1:1: EXE002 The file is executable but no shebang is present
+app/realtime.py:1:1: EXE002 The file is executable but no shebang is present
+app/runtime.py:1:1: EXE002 The file is executable but no shebang is present
+app/seed.py:1:1: EXE002 The file is executable but no shebang is present
+app/smoke.py:1:1: EXE002 The file is executable but no shebang is present
+migrations/env.py:1:1: EXE002 The file is executable but no shebang is present
+migrations/versions/001_archives.py:1:1: EXE002 The file is executable but no shebang is present
+migrations/versions/002_conversations.py:1:1: EXE002 The file is executable but no shebang is present
+tests/conftest.py:1:1: EXE002 The file is executable but no shebang is present
+tests/provider.py:1:1: EXE002 The file is executable but no shebang is present
+tests/test_catalog.py:1:1: EXE002 The file is executable but no shebang is present
+tests/test_editor.py:1:1: EXE002 The file is executable but no shebang is present
+tests/test_runtime.py:1:1: EXE002 The file is executable but no shebang is present
+workers/__init__.py:1:1: EXE002 The file is executable but no shebang is present
+workers/agent.py:1:1: EXE002 The file is executable but no shebang is present
+workers/relay.py:1:1: EXE002 The file is executable but no shebang is present
+Found 24 errors.
+unformatted: File would be reformatted
+   --> tests/test_runtime.py:261:79
+    |
+260 |             assert bool(spoken) == expected
+    -             assert not any(x in str(spoken) for x in ["沈括", "梦溪", "后序", "虚构"])
+261 +             assert not any(x in str(spoken) for x in ["沈括", "梦溪", "后序", "虚构"])
+    |
+
+1 file would be reformatted, 23 files already formatted
