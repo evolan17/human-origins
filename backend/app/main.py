@@ -7,7 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from . import auth, catalog, conversations, editor, realtime
+from . import auth, catalog, conversations, editor, library, operations, realtime, roundtable, topics
 
 app = FastAPI(
     title="人间来处", version="0.1.0", docs_url=None, redoc_url=None, openapi_url="/api/v1/openapi.json"
@@ -21,7 +21,11 @@ def mount(router):
 mount(auth.router)
 mount(catalog.router)
 mount(editor.router)
+mount(operations.router)
+mount(topics.router)
+mount(library.router)
 mount(conversations.router)
+mount(roundtable.router)
 app.include_router(realtime.router, prefix="/api/v1")
 
 

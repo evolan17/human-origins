@@ -25,6 +25,7 @@ from .db import (
     Timeline,
     Version,
 )
+from .vectors import index_claims
 
 router = APIRouter()
 Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
@@ -435,5 +436,6 @@ def publish(pid: UUID, data: Note, db: DB, user: Admin) -> Profile:
         old.state = "historical"
         db.flush()
     v.state = "published"
+    index_claims(db)
     save(db, user, "发布", p.slug, f"v{v.revision} {data.note}")
     return profile(db, p, v)

@@ -49,7 +49,9 @@ class Provider(BaseHTTPRequestHandler):
                     self.wfile.flush()
                 if "停止" in q:
                     time.sleep(1.5)
-            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.write(
+                b'data: {"choices":[],"usage":{"prompt_tokens":125,"completion_tokens":35}}\n\ndata: [DONE]\n\n'
+            )
         except OSError:
             pass
 

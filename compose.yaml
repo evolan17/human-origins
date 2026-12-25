@@ -12,6 +12,7 @@ x-backend: &backend
     APP_ENV: ${APP_ENV:-local}
     LLM_PROVIDER: ${LLM_PROVIDER:-openai-compatible}
     LLM_MODEL: ${LLM_MODEL:-}
+    LLM_ALLOWED_MODELS: ${LLM_ALLOWED_MODELS:-}
     LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-1200}
     LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
   depends_on:

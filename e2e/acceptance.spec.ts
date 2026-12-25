@@ -37,6 +37,24 @@ test("管理员录入独立史料，校验证据，预览并发布新档案", as
   await page.getByLabel("邮箱").fill(email);
   await page.getByLabel("密码").fill(password);
   await page.getByText("管理员登录").click();
+  await page.getByText("运营与模型").click();
+  await expect(page.getByText(email)).toBeVisible();
+  await page.getByLabel(/输出上限/).fill("512");
+  await page.getByText("保存模型配置").click();
+  await expect(page.getByText("后台配置")).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel(/输出上限/)).toHaveValue("512");
+  await page.getByText("恢复部署默认值").click();
+  await expect(page.getByText("部署默认值", { exact: true })).toBeVisible();
+  await page.getByText("专题管理").click();
+  await page
+    .getByRole("row")
+    .filter({ hasText: "北宋笔下的山水" })
+    .getByRole("button", { name: /编\s*排/ })
+    .click();
+  await page.getByText("预览关系").click();
+  await expect(page.getByText("关系预览 · 北宋笔下的山水")).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.getByText("史料库").click();
   await page.getByText("录入史料").click();
   const slug = "qa-" + randomUUID().slice(0, 8);

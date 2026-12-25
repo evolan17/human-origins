@@ -5,6 +5,7 @@ import { api, Models, Profile } from "@origins/api";
 import { MessagesSquare } from "lucide-react";
 import { Button } from "./ui/button";
 import { enter, useMe } from "./shell";
+import { T } from "./language";
 export default function Stages({
   p,
   compact = false,
@@ -45,7 +46,7 @@ export default function Stages({
   return (
     <div className="stage">
       <label>
-        人生阶段
+        <T zh="人生阶段" en="Life stage" />
         <select value={id} onChange={(e) => set(e.target.value)}>
           {p.stages.map((s) => (
             <option key={s.id} value={s.id}>
@@ -57,7 +58,11 @@ export default function Stages({
       <p className="note">{stage.description}</p>
       <Button disabled={busy || isLoading} onClick={start}>
         <MessagesSquare size={17} />
-        {compact ? "开启新会话" : "与" + p.name + "对话"}
+        {compact ? (
+          <T zh="开启新会话" en="New chat" />
+        ) : (
+          <T zh={"与" + p.name + "对话"} en={"Talk to " + p.name} />
+        )}
       </Button>
       {compact && <p className="note">切换阶段后另开会话，原记录保留。</p>}
       <p role="alert">{error}</p>

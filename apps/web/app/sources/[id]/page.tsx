@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReadAloud, T } from "../../language";
 import { Models } from "@origins/api";
 import { load, Heading } from "../../shared";
 import { ExternalLink } from "lucide-react";
@@ -27,10 +28,13 @@ export default async function Page(props: Props) {
         <article className="excerpt" id={"p-" + p.id} key={p.id}>
           <small>{p.locator}</small>
           <blockquote>{p.content}</blockquote>
+          <ReadAloud text={p.content} />
         </article>
       ))}
       <section className="credits">
-        <h3>版本与授权</h3>
+        <h3>
+          <T zh="版本与授权" en="Edition and rights" />
+        </h3>
         <p>
           {d.edition}　·　取得于 {d.accessed}
         </p>

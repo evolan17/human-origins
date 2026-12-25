@@ -21,7 +21,7 @@ type Command = {
   request_id?: string;
   conversation_id?: string;
   run_id?: string;
-  payload?: { content?: string; after?: number };
+  payload?: { content?: string; after?: number; turn?: number };
 };
 
 export class Cursor {
@@ -127,12 +127,12 @@ export class RealtimeClient {
     this.cursor.offsets.set(run_id, after);
     this.send({ type: "run.resume", run_id, payload: { after } });
   }
-  ask(content: string) {
+  ask(content: string, turn?: number) {
     if (this.pending || this.active || this.closed) return false;
     this.pending = {
       type: "message.send",
       request_id: crypto.randomUUID(),
-      payload: { content },
+      payload: { content, turn },
     };
     this.send(this.pending);
     return true;

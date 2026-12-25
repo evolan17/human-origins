@@ -1,3 +1,4 @@
+import { T } from "../language";
 import Link from "next/link";
 import { Card, api } from "@origins/api";
 import { People, SearchBar } from "../shared";
@@ -19,15 +20,25 @@ export default async function Page({
     <main className="wrap page">
       <div className="row pagehead">
         <div>
-          <div className="kicker">馆藏目录</div>
-          <h1>人物馆</h1>
+          <div className="kicker">
+            <T zh="馆藏目录" en="Collection" />
+          </div>
+          <h1>
+            <T zh="人物馆" en="People" />
+          </h1>
         </div>
         <SearchBar value={q} />
       </div>
       <div className="filters">
         {(["era", "identity"] as const).map((key) => (
           <div className="flex flex-wrap items-center gap-2" key={key}>
-            <strong>{key === "era" ? "时期" : "身份"}</strong>
+            <strong>
+              {key === "era" ? (
+                <T zh="时期" en="Period" />
+              ) : (
+                <T zh="身份" en="Role" />
+              )}
+            </strong>
             {["", ...new Set(all.map((p) => p[key]))].map((v) => (
               <Link
                 key={v}
@@ -37,13 +48,15 @@ export default async function Page({
                   new URLSearchParams({ q, era, identity, [key]: v })
                 }
               >
-                {v || "全部"}
+                {v || <T zh="全部" en="All" />}
               </Link>
             ))}
           </div>
         ))}
       </div>
-      <p className="count">共 {list.length} 份档案</p>
+      <p className="count">
+        <T zh={"共 " + list.length + " 份档案"} en={list.length + " records"} />
+      </p>
       {list.length ? (
         <People people={list} />
       ) : (

@@ -1,4 +1,6 @@
 import { createRoot } from "react-dom/client";
+import Operations from "./operations";
+import Topics from "./topics";
 import { useState, useEffect, ReactNode } from "react";
 import {
   App,
@@ -415,14 +417,20 @@ function Panel() {
           items={[
             ["/", "人物与证据"],
             ["/sources", "史料库"],
+            ["/topics", "专题管理"],
             ["/reviews", "审核日志"],
+            ["/operations", "运营与模型"],
           ].map(([key, label]) => ({
             key,
             label: <Link to={key}>{label}</Link>,
           }))}
         />
         <Card loading={busy && !persons.length}>
-          {path === "/sources" ? (
+          {path === "/topics" ? (
+            <Topics persons={persons} />
+          ) : path === "/operations" ? (
+            <Operations />
+          ) : path === "/sources" ? (
             <>
               <Button type="primary" onClick={() => setEdit({ kind: "book" })}>
                 录入史料

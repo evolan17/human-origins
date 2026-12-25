@@ -11,6 +11,7 @@ import Link from "next/link";
 import { UserRound, Bookmark, Menu, X } from "lucide-react";
 import { api, Account, Card } from "@origins/api";
 import { Button } from "./ui/button";
+import { LanguageSwitch, T } from "./language";
 
 export function useMe() {
   return useQuery({
@@ -56,10 +57,11 @@ export function Star({ id }: { id: string }) {
   );
 }
 const links = [
-  ["/", "首页"],
-  ["/people", "人物馆"],
-  ["/origins/printing", "万物溯源"],
-  ["/me", "我的馆藏"],
+  ["/", "首页", "Home"],
+  ["/people", "人物馆", "People"],
+  ["/explore", "馆藏探索", "Explore"],
+  ["/origins", "万物溯源", "Origins"],
+  ["/me", "我的馆藏", "My collection"],
 ];
 function Header() {
   const path = usePathname(),
@@ -77,7 +79,7 @@ function Header() {
           人间来处
         </Link>
         <nav className={open ? "opened" : ""}>
-          {links.map(([url, name]) => (
+          {links.map(([url, name, en]) => (
             <Link
               key={url}
               aria-current={
@@ -88,11 +90,12 @@ function Header() {
               href={url}
               onClick={() => set(false)}
             >
-              {name}
+              <T zh={name} en={en} />
             </Link>
           ))}
         </nav>
         <div className="row gap-3">
+          <LanguageSwitch />
           <Link
             className="sign"
             href={
@@ -103,7 +106,11 @@ function Header() {
             }
           >
             <UserRound size={17} />
-            {me ? "个人中心" : "登录"}
+            {me ? (
+              <T zh="个人中心" en="Account" />
+            ) : (
+              <T zh="登录" en="Sign in" />
+            )}
           </Link>
           <button
             className="hamb"

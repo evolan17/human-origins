@@ -60,6 +60,13 @@ class User(Base):
     email = val(String(320), unique=True)
     password_hash = val()
     role = val(default="user")
+    disabled = val(Boolean, server_default=text("false"))
+
+
+class Setting(Base):
+    __tablename__ = "app_settings"
+    key = val(unique=True)
+    data = val(JSONB)
 
 
 class Login(Base):
@@ -154,6 +161,12 @@ class Claim(Base):
     __table_args__ = (UniqueConstraint("version_id", "body"),)
 
 
+class Vector(Base):
+    __tablename__ = "claim_vectors"
+    claim_id = Column(Uuid, ForeignKey("claims.id", ondelete="CASCADE"), unique=True, nullable=False)
+    weights = val(JSONB)
+
+
 class Evidence(Base):
     __tablename__ = "claim_evidence"
     claim_id = ref("claims", cascade=True)
@@ -207,6 +220,9 @@ class Conversation(Base):
     version_id = ref("person_versions")
     stage_id = ref("life_stages")
     next_seq = val(Integer, default=1)
+    room_id = Column(Uuid)
+    seat = Column(Integer)
+    __table_args__ = (UniqueConstraint("room_id", "seat", name="room_seat"),)
 
 
 class Run(Base):

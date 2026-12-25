@@ -44,7 +44,9 @@ def find_user(db, token):
     return db.scalar(
         select(User)
         .join(Login)
-        .where(Login.token_hash == digest(token), ~Login.revoked, Login.expires_at > now())
+        .where(
+            Login.token_hash == digest(token), ~Login.revoked, Login.expires_at > now(), ~User.disabled
+        )
     )
 
 
@@ -127,7 +129,7 @@ def sign_in(data, req, res, db, register):
     email = data.email.lower()
     limited("auth:" + digest(email), 12, 300)
     limited("ip:" + digest(req.client.host if req.client else "unknown"), 100, 60)
-    user = db.scalar(select(User).where(User.email == email))
+    user = db.scalar(select(User).where(User.email == email).with_for_update())
     if register:
         if user:
             raise HTTPException(409, "邮箱已注册")
@@ -143,6 +145,8 @@ def sign_in(data, req, res, db, register):
                 raise VerifyMismatchError
         except VerifyMismatchError:
             raise HTTPException(401, "邮箱或密码有误")
+        if user.disabled:
+            raise HTTPException(403, "账号已停用")
     revoke(req, db)
     token = secrets.token_urlsafe(48)
     db.add(Login(user_id=user.id, token_hash=digest(token), expires_at=now() + timedelta(days=7)))

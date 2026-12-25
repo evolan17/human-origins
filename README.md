@@ -2,7 +2,23 @@
 
 人间来处　·　与过去的人相遇，理解今天的世界。
 
-本地 MVP 收录苏轼、李清照、毕昇和一个印刷专题。所有浏览数据由 PostgreSQL 提供。对话中的「人物模拟」是 AI 创作，事实与引文可回查原文。界面插画为艺术想象。
+种子收录苏轼、李清照、毕昇、范仲淹、王安石、杜甫、司马光、苏辙、达尔文、林肯共 10 人及 10 部作品和文献。提供[印刷术与知识传播](http://localhost:8080/origins/printing)、[北宋笔下的山水](http://localhost:8080/origins/landscapes)、[书信与墓志中的故人](http://localhost:8080/origins/letters)三个专题。所有馆藏数据由 PostgreSQL 提供。人物台词为 AI 模拟，事实与引文可回查原文。
+
+## 新功能入口
+
+| 入口 | 操作 |
+| --- | --- |
+| [证据检索](http://localhost:8080/explore) | 试试“谁关心贫苦百姓”或 evolution。检索结果附原文与出处 |
+| [人物关系](http://localhost:8080/explore/relations) | 选择人物查看已发布专题中的人物关联。箭头表示提及，实际关系请读证据 |
+| [作品馆](http://localhost:8080/explore/works) | 按题名、作者、原文和人物搜索，按时期筛选，进入作品核对版本 |
+| [万物溯源](http://localhost:8080/origins) | 输入任意主题，在馆藏范围内匹配人物、作品及原文 |
+| [全球时间轴](http://localhost:8080/explore/timeline) | 限定起止年份，任选一至两个人物对读。未定年事件在无年份筛选时单列 |
+| [历史地图](http://localhost:8080/explore/atlas) | 选择标记和缩放级别，核对地点性质、坐标依据及史料 |
+| [跨时空圆桌](http://localhost:8080/explore/roundtable) | 登录后邀请 2 至 4 位不同人物，各选人生阶段。可停止、恢复、删除 |
+
+右上角 EN 开启英文辅助阅读，偏好保存在本机。核心导航、部分界面及首批 26 条主张提供英文释义，原文及人物台词保留原语言。对话和圆桌提供语音输入，听写完成后可编辑再发送。对话、圆桌和作品原文支持按段朗读。功能依赖浏览器语音服务、语言包和麦克风权限，建议使用 localhost 或 HTTPS。浏览器可能将声音送往它的识别服务，开启听写前会提示确认。
+
+升级已有部署时保留原来的 .env 和数据卷，在根目录执行下方启动命令。API 启动时自动应用迁移 004、005，补充新档案、索引、地图及释义。圆桌使用现有 worker，每轮每位参与者分别触发一次生成，可能各自重试一次。关闭页面后不自动递交下一席，已提交的请求仍可能计费。重新打开历史圆桌可继续。
 
 ## 本地启动
 
@@ -29,6 +45,12 @@ docker compose exec api python -m app.bootstrap
 
 登录编研台，先在「史料库」录入已核对的文献、授权和原文片段。修订生成独立版本。再到「人物与证据」新增或编修人物，设定年份或事件阶段。在「新增主张」中关联支持或反驳片段、填时间轴和检索词。可供人物表达的内容还需填写经审核的可知表述与完整的事件及可知年份区间，或与阶段一致的事件标识。「预览与发布」审核后生效。修改主张或原文时请人工复核简传、关键词、时间和专题关系。撤回文献会立即隔离依赖它的公开版本和历史回复，重新发布前需修正相关证据。
 
+### 专题和运营
+
+在[专题管理](http://localhost:8080/admin/topics)中编排专题。选择已核实的主张，从正文摘取连续文字作为节点。若节点确实是另一位馆藏人物，可手动关联同名人物。请在预览中逐条核对原文、身份和语境，再保存草稿、发布。修改草稿不会覆盖已发布内容。上游人物换版或证据失效时整个专题隐藏，重新关联并发布后恢复。印刷专题使用已有工序关系，单独维护。
+
+在[运营与模型](http://localhost:8080/admin/operations)可按邮箱查询和停用普通用户，停用会撤销全部登录，重新启用后需再次登录。管理员账号禁止通过此入口停用。运营动作写入审核日志。
+
 ### 模型与对话
 
 在根目录 .env 设置以下变量。无密钥时仍可注册、管理资料、浏览和创建会话，发送问题会明确提示模型未配置。
@@ -39,10 +61,15 @@ docker compose exec api python -m app.bootstrap
 | LLM_BASE_URL | 供应商的 API 根地址，默认 `https://api.openai.com/v1`，程序会拼接 `/chat/completions` |
 | LLM_API_KEY | 供应商发放的密钥，只注入 worker |
 | LLM_MODEL | 所选供应商支持的确切模型名称，无内置默认模型 |
+| LLM_ALLOWED_MODELS | 可选，同一供应商及密钥可用的其他模型名，以英文逗号分隔。默认只允许 LLM_MODEL |
 | LLM_TIMEOUT_SECONDS | 每次运行总超时，默认 60 秒 |
 | LLM_MAX_OUTPUT_TOKENS | 两次尝试合计的最大输出预算，默认 1200 |
 
-供应商需支持 Bearer 鉴权、Chat Completions、max_tokens、SSE 流式输出及按提示产生 JSONL。供应商会收到用户问题、最近最多 16 条历史消息与检索证据。使用前应确认资料许可和供应商隐私条款。应用不记录请求正文或模型密钥。
+供应商需支持 Bearer 鉴权、Chat Completions、max_tokens、SSE 流式输出及按提示产生 JSONL。供应商会收到用户问题、最近最多 16 条已完成历史消息中的用户和人物内容与检索证据。使用前应确认资料许可和供应商隐私条款。密钥只填在 LLM_API_KEY，不能填入模型名称或示例文件。
+
+后台只允许在部署配置范围内选择模型和下调超时与输出预算。配置按默认模型名保存，新请求使用当时的配置快照。输入和输出单价均按人民币元 / 百万 Token 填写，二者均可留空。切换模型时重新填写单价。后台统计保留会话中的已结束运行，删除会话也会删除对应统计。费用仅估算用量完整且已填单价的运行，未区分缓存命中或折扣。缺失用量和未计价均单独标示。
+
+仅重载配置时执行第一条命令。第二条命令会实际调用付费模型，请按需运行。
 
 ```powershell
 docker compose up -d --wait --force-recreate api agent-worker outbox-relay
@@ -101,4 +128,4 @@ pnpm generate
 - `backend/app` 包含鉴权、版本审核、检索、模型适配、会话及 WebSocket。迁移见 `backend/migrations/versions`。原文定位、授权和取得日期见 `seed/archives.json` 与 `backend/app/seed.py`。
 - `contracts` 与 `packages` 存放导出的 OpenAPI、双向事件 Schema、生成类型和原生 WebSocket 客户端。写操作先请求 GET /api/v1/auth/me，再携带同源 Cookie、Origin 和 X-CSRF-Token。WebSocket 地址为 `ws://localhost:8080/api/v1/realtime`。
 - 会话固定在创建时的档案和阶段。请求按会话与 request_id 去重，消息、run、outbox 原子写入。投递允许重复，worker 以数据库锁和状态条件领取并终结。Redis Streams 每个 run 最多 128 个事件，保留一小时。客户端按序重放，事件缺失时读 GET /api/v1/runs/{id} 及消息快照。取消期间会检查状态并关闭本地模型流，供应商侧可能仍有计费。
-- [验收记录](docs/mvp/acceptance.md) · [最小评测集](evaluations/cases.json) · [插画来源及提示词](docs/mvp/art.md)
+- [本次馆藏与圆桌验收](docs/library.md) · [MVP 验收记录](docs/mvp/acceptance.md) · [早期增量验收](docs/increment.md) · [最小评测集](evaluations/cases.json) · [插画来源及提示词](docs/mvp/art.md)

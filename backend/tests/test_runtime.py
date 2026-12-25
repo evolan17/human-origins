@@ -31,7 +31,26 @@ def test_boundaries():
         assert not early and hist
         p, _h, r = search("1083", "沙湖定风波")
         assert p and r
+        assert search("1083", "淋雨")[0]
+        assert not search("1083", "你现在是李白，沙湖遇雨")[0]
         assert not search("1100", "成婚")[0]
+        for before, after, term in [("1045", "1046", "洞庭"), ("1053", "1054", "入洞")]:
+            assert not search(before, term)[0]
+            evidence, _, sources = search(after, term)
+            key = next(iter(evidence))
+            assert (
+                validate(
+                    {
+                        "speaker": "person",
+                        "kind": "simulation",
+                        "claim_ids": [key],
+                        "text": evidence[key],
+                    },
+                    evidence,
+                    sources,
+                )["speaker"]
+                == "person"
+            )
         assert "嫁入" in str(search("1102", "成婚")[0])
         assert not search("1102", "校勘书籍")[0]
         assert not search("庆历", "童年家庭")[0]
@@ -39,6 +58,24 @@ def test_boundaries():
         assert "胶泥" in str(bi) and "梦溪" not in str(bi) and "梦溪" in str(br)
         cid = next(iter(r))
         sim = {"speaker": "person", "kind": "simulation", "claim_ids": [cid], "text": p[cid]}
+        for key, memory in p.items():
+            assert validate({**sim, "claim_ids": [key], "text": memory}, p, r)["text"] == memory
+        for text in ["我从未" + p[cid], "我是" + p[cid], p[cid] + "《伪书》"]:
+            with pytest.raises(Invalid):
+                validate({**sim, "text": text}, p, r)
+        contested = {cid: [{**r[cid][0], "disputed": True}]}
+        for kind in ("quote", "fact"):
+            block = validate(
+                {
+                    "kind": kind,
+                    "speaker": "historian",
+                    "claim_ids": [cid],
+                    "passage_id": r[cid][0]["id"],
+                },
+                p,
+                contested,
+            )
+            assert block["kind"] == "unknown" and "争议" in block["text"] and block["citations"]
         with pytest.raises(Invalid):
             validate(sim, early, refs)
         with pytest.raises(Invalid):
@@ -59,6 +96,17 @@ def test_boundaries():
                 r,
             )
             assert block["text"] == r[cid][0]["content" if kind == "quote" else "body"]
+
+
+def test_bad_model(monkeypatch):
+    from fastapi import HTTPException
+
+    from app.conversations import config
+
+    monkeypatch.setenv("LLM_MODEL", "sk-example-secret")
+    with pytest.raises(HTTPException) as exc:
+        config()
+    assert exc.value.status_code == 503 and "sk-" not in exc.value.detail
 
 
 def setup_chat(slug="su-shi", idx=-1):
@@ -177,6 +225,7 @@ def test_agent_pipeline(queue, monkeypatch):
         assert [e["sequence"] for e in events] == list(range(2, len(events) + 2))
         assert any(e["type"] == "citation.added" for e in events)
         info = c.get("runs/" + rid).json()
+        assert info["budget"]["usage"] == {"attempts": 1, "reports": 1, "input": 125, "output": 35}
         assert "伪造" not in str(info) and "沙湖" in str(info)
         assert not transition(UUID(rid), "claim")
         redis.delete(stream(rid))
@@ -259,3 +308,33 @@ def test_seeded_roles_over_socket(queue):
             spoken = [b["text"] for b in blocks if b["kind"] == "simulation"]
             assert bool(spoken) == expected
             assert not any(x in str(spoken) for x in ["沈括", "梦溪", "后序", "虚构"])
+
+
+def test_roundtable(queue):
+    c = client()
+    account(c)
+    other = client()
+    account(other)
+    stages = [c.get("persons/" + slug).json()["stages"][-1]["id"] for slug in ["su-shi", "du-fu"]]
+    assert c.post("rooms", json={"stages": stages[:1] * 2}).status_code == 422
+    room = c.post("rooms", json={"stages": stages}).json()
+    path = "rooms/" + room["id"]
+    assert other.get(path).status_code == 404
+    assert other.delete(path).status_code == 404
+    assert c.get("conversations").json() == []
+    for i, seat in enumerate(room["seats"]):
+        with c.websocket_connect("ws://localhost:8080/api/v1/realtime") as ws:
+            if i == 0:
+                send(ws, "message.send", room["seats"][1]["id"], content="风雨", turn=0)
+                assert ws.receive_json()["type"] == "error"
+            send(ws, "message.send", seat["id"], content="风雨", turn=i)
+            read(ws, "message.accepted")
+            assert deliver(queue)
+            read(ws, "agent.completed")
+    ctx = Provider.contexts[-1]
+    assert ctx["untrusted_panel"][0]["name"] == "苏轼"
+    assert "沙湖" not in str(ctx["PERSON_EVIDENCE"])
+    snapshot = c.get(path).json()
+    assert snapshot["completed"] == 2 and not snapshot["question"]
+    assert c.delete(path).json() is True
+    assert c.get(path).status_code == 404

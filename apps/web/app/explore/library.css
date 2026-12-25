@@ -1,0 +1,83 @@
+.libraryNav,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 26px;
+  align-items: center;
+}
+.libraryNav {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+.libraryNav a:hover,
+.library a:hover,
+.choices a[aria-current="true"] {
+  color: #8d462a;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.library .search {
+  width: min(620px, 100%);
+  margin: 22px 0;
+}
+.library .lead {
+  max-width: 48em;
+}
+.library .choices a,
+.library select,
+.library input[type="number"],
+.library .outlineBtn {
+  border: 1px solid #b7ad95;
+  border-radius: 5px;
+  padding: 7px 12px;
+  background: #fffdf6;
+}
+.folioGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 308px), 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+.folio {
+  position: relative;
+  padding: 24px;
+  background: #fffdf7;
+  border: 1px solid #dfd7c4;
+  border-top: 3px solid var(--gold);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.folio h3 {
+  font-size: 22px;
+}
+.folio blockquote {
+  font-weight: 400;
+  line-height: 1.85;
+  font-size: 18px;
+}
+.folio small,
+.library .caption {
+  color: #805329;
+  letter-spacing: 0.05em;
+}
+.folio .proof {
+  margin-top: auto;
+}
+.folio button {
+  text-align: left;
+}
+@media (max-width: 720px) {
+  .libraryNav {
+    font-size: 16px;
+    gap: 8px 14px;
+  }
+  .folio {
+    padding: 18px;
+  }
+}

@@ -173,6 +173,19 @@
           "minimum": 0,
           "title": "After",
           "type": "integer"
+        },
+        "turn": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turn"
         }
       },
       "title": "Payload",

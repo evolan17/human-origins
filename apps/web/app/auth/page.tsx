@@ -1,8 +1,10 @@
 "use client";
 import { useState, FormEvent } from "react";
 import { api } from "@origins/api";
+import { useEnglish } from "../language";
 import { Button } from "../ui/button";
 export default function Auth() {
+  const en = useEnglish();
   const [register, set] = useState(false),
     [error, fail] = useState(""),
     [busy, wait] = useState(false);
@@ -33,13 +35,21 @@ export default function Auth() {
     <main className="auth">
       <form className="sheet" onSubmit={submit}>
         <div className="kicker">人间来处</div>
-        <h1>{register ? "创建账号" : "欢迎回来"}</h1>
+        <h1>
+          {en
+            ? register
+              ? "Create an account"
+              : "Welcome back"
+            : register
+              ? "创建账号"
+              : "欢迎回来"}
+        </h1>
         <label>
-          邮箱
+          {en ? "Email" : "邮箱"}
           <input required type="email" name="email" autoComplete="email" />
         </label>
         <label>
-          密码
+          {en ? "Password" : "密码"}
           <input
             required
             minLength={10}
@@ -52,7 +62,13 @@ export default function Auth() {
         </label>
         <p role="alert">{error}</p>
         <Button className="w-full" disabled={busy}>
-          {register ? "注册并登录" : "登录"}
+          {en
+            ? register
+              ? "Register and sign in"
+              : "Sign in"
+            : register
+              ? "注册并登录"
+              : "登录"}
         </Button>
         <button
           className="swap"
@@ -62,7 +78,13 @@ export default function Auth() {
             fail("");
           }}
         >
-          {register ? "已有账号，去登录" : "还没有账号？注册"}
+          {en
+            ? register
+              ? "Already registered? Sign in"
+              : "Create an account"
+            : register
+              ? "已有账号，去登录"
+              : "还没有账号？注册"}
         </button>
       </form>
     </main>

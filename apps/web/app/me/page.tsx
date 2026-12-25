@@ -45,6 +45,9 @@ export default function Me() {
         </Link>
       )}
       <History uid={me.id} />
+      <Link className="inline" href="/explore/roundtable">
+        我的圆桌 →
+      </Link>
     </main>
   );
 }

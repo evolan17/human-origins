@@ -7,6 +7,7 @@ from sqlalchemy import Text, case, cast, or_, select
 
 from .auth import DB, Admin
 from .db import Claim, Document, Edge, Edition, Evidence, Node, Passage, Person, Stage, Timeline, Version
+from .search import search_terms
 
 router = APIRouter()
 
@@ -37,6 +38,7 @@ class Proof(Excerpt):
 
 
 class Fact(Record):
+    english: str | None = None
     body: str
     category: str
     status: str
@@ -98,6 +100,7 @@ class Relation(BaseModel):
 
 class Topic(BaseModel):
     title: str
+    question: str
     nodes: list[TopicNode]
     edges: list[Relation]
 
@@ -131,6 +134,14 @@ def permitted(db, cid):
     ).all()
 
 
+def gloss(db, c):
+    from .db import Setting
+
+    if "english" not in db.info:
+        db.info["english"] = db.scalar(select(Setting.data).where(Setting.key == "glosses:en")) or {}
+    return db.info["english"].get(c.body) if c.status == "verified" else None
+
+
 def fact(db, c):
     proofs = [
         Proof(
@@ -141,6 +152,7 @@ def fact(db, c):
     if not proofs and c.status != "unknown":
         return None
     return Fact(
+        english=gloss(db, c),
         id=c.id,
         body=c.body,
         category=c.category,
@@ -169,17 +181,52 @@ def profile(db, p, v):
 def people(db: DB, q: str = Query("", max_length=80), era: str = "", identity: str = "") -> list[Card]:
     stmt = published
     if q := q.strip():
+        # Match only searchable public text, never memory, drafts or withdrawn sources.
+        terms = {q, *search_terms(q)}
+        hits = (
+            select(Claim.version_id)
+            .select_from(Claim)
+            .join(Evidence)
+            .join(Passage)
+            .join(Edition)
+            .join(Document)
+            .where(
+                Edition.allowed,
+                ~Document.withdrawn,
+                Claim.status == "verified",
+                Evidence.relation == "supports",
+                or_(
+                    *(
+                        field.contains(term, autoescape=True)
+                        for term in terms
+                        for field in (
+                            Claim.body,
+                            cast(Claim.keywords, Text),
+                            Passage.content,
+                            Edition.title,
+                            Edition.author,
+                        )
+                    )
+                ),
+            )
+        )
         stmt = stmt.where(
             or_(
                 Version.name.contains(q, autoescape=True),
                 cast(Version.aliases, Text).contains(q, autoescape=True),
+                Version.id.in_(hits),
             )
         ).order_by(case((Version.name == q, 0), else_=1))
     if era:
         stmt = stmt.where(Version.era == era)
     if identity:
         stmt = stmt.where(Version.identity == identity)
-    return [card(p, v) for p, v in db.execute(stmt.order_by(Person.created_at))]
+    found = [card(p, v) for p, v in db.execute(stmt.order_by(Person.created_at))]
+    if q:
+        exact = [p for p in found if q.casefold() in {s.casefold() for s in [p.name, *p.aliases]}]
+        if exact:
+            return exact
+    return found
 
 
 @router.get("/persons/{slug}")
@@ -256,7 +303,12 @@ def printing(db: DB) -> Topic:
         for n in db.scalars(select(Node).order_by(Node.created_at))
         if any(n.id in (e.source, e.target) for e in edges)
     ]
-    return Topic(title="印刷术与知识传播", nodes=nodes, edges=edges)
+    return Topic(
+        title="印刷术与知识传播",
+        question="从整版到单字，换一篇文章时，哪些工作需要重做，哪些材料可以留用？",
+        nodes=nodes,
+        edges=edges,
+    )
 
 
 @router.get("/admin/persons")

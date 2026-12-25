@@ -29,7 +29,10 @@ for (const width of [1280, 768, 360])
     await page.getByRole("button", { name: "发送" }).click();
     if (testProvider) {
       await expect(page.locator(".simulation")).toBeVisible();
-      await page.locator(".quote button").click();
+      await page
+        .locator(".quote")
+        .getByRole("button", { name: /小序 · 首句/ })
+        .click();
       await expect(page.locator(".citation")).toContainText("沙湖");
       if (width < 981) await page.getByLabel("关闭史料").click();
     } else {

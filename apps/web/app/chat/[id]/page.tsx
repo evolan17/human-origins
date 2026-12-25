@@ -23,6 +23,7 @@ import { Portrait } from "../../shared";
 import Stages from "../../stages";
 import { Button } from "../../ui/button";
 import "./chat.css";
+import { Dictate, ReadAloud, T, Gloss, useEnglish } from "../../language";
 
 type Chat = Models["Chat"];
 type Block = Models["Block"];
@@ -40,13 +41,36 @@ const labels = {
   simulation: "人物模拟 · AI",
 };
 function Bubble({ b, show }: { b: Block; show: (r: Ref) => void }) {
+  const english = useEnglish();
+  const summary = b.citations[0]?.english;
   return (
     <div className={"bubble " + b.kind}>
-      <small>{labels[b.kind]}</small>
+      <small>
+        {english
+          ? {
+              user: "You",
+              simulation: "AI simulation",
+              quote: "Original text",
+              fact: "Evidence",
+              unknown: "Unknown / disputed",
+            }[b.kind]
+          : labels[b.kind]}
+      </small>
       <p>{b.text}</p>
+      {b.kind !== "user" && (
+        <>
+          <Gloss text={summary ? "Evidence note · " + summary : null} />
+          <ReadAloud
+            text={b.text}
+            translation={b.kind === "fact" ? summary : null}
+          />
+        </>
+      )}
       {b.citations.map((r, i) => (
         <button key={r.id} onClick={() => show(r)}>
-          <BookOpen size={14} />[{i + 1}] {r.locator}
+          <BookOpen size={14} />[{i + 1}]{" "}
+          {r.disputed ? (r.relation === "refutes" ? "反驳 · " : "支持 · ") : ""}
+          {r.locator}
         </button>
       ))}
     </div>
@@ -300,7 +324,13 @@ function Content({ id }: { id: string }) {
             }}
           />
           <div className="row">
-            <small>AI 模拟内容仅供探索</small>
+            {!busy && chat.available ? (
+              <Dictate value={draft} change={set} />
+            ) : (
+              <small>
+                <T zh="AI 模拟" en="AI simulation" />
+              </small>
+            )}
             {busy ? (
               <Button
                 type="button"
@@ -319,7 +349,7 @@ function Content({ id }: { id: string }) {
                 disabled={status !== "已连接" || !draft.trim()}
               >
                 <Send size={16} />
-                发送
+                <T zh="发送" en="Send" />
               </Button>
             )}
           </div>
@@ -337,7 +367,13 @@ function Content({ id }: { id: string }) {
         <p className="note">以现代视角查验出处</p>
         {r ? (
           <div className="citation">
-            <small>史料记载</small>
+            <small>
+              {r.disputed
+                ? r.relation === "refutes"
+                  ? "争议主张 · 反驳材料"
+                  : "争议主张 · 支持材料"
+                : "史料记载"}
+            </small>
             <p>{r.body}</p>
             <small>原文摘录 · {r.locator}</small>
             <blockquote>{r.content}</blockquote>
@@ -368,7 +404,14 @@ function Content({ id }: { id: string }) {
               c.evidence.map((e) => (
                 <button
                   key={c.id + e.id}
-                  onClick={() => show({ ...e, claim_id: c.id, body: c.body })}
+                  onClick={() =>
+                    show({
+                      ...e,
+                      claim_id: c.id,
+                      body: c.body,
+                      disputed: c.status === "disputed",
+                    })
+                  }
                 >
                   <BookOpen size={15} />
                   {e.locator}

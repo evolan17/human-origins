@@ -24,6 +24,14 @@ for (const width of [1280, 768, 360])
     await page.locator(".proof").first().click();
     await expect(page.locator(".excerpt:target")).toContainText("沙湖");
     await check();
+    await page.goto("/origins");
+    await check();
+    await page.getByText("北宋笔下的山水").click();
+    await page.locator(".graph button").filter({ hasText: "王安石" }).click();
+    await expect(page.locator(".entry").first()).toContainText("持火入洞");
+    await check();
+    await page.goto("/people?q=岳陽樓記");
+    await expect(page.locator(".person h3")).toHaveText("范仲淹");
     await page.goto("/origins/printing");
     await page.getByRole("button", { name: /06/ }).click();
     await expect(page.locator(".entry").first()).toBeVisible();

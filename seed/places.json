@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "du-fu",
+    "keyword": "秋风",
+    "name": "成都 · 杜甫草堂",
+    "note": "诗作背景地，按今纪念地近似定位",
+    "lat": 30.663,
+    "lon": 104.026,
+    "source": "https://jjw.bjmtg.gov.cn/jjw/lzwh/202504/f910f5cf3033406bb56d337c7fb45835.shtml",
+    "location": "https://en.wikipedia.org/wiki/Du_Fu_Thatched_Cottage"
+  },
+  {
+    "slug": "fan-zhongyan",
+    "keyword": "岳阳楼",
+    "name": "岳阳楼",
+    "note": "文章所记建筑，不能由此推断作者到访",
+    "lat": 29.385,
+    "lon": 113.088,
+    "source": "https://zh.wikisource.org/wiki/岳陽樓記",
+    "location": "https://en.wikipedia.org/wiki/Yueyang_Tower"
+  },
+  {
+    "slug": "charles-darwin",
+    "keyword": "自然选择",
+    "name": "英国 · 唐屋",
+    "note": "初版署地 Down 附近，按今故居近似定位",
+    "lat": 51.331,
+    "lon": 0.053,
+    "source": "https://www.gutenberg.org/files/1228/1228-h/1228-h.htm",
+    "location": "https://en.wikipedia.org/wiki/Down_House"
+  },
+  {
+    "slug": "abraham-lincoln",
+    "keyword": "平等",
+    "name": "美国 · 葛底斯堡",
+    "note": "演说所在城镇，按城镇中心近似定位",
+    "lat": 39.83,
+    "lon": -77.23,
+    "source": "https://www.abrahamlincolnonline.org/lincoln/speeches/gettysburg.htm",
+    "location": "https://en.wikipedia.org/wiki/Gettysburg,_Pennsylvania"
+  }
+]

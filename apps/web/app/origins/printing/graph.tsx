@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Models } from "@origins/api";
 import { Evidence } from "../../shared";
 const labels: Record<string, string> = {
+  MENTIONS: "档案提及",
   PROCESS_STEP: "下一道工序",
   CONTRIBUTED_TO: "技术贡献",
   DOCUMENTED_IN: "见于文献",
@@ -23,7 +24,7 @@ export default function Graph({ data }: { data: Models["Topic"] }) {
             aria-pressed={focus.id === n.id}
             onClick={() => set(n)}
           >
-            <small>0{i + 1}</small>
+            <small>{String(i + 1).padStart(2, "0")}</small>
             {n.label}
           </button>
         ))}
@@ -52,13 +53,14 @@ export default function Graph({ data }: { data: Models["Topic"] }) {
         </div>
         <aside>
           <h3>{focus.label}</h3>
+          {focus.code === "work" && !focus.slug && (
+            <Link href={"/sources/" + focus.id}>查阅文献 →</Link>
+          )}
           {focus.slug && (
             <Link href={"/people/" + focus.slug}>查看人物档案 →</Link>
           )}
           <p>现代观察</p>
-          <p>
-            从整版到单字，换一篇文章时，哪些工作需要重做，哪些材料可以留用？
-          </p>
+          <p>{data.question}</p>
         </aside>
       </div>
     </section>

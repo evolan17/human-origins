@@ -1,4 +1,5 @@
 import Stages from "../../stages";
+import { Gloss, T } from "../../language";
 import Link from "next/link";
 import { Profile } from "@origins/api";
 import { Heading, Portrait, Evidence, load } from "../../shared";
@@ -23,7 +24,11 @@ export default async function Page(props: Props) {
       <section className="profile">
         <div>
           <Portrait p={p} />
-          <small>人物图像为 AI 艺术想象</small>
+          {["su-shi", "li-qingzhao", "bi-sheng"].includes(p.slug) && (
+            <small>
+              <T zh="人物图像为 AI 艺术想象" en="AI artistic interpretation" />
+            </small>
+          )}
         </div>
         <div>
           <div className="kicker">
@@ -50,6 +55,7 @@ export default async function Page(props: Props) {
                   {f.status === "disputed" && "【争议】"}
                   {f.body}
                 </p>
+                <Gloss text={f.english} />
                 {f.evidence.map((e) => (
                   <Evidence key={e.id} proof={e} />
                 ))}
@@ -68,6 +74,7 @@ export default async function Page(props: Props) {
                       : ""}
                   {f.body}
                 </p>
+                <Gloss text={f.english} />
                 {f.evidence.map((e) => (
                   <Evidence key={e.id} proof={e} />
                 ))}

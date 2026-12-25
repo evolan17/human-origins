@@ -1,3 +1,4 @@
+import { T } from "./language";
 import Link from "next/link";
 import { ArrowRight, Sun } from "lucide-react";
 import { api, Card, Models, Profile } from "@origins/api";
@@ -17,11 +18,16 @@ export default async function Home() {
     <main>
       <div className="hero">
         <div className="wrap">
-          <div className="kicker">历史人物数字博物馆</div>
+          <div className="kicker">
+            <T
+              zh="历史人物数字博物馆"
+              en="Digital museum of historical figures"
+            />
+          </div>
           <h1>
-            与过去的人相遇，
+            <T zh="与过去的人相遇，" en="Meet the past." />
             <br />
-            理解今天的世界。
+            <T zh="理解今天的世界。" en="Explore our world." />
           </h1>
           <SearchBar />
           <div className="hot">

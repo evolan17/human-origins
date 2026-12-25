@@ -1,4 +1,3 @@
-import os
 from datetime import datetime
 from typing import Literal
 from uuid import UUID, uuid5
@@ -6,7 +5,7 @@ from uuid import UUID, uuid5
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict
 from redis.exceptions import RedisError
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 
 from .auth import DB, Member, limited, redis
 from .catalog import Card, Period, Proof, card, published, require
@@ -28,19 +27,21 @@ from .db import (
     Version,
     now,
 )
+from .gateway import safe_model
+from .operations import options
 
 router = APIRouter()
 LIVE = ("queued", "running")
 
 
-def config():
+def config(db=None):
+    policy = options(db).policy
     return {
-        "provider": os.getenv("LLM_PROVIDER", "openai-compatible"),
-        "model": os.getenv("LLM_MODEL", ""),
+        "provider": "openai-compatible",
+        "model": policy.model,
         "budget": {
-            "timeout": min(max(float(os.getenv("LLM_TIMEOUT_SECONDS", "60")), 1), 180),
-            "tokens": min(max(int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "1200")), 64), 4096),
-            "protocol": "blocks-v1",
+            **policy.model_dump(exclude={"model"}, exclude_none=True),
+            "protocol": "blocks-v2",
         },
     }
 
@@ -51,8 +52,10 @@ class NewChat(BaseModel):
 
 
 class Ref(Proof):
+    english: str | None = None
     claim_id: UUID
     body: str
+    disputed: bool = False
 
 
 class Block(BaseModel):
@@ -136,6 +139,10 @@ def hidden():
 
 def snapshot(db, r):
     s = Snapshot.model_validate(r)
+    s.budget = {k: v for k, v in s.budget.items() if k not in ("input_price", "output_price")}
+    s.model = safe_model(s.model)
+    if s.provider != "openai-compatible":
+        s.provider = "未识别"
     if not available(db, db.get(Version, r.version_id)):
         return s.model_copy(update={"result": [Block(**b) for b in hidden()]})
     return s
@@ -177,7 +184,7 @@ def chats(db: DB, user: Member) -> list[Chat]:
         view(db, c)
         for c in db.scalars(
             select(Conversation)
-            .where(Conversation.user_id == user.id)
+            .where(Conversation.user_id == user.id, Conversation.room_id.is_(None))
             .order_by(Conversation.created_at.desc())
         )
     ]
@@ -190,7 +197,8 @@ def read(cid: UUID, db: DB, user: Member) -> Chat:
 
 @router.delete("/conversations/{cid}")
 def erase(cid: UUID, db: DB, user: Member) -> bool:
-    own(db, cid, user.id, True)
+    if own(db, cid, user.id, True).room_id:
+        raise HTTPException(409, "请从圆桌记录中删除整场讨论")
     runs = db.scalars(select(Run.id).where(Run.conversation_id == cid)).all()
     db.execute(delete(Conversation).where(Conversation.id == cid))
     db.commit()
@@ -263,11 +271,32 @@ def publish(e):
         pass
 
 
-def accept(db, uid, cid, req, content):
+def accept(db, uid, cid, req, content, turn=None):
     db.get(User, uid, with_for_update=True)
     c = own(db, cid, uid, True)
     r = db.scalar(select(Run).where(Run.conversation_id == cid, Run.request_id == req))
     if not r:
+        if c.room_id:
+            members = db.scalars(
+                select(Conversation).where(
+                    Conversation.room_id == c.room_id, Conversation.user_id == uid
+                )
+            ).all()
+            if not all(available(db, db.get(Version, m.version_id)) for m in members):
+                raise HTTPException(409, "圆桌档案已撤回")
+            finished = select(Run).where(
+                Run.conversation_id.in_([m.id for m in members]), Run.state == "completed"
+            )
+            count = db.scalar(select(func.count()).select_from(finished.subquery()))
+            if count != turn or c.seat != count % len(members):
+                raise HTTPException(409, "轮次已更新，请重新进入圆桌")
+            if c.seat:
+                last = db.scalar(finished.order_by(Run.created_at.desc()).limit(1))
+                question = db.scalar(
+                    select(Message).where(Message.run_id == last.id, Message.role == "user")
+                )
+                if question.content[0]["text"] != content:
+                    raise HTTPException(409, "本轮问题不能更改")
         if not available(db, db.get(Version, c.version_id)):
             raise HTTPException(409, "当前档案已撤回")
         if db.scalar(
@@ -275,7 +304,7 @@ def accept(db, uid, cid, req, content):
         ):
             raise HTTPException(409, "已有对话正在生成，请先停止或稍后重试")
         limited("model:" + str(uid), 30, 60)
-        r = Run(conversation_id=cid, version_id=c.version_id, request_id=req, **config())
+        r = Run(conversation_id=cid, version_id=c.version_id, request_id=req, **config(db))
         db.add(r)
         db.flush()
         db.add_all(

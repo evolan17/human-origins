@@ -21,6 +21,7 @@ class Payload(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     content: str | None = Field(None, min_length=1, max_length=1200)
     after: int = Field(0, ge=0, le=100000)
+    turn: int | None = Field(None, ge=0)
 
 
 class Command(BaseModel):
@@ -99,7 +100,7 @@ def process(token, cmd, subs):
                 subs[r.id] = cmd.payload.after
             return [event("pong", cid=cid)]
         if cmd.type == "message.send" and cid and cmd.request_id and cmd.payload.content:
-            r, ack = accept(db, uid, cid, cmd.request_id, cmd.payload.content)
+            r, ack = accept(db, uid, cid, cmd.request_id, cmd.payload.content, cmd.payload.turn)
             subs.setdefault(r.id, 1)
             return [ack]
         if cmd.type in ("run.resume", "agent.cancel") and cmd.run_id:

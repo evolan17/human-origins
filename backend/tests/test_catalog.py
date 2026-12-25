@@ -33,8 +33,18 @@ def test_seed():
     seed()
     assert people == c.get("persons").json()
     assert [p["name"] for p in people[:3]] == names
+    assert c.get("persons", params={"q": "苏軾"}).json() == people[:1]
+    assert c.get("persons", params={"q": "苏轼"}).json() == people[:1]
+    for term, slug in [
+        ("淋雨", "su-shi"),
+        ("岳陽樓記", "fan-zhongyan"),
+        ("先天下之憂", "fan-zhongyan"),
+        ("褒禅山", "wang-anshi"),
+    ]:
+        assert [item["slug"] for item in c.get("persons", params={"q": term}).json()] == [slug]
     assert c.get("persons", params={"q": "苏軾", "era": "北宋", "identity": "词人"}).json() == people[:1]
-    for p in people[:3]:
+    assert {"杜甫", "司马光", "苏辙", "林肯", "达尔文"} <= {p["name"] for p in people}
+    for p in people:
         profile = c.get("persons/" + p["slug"]).json()
         assert profile["unknowns"] and profile["stages"]
         for f in profile["claims"]:

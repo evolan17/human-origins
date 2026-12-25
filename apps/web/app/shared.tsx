@@ -1,3 +1,4 @@
+import { T } from "./language";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Search, ArrowRight } from "lucide-react";
 import { Card, Models, api, ApiError } from "@origins/api";
@@ -20,10 +21,10 @@ export function SearchBar({ value = "" }: { value?: string }) {
         name="q"
         maxLength={80}
         defaultValue={value}
-        placeholder="输入人物姓名或别名"
+        placeholder="姓名、作品或原文关键词"
       />
       <button>
-        搜索
+        <T zh="搜索" en="Search" />
         <ArrowRight size={17} />
       </button>
     </form>
@@ -34,7 +35,7 @@ export function Portrait({ p }: { p: Card }) {
   return (
     <div
       className={"portrait " + (index < 0 ? "monogram" : "")}
-      aria-label={p.name + " · AI 艺术想象"}
+      aria-label={p.name + (index < 0 ? " · 姓名字牌" : " · AI 艺术想象")}
       role="img"
       style={{ backgroundPosition: index * 50 + "% center" }}
     >
@@ -55,7 +56,12 @@ export function People({ people }: { people: Card[] }) {
             <h3>{p.name}</h3>
             <p>{p.identity}</p>
             <span>
-              {p.limited ? "有限档案" : "走进档案"} <ArrowUpRight size={15} />
+              {p.limited ? (
+                <T zh="有限档案" en="Limited record" />
+              ) : (
+                <T zh="走进档案" en="View record" />
+              )}{" "}
+              <ArrowUpRight size={15} />
             </span>
           </div>
         </Link>
