@@ -1,29 +1,30 @@
+"use client";
 import { T } from "../language";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
+import { rooms } from "../rooms";
 import "./library.css";
+
 export default function Layout({ children }: { children: ReactNode }) {
+  const path = usePathname();
   return (
     <main className="wrap page library">
-      <div className="libraryNav">
-        <Link href="/explore">
-          <T zh="证据检索" en="Search" />
-        </Link>
-        <Link href="/explore/relations">
-          <T zh="人物关系" en="Connections" />
-        </Link>
-        <Link href="/explore/works">
-          <T zh="作品馆" en="Works" />
-        </Link>
-        <Link href="/explore/timeline">
-          <T zh="全球时间轴" en="Timeline" />
-        </Link>
-        <Link href="/explore/atlas">
-          <T zh="历史地图" en="Map" />
-        </Link>
-        <Link href="/explore/roundtable">
-          <T zh="跨时空圆桌" en="Roundtable" />
-        </Link>
+      <div className="libraryNav" role="navigation" aria-label="馆藏探索">
+        {rooms.map(({ url, zh, en, Icon }) => (
+          <Link
+            key={url}
+            href={url}
+            aria-current={
+              url === path || (url !== "/explore" && path.startsWith(url + "/"))
+                ? "page"
+                : undefined
+            }
+          >
+            <Icon size={18} />
+            <T zh={zh} en={en} />
+          </Link>
+        ))}
       </div>
       {children}
     </main>

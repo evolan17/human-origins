@@ -18,6 +18,8 @@
   max-width: 148px;
   margin: auto;
   border-radius: 50%;
+  aspect-ratio: 1;
+  border: 1px solid var(--rim);
 }
 .left > small,
 .left h2 {
@@ -32,12 +34,12 @@
 }
 .left .stage,
 .shelf {
-  border-top: 1px solid #ccc3ae;
+  border-top: 1px solid var(--line);
   padding-top: 20px;
   margin: 22px 0;
 }
 .right {
-  background: #f6f2e9;
+  background: #101d29;
 }
 .right blockquote {
   font-size: 20px;
@@ -51,14 +53,27 @@
   align-items: center;
   gap: 7px;
   font-size: 14px;
-  color: #865027;
+  color: var(--gold);
   padding: 7px 0;
+}
+.bubble button {
+  display: inline-flex;
+  margin: 4px 18px 0 0;
+  vertical-align: middle;
+}
+.bubble .voice {
+  color: var(--muted);
+}
+.bubble button:hover,
+.bubble .voice[aria-pressed="true"] {
+  color: #ffe5b2;
 }
 .center {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: #fffdf7;
+  background:
+    radial-gradient(ellipse at 70% -10%, #173443, transparent 68%), var(--ink);
 }
 .topline {
   padding: 15px 6%;
@@ -95,7 +110,7 @@
 }
 .bubble small {
   letter-spacing: 0.08em;
-  color: #755230;
+  color: var(--gold);
 }
 .bubble p {
   white-space: pre-wrap;
@@ -118,27 +133,28 @@
   color: white;
   text-align: left;
   width: fit-content;
-  background: #28493f;
+  background: #1e5059;
   margin-left: auto;
   border-radius: 13px 2px 13px 13px;
   padding: 10px 19px;
 }
 .warning {
-  color: #92462b;
+  color: #ffcba0;
   font-size: 14px;
   padding: 15px 20px;
   margin-bottom: 18px;
-  background: #f8eee1;
+  background: #3d2b28;
 }
 .composer {
   margin: 10px 5% 26px;
-  border: 1px solid #c1baac;
+  border: 1px solid var(--rim);
   border-radius: 10px;
   padding: 13px 15px;
-  box-shadow: 0 5px 20px #4938180d;
+  background: var(--paper);
+  box-shadow: 0 5px 20px #010b1944;
 }
 .composer:focus-within {
-  border-color: var(--green);
+  border-color: var(--gold);
 }
 .composer textarea {
   width: 100%;
@@ -195,7 +211,7 @@
   .shade {
     position: fixed;
     inset: 0;
-    background: #162b2570;
+    background: #010b19aa;
     z-index: 20;
   }
   .composer {

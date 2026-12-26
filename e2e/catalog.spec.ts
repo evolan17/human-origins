@@ -62,3 +62,36 @@ test("登录回跳与收藏持久化", async ({ page }) => {
   await page.getByText("退出登录").click();
   await expect(page.getByText("登录", { exact: true })).toBeVisible();
 });
+
+for (const width of [390, 1280]) {
+  test("首页赏画、人物翻页与对话阶段 " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByRole("button", { name: "赏画", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "赏画" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    const first = page.locator(".person").first();
+    await expect(first).toBeInViewport({ ratio: 0.95 });
+    await page.getByRole("button", { name: "下一组人物" }).click();
+    await expect(first).not.toBeInViewport();
+    await page.getByRole("button", { name: "上一组人物" }).click();
+    await expect(first).toBeInViewport({ ratio: 0.95 });
+    await page.getByRole("button", { name: "选择苏轼的对话阶段" }).click();
+    const dialog = page.getByRole("dialog", { name: "选择苏轼的对话阶段" });
+    const stage = dialog.getByRole("combobox");
+    await stage.selectOption({ index: 0 });
+    const id = await stage.inputValue();
+    await dialog.getByRole("button", { name: "与苏轼对话" }).click();
+    await page.waitForURL("**/auth?next=*");
+    expect(new URL(page.url()).searchParams.get("next")).toBe(
+      "/people/su-shi?stage=" + id,
+    );
+    await page.getByText(/还没有账号/).click();
+    await page.getByLabel("邮箱").fill(randomUUID() + "@example.org");
+    await page.getByLabel("密码").fill(randomUUID());
+    await page.getByRole("button", { name: "注册并登录" }).click();
+    await expect(page.locator("h1")).toHaveText("苏轼");
+    await expect(page.getByRole("combobox")).toHaveValue(id);
+  });
+}

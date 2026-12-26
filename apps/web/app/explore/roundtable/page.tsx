@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { Portrait } from "../../shared";
 import { T } from "../../language";
 import Link from "next/link";
 import { useMe, enter } from "../../shell";
@@ -93,7 +94,10 @@ export default function Tables() {
       <div className="folioGrid">
         {profiles.map((p) => (
           <article key={p.id} className="folio">
-            <label>
+            <label className="seat">
+              <span aria-hidden="true">
+                <Portrait p={p} />
+              </span>
               <input
                 type="checkbox"
                 checked={!!stages[p.id]}

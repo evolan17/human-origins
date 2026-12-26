@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Profile } from "@origins/api";
 import { Heading, Portrait, Evidence, load } from "../../shared";
 import { Star } from "../../shell";
+import { portraits } from "../../portraits";
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ stage?: string }>;
@@ -24,7 +25,7 @@ export default async function Page(props: Props) {
       <section className="profile">
         <div>
           <Portrait p={p} />
-          {["su-shi", "li-qingzhao", "bi-sheng"].includes(p.slug) && (
+          {portraits.includes(p.slug) && (
             <small>
               <T zh="人物图像为 AI 艺术想象" en="AI artistic interpretation" />
             </small>

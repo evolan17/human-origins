@@ -1,10 +1,13 @@
 "use client";
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { api } from "@origins/api";
 import { useEnglish } from "../language";
 import { Button } from "../ui/button";
 export default function Auth() {
   const en = useEnglish();
+  // Static HTML can appear before React has bound the mode and submit handlers.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [register, set] = useState(false),
     [error, fail] = useState(""),
     [busy, wait] = useState(false);
@@ -33,7 +36,7 @@ export default function Auth() {
   }
   return (
     <main className="auth">
-      <form className="sheet" onSubmit={submit}>
+      <form className="sheet" method="post" onSubmit={submit}>
         <div className="kicker">人间来处</div>
         <h1>
           {en
@@ -61,7 +64,7 @@ export default function Auth() {
           />
         </label>
         <p role="alert">{error}</p>
-        <Button className="w-full" disabled={busy}>
+        <Button className="w-full" disabled={!ready || busy}>
           {en
             ? register
               ? "Register and sign in"
@@ -73,6 +76,7 @@ export default function Auth() {
         <button
           className="swap"
           type="button"
+          disabled={!ready || busy}
           onClick={() => {
             set(!register);
             fail("");

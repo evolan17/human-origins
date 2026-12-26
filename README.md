@@ -8,6 +8,7 @@
 
 | 入口 | 操作 |
 | --- | --- |
+| [首页](http://localhost:8080/) | 点击“赏画”查看山水全景。用箭头或滑动浏览人物，点击肖像查看档案，点击对话图标选择人生阶段。 |
 | [证据检索](http://localhost:8080/explore) | 试试“谁关心贫苦百姓”或 evolution。检索结果附原文与出处 |
 | [人物关系](http://localhost:8080/explore/relations) | 选择人物查看已发布专题中的人物关联。箭头表示提及，实际关系请读证据 |
 | [作品馆](http://localhost:8080/explore/works) | 按题名、作者、原文和人物搜索，按时期筛选，进入作品核对版本 |
@@ -128,4 +129,4 @@ pnpm generate
 - `backend/app` 包含鉴权、版本审核、检索、模型适配、会话及 WebSocket。迁移见 `backend/migrations/versions`。原文定位、授权和取得日期见 `seed/archives.json` 与 `backend/app/seed.py`。
 - `contracts` 与 `packages` 存放导出的 OpenAPI、双向事件 Schema、生成类型和原生 WebSocket 客户端。写操作先请求 GET /api/v1/auth/me，再携带同源 Cookie、Origin 和 X-CSRF-Token。WebSocket 地址为 `ws://localhost:8080/api/v1/realtime`。
 - 会话固定在创建时的档案和阶段。请求按会话与 request_id 去重，消息、run、outbox 原子写入。投递允许重复，worker 以数据库锁和状态条件领取并终结。Redis Streams 每个 run 最多 128 个事件，保留一小时。客户端按序重放，事件缺失时读 GET /api/v1/runs/{id} 及消息快照。取消期间会检查状态并关闭本地模型流，供应商侧可能仍有计费。
-- [本次馆藏与圆桌验收](docs/library.md) · [MVP 验收记录](docs/mvp/acceptance.md) · [早期增量验收](docs/increment.md) · [最小评测集](evaluations/cases.json) · [插画来源及提示词](docs/mvp/art.md)
+- [本次馆藏与圆桌验收](docs/library.md) · [MVP 验收记录](docs/mvp/acceptance.md) · [早期增量验收](docs/increment.md) · [最小评测集](evaluations/cases.json) · [夜游馆插画与字体](docs/mvp/night-art.md) · [初版插画](docs/mvp/art.md)

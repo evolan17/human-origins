@@ -23,7 +23,7 @@ export default function Atlas({ places }: { places: Models["Place"][] }) {
           position: "relative",
           overflow: "hidden",
           aspectRatio: "2 / 1",
-          background: "#224641",
+          background: "#132f3f",
           margin: "22px 0",
           borderRadius: 6,
         }}
@@ -49,14 +49,14 @@ export default function Atlas({ places }: { places: Models["Place"][] }) {
                 top: y(p.lat) + "%",
                 left: x(p.lon) + "%",
                 transform: "translate(-50%,-50%)",
-                background: i === k ? "#963d27" : "#fff6d7",
+                background: i === k ? "#b65037" : "#fff6d7",
                 color: i === k ? "white" : "#233b35",
                 fontSize: 13,
                 width: 22,
                 height: 22,
                 borderRadius: "50%",
                 border: "1px solid white",
-                boxShadow: "0 0 0 4px #85391455",
+                boxShadow: "0 0 0 4px #f0c58145",
                 zIndex: i === k ? 2 : 1,
               }}
             >

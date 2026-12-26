@@ -29,7 +29,10 @@ export default function Stages({
   async function start() {
     if (!me)
       return enter(
-        location.pathname + "?stage=" + encodeURIComponent(id || ""),
+        "/people/" +
+          encodeURIComponent(p.slug) +
+          "?stage=" +
+          encodeURIComponent(id || ""),
       );
     wait(true);
     try {

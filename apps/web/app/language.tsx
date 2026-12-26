@@ -1,4 +1,5 @@
 "use client";
+import { Globe2, Mic, Volume2, Square } from "lucide-react";
 import {
   createContext,
   ReactNode,
@@ -40,6 +41,7 @@ export function LanguageSwitch() {
       className="languageSwitch"
       onClick={toggle}
     >
+      <Globe2 size={18} aria-hidden />
       {english ? "中文" : "EN"}
     </button>
   );
@@ -157,6 +159,11 @@ export function Dictate({
         onClick={begin}
       >
         {active ? (
+          <Square size={14} aria-hidden />
+        ) : (
+          <Mic size={16} aria-hidden />
+        )}
+        {active ? (
           <T zh="停止听写" en="Stop dictation" />
         ) : (
           <T zh="语音输入" en="Dictate" />
@@ -230,6 +237,11 @@ export function ReadAloud({
         aria-pressed={playing}
         onClick={read}
       >
+        {playing ? (
+          <Square size={14} aria-hidden />
+        ) : (
+          <Volume2 size={16} aria-hidden />
+        )}
         {playing ? (
           <T zh="停止朗读" en="Stop reading" />
         ) : (

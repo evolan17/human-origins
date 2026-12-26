@@ -32,7 +32,7 @@ export function enter(path: string) {
 }
 export function Star({ id }: { id: string }) {
   const qc = useQueryClient(),
-    { data: me } = useMe(),
+    { data: me, isLoading } = useMe(),
     { data } = useStars();
   const on = data?.some((p) => p.id === id);
   const [busy, set] = useState(false);
@@ -50,7 +50,7 @@ export function Star({ id }: { id: string }) {
     }
   }
   return (
-    <Button variant="outline" disabled={busy} onClick={toggle}>
+    <Button variant="outline" disabled={busy || isLoading} onClick={toggle}>
       <Bookmark size={17} fill={on ? "currentColor" : "none"} />
       {on ? "取消收藏" : "收藏"}
     </Button>
@@ -71,11 +71,29 @@ function Header() {
     <header>
       <div className="wrap row mast">
         <Link href="/" className="brand">
-          <b>
-            人间
-            <br />
-            来处
-          </b>
+          <svg
+            className="mark"
+            viewBox="0 0 52 52"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 32a23 23 0 1 1 44 0M5 35c9-2 12 2 21 1s14-4 21-1M8 39c6-1 11 2 18 1s11-3 18-2M12 43c11 1 15 2 28-1M18 47q8 3 16-1"
+              strokeLinecap="round"
+            />
+            <path
+              d="M3 31l9-10 4 4L26 11l8 13 4-5 11 12M10 33l7-9m-3 10 12-19-5 14 6-6 7 9M30 31l8-10-3 7 4-2 5 6"
+              strokeLinejoin="round"
+            />
+            <circle
+              cx="15.6"
+              cy="14.8"
+              r="3.5"
+              fill="currentColor"
+              stroke="none"
+            />
+          </svg>
           人间来处
         </Link>
         <nav className={open ? "opened" : ""}>
@@ -114,6 +132,7 @@ function Header() {
           </Link>
           <button
             className="hamb"
+            aria-expanded={open}
             aria-label="切换导航"
             onClick={() => set(!open)}
           >

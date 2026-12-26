@@ -1,8 +1,12 @@
-import { T } from "./language";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Search, ArrowRight } from "lucide-react";
+import { T } from "./language";
+import { ArrowUpRight, BookOpen, ArrowRight } from "lucide-react";
 import { Card, Models, api, ApiError } from "@origins/api";
 import { notFound } from "next/navigation";
+import { QuickTalk } from "./museum";
+import { portraits } from "./portraits";
+export { SearchBar } from "./museum";
+
 export async function load<T>(path: string) {
   try {
     return await api<T>(path);
@@ -11,64 +15,59 @@ export async function load<T>(path: string) {
     throw e;
   }
 }
-export function SearchBar({ value = "" }: { value?: string }) {
-  return (
-    <form action="/people" role="search" className="search">
-      <Search size={20} />
-      <input
-        aria-label="搜索人物"
-        type="search"
-        name="q"
-        maxLength={80}
-        defaultValue={value}
-        placeholder="姓名、作品或原文关键词"
-      />
-      <button>
-        <T zh="搜索" en="Search" />
-        <ArrowRight size={17} />
-      </button>
-    </form>
-  );
-}
+
 export function Portrait({ p }: { p: Card }) {
-  const index = ["su-shi", "li-qingzhao", "bi-sheng"].indexOf(p.slug);
+  const index = portraits.indexOf(p.slug);
+  const offset = index % 5;
   return (
     <div
-      className={"portrait " + (index < 0 ? "monogram" : "")}
+      className={
+        "portrait " +
+        (index < 0 ? "monogram" : index < 5 ? "firstScroll" : "secondScroll")
+      }
       aria-label={p.name + (index < 0 ? " · 姓名字牌" : " · AI 艺术想象")}
       role="img"
-      style={{ backgroundPosition: index * 50 + "% center" }}
+      style={
+        index < 0
+          ? undefined
+          : { backgroundPosition: 0.17 + offset * 24.915 + "% 21%" }
+      }
     >
       {index < 0 ? p.name[0] : null}
     </div>
   );
 }
+
 export function People({ people }: { people: Card[] }) {
   return (
     <div className="cards">
       {people.map((p) => (
-        <Link key={p.id} className="person" href={"/people/" + p.slug}>
-          <div className="art">
-            <Portrait p={p} />
-          </div>
-          <div className="cardtext">
-            <small>{p.era}</small>
-            <h3>{p.name}</h3>
-            <p>{p.identity}</p>
-            <span>
-              {p.limited ? (
+        <article className="figure" key={p.id}>
+          <Link className="person" href={"/people/" + p.slug}>
+            <div className="art">
+              <Portrait p={p} />
+            </div>
+            {p.limited && (
+              <small className="limited">
                 <T zh="有限档案" en="Limited record" />
-              ) : (
-                <T zh="走进档案" en="View record" />
-              )}{" "}
-              <ArrowUpRight size={15} />
-            </span>
-          </div>
-        </Link>
+              </small>
+            )}
+            <div className="cardtext">
+              <h3>{p.name}</h3>
+              <p>
+                {p.era}
+                <span>·</span>
+                {p.identity}
+              </p>
+            </div>
+          </Link>
+          <QuickTalk person={p} />
+        </article>
       ))}
     </div>
   );
 }
+
 export function Heading({
   title,
   tag,
@@ -83,6 +82,7 @@ export function Heading({
   return (
     <div className="row heading">
       <h2>
+        <span className="ornament" aria-hidden />
         {title}
         <small>{tag}</small>
       </h2>
@@ -95,6 +95,7 @@ export function Heading({
     </div>
   );
 }
+
 export function Evidence({ proof }: { proof: Models["Proof"] }) {
   return (
     <a

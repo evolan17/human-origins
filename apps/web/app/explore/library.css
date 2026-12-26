@@ -16,7 +16,7 @@
 .libraryNav a:hover,
 .library a:hover,
 .choices a[aria-current="true"] {
-  color: #8d462a;
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 6px;
 }
@@ -31,10 +31,10 @@
 .library select,
 .library input[type="number"],
 .library .outlineBtn {
-  border: 1px solid #b7ad95;
+  border: 1px solid var(--line);
   border-radius: 5px;
   padding: 7px 12px;
-  background: #fffdf6;
+  background: var(--paper);
 }
 .folioGrid {
   display: grid;
@@ -45,10 +45,10 @@
 .folio {
   position: relative;
   padding: 24px;
-  background: #fffdf7;
-  border: 1px solid #dfd7c4;
-  border-top: 3px solid var(--gold);
-  border-radius: 3px;
+  background: linear-gradient(145deg, #152a37, #0e1926);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--rim);
+  border-radius: 9px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -63,7 +63,7 @@
 }
 .folio small,
 .library .caption {
-  color: #805329;
+  color: var(--gold);
   letter-spacing: 0.05em;
 }
 .folio .proof {
@@ -79,5 +79,77 @@
   }
   .folio {
     padding: 18px;
+  }
+}
+
+.libraryNav {
+  gap: 10px clamp(15px, 2.7vw, 48px);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: #bbcbd3;
+  padding-bottom: 20px;
+  margin-bottom: 38px;
+}
+.libraryNav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.libraryNav a[aria-current] {
+  color: var(--gold);
+}
+.library .choices a[aria-current="true"],
+.folio:has(input:checked) {
+  border-color: var(--gold);
+  background: #1d3540;
+}
+.library textarea {
+  background: var(--paper);
+  border: 1px solid var(--rim);
+  border-radius: 8px;
+  padding: 14px;
+}
+.seat {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.seat > span {
+  width: 52px;
+  margin-right: 6px;
+}
+.seat .portrait {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--rim);
+}
+.seat input {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 720px) {
+  .libraryNav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 14px;
+    gap: 14px 4px;
+    letter-spacing: 0;
+  }
+  .libraryNav a {
+    gap: 4px;
+  }
+  .libraryNav svg {
+    width: 15px;
+  }
+  .choices {
+    gap: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .libraryNav svg {
+    display: none;
   }
 }

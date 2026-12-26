@@ -21,7 +21,7 @@ export default function Diagram({ data }: { data: Models["Topic"] }) {
         <svg
           viewBox="0 0 480 444"
           width="100%"
-          style={{ maxWidth: 600, background: "#efeadd", marginBlock: 16 }}
+          style={{ maxWidth: 600, background: "#101f2c", marginBlock: 16 }}
           aria-label="人物关系连线"
         >
           <defs>
@@ -34,14 +34,14 @@ export default function Diagram({ data }: { data: Models["Topic"] }) {
               markerHeight={7}
               orient="auto"
             >
-              <path d="M0 0L10 5L0 10Z" fill="#905b32" />
+              <path d="M0 0L10 5L0 10Z" fill="#d4b277" />
             </marker>
           </defs>
           <circle
             cx="240"
             cy="222"
             r="164"
-            stroke="#bcad91"
+            stroke="#486370"
             fill="none"
             strokeDasharray="4 6"
           />
@@ -56,7 +56,7 @@ export default function Diagram({ data }: { data: Models["Topic"] }) {
                 y1={y}
                 x2={u - 46 * Math.cos(angle)}
                 y2={v - 46 * Math.sin(angle)}
-                stroke="#905b32"
+                stroke="#d4b277"
                 strokeWidth={
                   active === e.source || active === e.target ? 3 : 1.5
                 }
@@ -73,15 +73,15 @@ export default function Diagram({ data }: { data: Models["Topic"] }) {
             >
               <circle
                 r="42"
-                stroke="#997953"
-                fill={active === n.id ? "#233b35" : "#fffaf1"}
+                stroke="#ceac70"
+                fill={active === n.id ? "#236273" : "#142a3d"}
               />
               <text
                 x="0"
                 y="7"
                 fontSize={n.label.length > 3 ? 14 : 21}
                 textAnchor="middle"
-                fill={active === n.id ? "white" : "#233b35"}
+                fill={active === n.id ? "white" : "#f8e6be"}
               >
                 {n.label}
               </text>

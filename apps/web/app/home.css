@@ -1,0 +1,471 @@
+.home {
+  background: var(--ink);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(0deg, var(--ink), transparent 17%),
+    linear-gradient(90deg, #050e19a1, transparent 56%),
+    url("/moon-river.webp") 60% 44% / cover;
+}
+.hero > .wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(413px, 33.33vw, 670px);
+  padding-block: 45px 53px;
+}
+.heroCopy {
+  width: min(49%, 550px);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  letter-spacing: 0.31em;
+  color: var(--gold);
+}
+.eyebrow span {
+  height: 1px;
+  width: 48px;
+  background: linear-gradient(90deg, #dfba7155, var(--gold));
+  position: relative;
+}
+.eyebrow span:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 0;
+  top: -3px;
+  background: var(--gold);
+  box-shadow: 0 0 14px #ffcd6e88;
+}
+.hero h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  font: 400 clamp(60px, 6.5vw, 96px)/1.14 var(--brush);
+  color: #fff2d7;
+  letter-spacing: 0.02em;
+  margin: 17px 0 10px -0.05em;
+  text-shadow: 0 3px 22px #ffc77725;
+}
+.seal {
+  writing-mode: vertical-rl;
+  display: inline-block;
+  flex: none;
+  font: 400 0.215em/1 var(--brush);
+  color: #ffe4bd;
+  background: #a73727;
+  border: 1px solid #ca6845;
+  border-radius: 0.23em;
+  box-shadow:
+    inset 0 0 0 1px #923421,
+    inset 0 0 0 2px #f5bd895c;
+  letter-spacing: 0.05em;
+  padding: 0.28em 0.16em;
+  transform: rotate(5deg);
+}
+.heroCopy > p {
+  font-size: clamp(17px, 1.35vw, 21px);
+  letter-spacing: 0.12em;
+  color: #dddacf;
+  text-shadow: 0 1px 5px #030d18;
+}
+.heroCopy .search {
+  margin-top: clamp(23px, 2.15vw, 36px);
+}
+.hot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  margin-top: 15px;
+  color: #e0c59a;
+  font-size: 14px;
+}
+.hot span {
+  color: #9baab8;
+  padding-right: 18px;
+  border-right: 1px solid var(--line);
+  line-height: 1.1;
+}
+.hot a:hover {
+  color: #ffe2ac;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.inspect {
+  position: absolute;
+  bottom: 9%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 6px 15px;
+  border: 1px solid #e5dabb55;
+  border-radius: 22px;
+  color: #f6e3bf;
+  backdrop-filter: blur(10px);
+  background: #04111d66;
+}
+.inspect:hover {
+  border-color: var(--gold);
+}
+.panorama {
+  width: min(96vw, 234vh);
+}
+.panorama-art {
+  aspect-ratio: 3;
+  background: url("/moon-river.webp") center / cover;
+}
+.panorama .row {
+  padding: 10px 16px;
+  color: var(--gold);
+  font-size: 14px;
+}
+.stardust {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.stardust i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe499;
+  box-shadow: 0 0 7px 1px #edb33d;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(25px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.84;
+  }
+  99% {
+    transform: translate(15px, -55px);
+    opacity: 0;
+  }
+}
+html[lang="en"] .hero h1 {
+  font:
+    normal clamp(46px, 5.1vw, 74px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+html[lang="en"] .eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+html[lang="en"] .heroCopy > p {
+  letter-spacing: 0;
+}
+.flow {
+  padding: clamp(20px, 2vw, 35px) 0 64px;
+}
+.galleryHead {
+  gap: 22px;
+  margin-bottom: 23px;
+}
+.galleryHead:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #b49a655c, #b49a6518);
+}
+.galleryHead > :last-child {
+  order: 1;
+}
+.galleryControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.galleryControls .inline {
+  margin-left: 15px;
+}
+.galleryScroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+.galleryScroll::-webkit-scrollbar {
+  display: none;
+}
+.galleryScroll .cards {
+  display: flex;
+}
+.galleryScroll .figure {
+  flex: 0 0 calc((100% + var(--gutter)) / var(--columns) - var(--gutter));
+  scroll-snap-align: start;
+}
+.flow > .galleryHead {
+  margin-top: 50px;
+}
+.paths {
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: repeat(5, 1fr);
+}
+.paths a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: clamp(16px, 1.2vw, 20px);
+  padding: 24px 9%;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: linear-gradient(115deg, #142b36, #0c1826);
+  font-family: var(--serif);
+  font-weight: 600;
+}
+.paths svg {
+  color: var(--gold);
+}
+.paths svg:last-child {
+  margin-left: auto;
+  align-self: flex-start;
+}
+.paths a:hover,
+.featureGrid a:hover {
+  border-color: var(--rim);
+}
+.featureGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--gutter);
+  margin-block: var(--gutter);
+}
+.featureGrid > a {
+  padding: clamp(24px, 3vw, 45px);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background:
+    radial-gradient(ellipse at top right, #1d3844, transparent), #0d1927;
+}
+.featureGrid small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+.discovery p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.featureGrid .topicLink {
+  background:
+    linear-gradient(90deg, #0c1625ee, #0823358f),
+    url("/moon-river.webp") right bottom / cover;
+}
+.sparse {
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 1120px) {
+  .paths a {
+    gap: 9px;
+    padding: 20px 8%;
+  }
+  .heroCopy {
+    width: 51%;
+  }
+  .hero:before {
+    background-position: 57% center;
+  }
+}
+@media (max-width: 1000px) {
+  .hot a {
+    text-shadow: 0 1px 5px #000;
+  }
+  .hero:before {
+    background-image:
+      linear-gradient(0deg, var(--ink), transparent 17%),
+      linear-gradient(90deg, #050e19b9, #040e1c55 43%, transparent 62%),
+      url("/moon-river.webp");
+  }
+  .hero > .wrap {
+    min-height: 376px;
+    padding-block: 40px;
+  }
+  .heroCopy {
+    width: 53%;
+  }
+  .hero:before {
+    background-position: 59% center;
+  }
+  .hero h1 {
+    font-size: 6.95vw;
+  }
+  .heroCopy > p {
+    font-size: 16px;
+    letter-spacing: 0.07em;
+  }
+  .hot {
+    gap: 4px 14px;
+    font-size: 13px;
+  }
+  .paths {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .featureGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .search {
+    gap: 9px;
+    padding-left: 12px;
+    font-size: 14px;
+  }
+  .search button {
+    padding-inline: 14px;
+  }
+  .search button svg {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .hero:before {
+    inset: 0 0 auto;
+    height: clamp(234px, 64vw, 330px);
+    background:
+      linear-gradient(0deg, var(--ink) 1%, #09111b70 22%, transparent 52%),
+      url("/moon-river.webp") 84% 44% / cover;
+  }
+  .hero > .wrap {
+    padding: clamp(168px, 47vw, 248px) 0 12px;
+    min-height: 0;
+  }
+  .heroCopy {
+    width: 100%;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.23em;
+    text-shadow: 0 2px 3px #07121d;
+    gap: 11px;
+  }
+  .eyebrow span {
+    width: 28px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 12.7vw, 66px);
+    margin: 10px 0 6px;
+  }
+  .heroCopy > p {
+    font-size: 15px;
+    letter-spacing: 0.055em;
+  }
+  .heroCopy .search {
+    margin-top: 18px;
+  }
+  .hot {
+    gap: 3px 13px;
+    margin-top: 11px;
+  }
+  .hot span {
+    padding-right: 12px;
+  }
+  .inspect {
+    bottom: auto;
+    top: 16px;
+    right: -1%;
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+  }
+  .inspect span {
+    display: none;
+  }
+  .galleryHead {
+    gap: 9px;
+    margin-bottom: 15px;
+  }
+  .galleryControls {
+    gap: 7px;
+  }
+  .galleryControls .orb {
+    width: 31px;
+    height: 31px;
+  }
+  .galleryControls .inline {
+    margin-left: 3px;
+  }
+  .galleryScroll {
+    margin-right: -5vw;
+    scroll-padding-right: 5vw;
+  }
+  .galleryScroll .cards {
+    padding-right: 5vw;
+  }
+  .galleryScroll .figure {
+    flex-basis: 44%;
+  }
+  .flow > .galleryHead {
+    margin-top: 30px;
+  }
+  .paths {
+    grid-template-columns: 1fr 1fr;
+  }
+  .paths a {
+    font-size: 15px;
+    padding: 16px 10px;
+  }
+  .paths svg:first-child {
+    width: 22px;
+  }
+  .paths a:last-child {
+    grid-column: span 2;
+  }
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+  .flow {
+    padding-bottom: 30px;
+  }
+  html[lang="en"] .galleryHead h2 {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+  html[lang="en"] .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+}
+@media (max-width: 370px) {
+  .hot {
+    gap: 4px 9px;
+  }
+  .paths svg:last-child {
+    display: none;
+  }
+  .galleryHead:after {
+    display: none;
+  }
+}
