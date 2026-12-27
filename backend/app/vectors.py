@@ -6,7 +6,8 @@ from collections import Counter
 
 from sqlalchemy import select
 
-from .db import Claim, Document, Edition, Evidence, Passage, Person, Vector, Version
+from .db import Claim, Person, Vector, Version
+from .embedding import index_missing, neural, visible
 from .search import expand
 
 GROUPS = [
@@ -59,34 +60,21 @@ def index_claims(db):
     for claim, version in rows:
         fields = [version.name, *version.aliases, claim.body, *claim.keywords]
         db.add(Vector(claim_id=claim.id, weights=vector(" ".join(fields))))
+    index_missing(db)
 
 
 def matches(db, q, version_id=None):
+    dense = neural(db, q, version_id)
     query = vector(q)
     if not query:
-        return {}
+        return dense
     statement = (
         select(Claim.id, Vector.weights)
         .select_from(Vector)
         .join(Claim)
         .join(Version)
         .join(Person)
-        .where(
-            ~Person.archived,
-            Claim.status == "verified",
-            Version.state == "published" if version_id is None else Version.id == version_id,
-            select(Evidence)
-            .join(Passage)
-            .join(Edition)
-            .join(Document)
-            .where(
-                Evidence.claim_id == Claim.id,
-                Evidence.relation == "supports",
-                Edition.allowed,
-                ~Document.withdrawn,
-            )
-            .exists(),
-        )
+        .where(*visible(version_id))
     )
     rows = db.execute(statement).all()
     df = Counter(k for _, v in rows for k in v)
@@ -95,11 +83,11 @@ def matches(db, q, version_id=None):
     def norm(vec):
         return math.sqrt(sum((v * scale.get(k, 0)) ** 2 for k, v in vec.items())) or 1
 
-    scores = {}
+    scores = {cid: round((score - 0.45) * 1.2, 5) for cid, score in dense.items()}
     length = norm(query)
     for cid, vec in rows:
         dot = sum(vec[k] * query[k] * scale[k] ** 2 for k in query.keys() & vec.keys())
         score = dot / (length * norm(vec))
         if score >= 0.09:
-            scores[cid] = round(score, 5)
+            scores[cid] = round(score + scores.get(cid, 0), 5)
     return scores

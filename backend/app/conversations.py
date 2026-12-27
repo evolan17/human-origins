@@ -59,7 +59,7 @@ class Ref(Proof):
 
 
 class Block(BaseModel):
-    kind: Literal["fact", "quote", "simulation", "unknown", "user"]
+    kind: Literal["fact", "quote", "simulation", "reflection", "unknown", "user"]
     speaker: Literal["person", "historian", "user"]
     text: str
     citations: list[Ref]

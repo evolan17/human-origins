@@ -16,6 +16,10 @@ class Invalid(Exception):
     pass
 
 
+class Unavailable(GatewayError):
+    pass
+
+
 def safe_model(value):
     # Model IDs may be returned in run snapshots. Reject credentials before persistence.
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9:._/-]{0,127}", value) or re.search(
@@ -37,13 +41,23 @@ def unpack(line):
 
 class ModelGateway:
     def __init__(self, run):
-        self.url = os.getenv("LLM_BASE_URL", "").rstrip("/") or "https://api.openai.com/v1"
-        self.key = os.getenv("LLM_API_KEY", "")
-        if os.getenv("APP_ENV") != "test" and (
-            run.model == "test-only" or self.key == "local-test-only"
-        ):
+        self.run = run
+        self.switched = False
+        self.started = False
+        self.usage = {"attempts": 0, "reports": 0, "input": 0, "output": 0}
+        self.remaining = run.budget["tokens"]
+        self.connect(run.budget.get("route", "primary"), run.model)
+
+    def connect(self, route, model):
+        run = self.run
+        prefix = "LLM_SECONDARY_" if route == "secondary" else "LLM_"
+        self.url = os.getenv(prefix + "BASE_URL", "").rstrip("/") or (
+            "https://api.openai.com/v1" if route == "primary" else ""
+        )
+        self.key = os.getenv(prefix + "API_KEY", "")
+        if os.getenv("APP_ENV") != "test" and (model == "test-only" or self.key == "local-test-only"):
             raise GatewayError("测试配置只能用于隔离测试环境")
-        if not self.key or not safe_model(run.model) or run.model == self.key:
+        if not self.key or not safe_model(model) or model == self.key or not self.url:
             raise GatewayError("模型未配置，请联系管理员设置服务端密钥和模型名称")
         if run.provider != "openai-compatible":
             raise GatewayError("暂不支持该模型供应商协议")
@@ -59,23 +73,47 @@ class ModelGateway:
             )
         ):
             raise GatewayError("请使用 HTTPS 模型服务")
-        self.run = run
+        self.model = model
+        self.route = route
         self.deepseek = addr.hostname == "api.deepseek.com"
-        self.usage = {"attempts": 0, "reports": 0, "input": 0, "output": 0}
-        self.remaining = run.budget["tokens"]
 
     async def stream(self, messages, retry=False):
+        allow = self.run.budget.get("failover") and not self.started and not self.switched and not retry
+        try:
+            async for obj in self.request(messages, retry, allow):
+                self.started = True
+                yield obj
+        except httpx.TransportError, Unavailable:
+            if not allow or self.started or not self.remaining:
+                raise
+            secondary = self.route == "primary"
+            self.connect(
+                "secondary" if secondary else "primary",
+                os.getenv("LLM_SECONDARY_MODEL" if secondary else "LLM_MODEL", "").strip(),
+            )
+            self.switched = True
+            async for obj in self.request(messages, retry, False):
+                self.started = True
+                yield obj
+
+    async def request(self, messages, retry, allow):
         # Reserve part of the total output budget for at most one format repair.
-        limit = self.remaining if retry else max(1, self.remaining * 3 // 4)
+        if not self.remaining:
+            raise Invalid
+        limit = (
+            self.remaining
+            if retry
+            else max(1, self.remaining // 2 if allow else self.remaining * 3 // 4)
+        )
         self.remaining -= limit
-        body = {"model": self.run.model, "stream": True, "messages": messages, "max_tokens": limit}
+        body = {"model": self.model, "stream": True, "messages": messages, "max_tokens": limit}
         if self.deepseek:
             body["thinking"] = {"type": "disabled"}
             body["stream_options"] = {"include_usage": True}
         self.usage["attempts"] += 1
         reported = False
         async with (
-            httpx.AsyncClient(timeout=self.run.budget["timeout"]) as client,
+            httpx.AsyncClient(timeout=self.run.budget["timeout"] * (0.45 if allow else 1)) as client,
             client.stream(
                 "POST",
                 self.url + "/chat/completions",
@@ -84,13 +122,14 @@ class ModelGateway:
             ) as res,
         ):
             if res.status_code != 200:
-                if res.status_code in (400, 401, 402, 403, 429):
+                if res.status_code == 429 or 500 <= res.status_code < 600:
+                    raise Unavailable(f"模型服务 {res.status_code} · 暂时不可用")
+                if res.status_code in (400, 401, 402, 403):
                     reason = {
                         400: "请求参数或模型名无效",
                         401: "鉴权失败",
                         402: "余额不足",
                         403: "没有访问权限",
-                        429: "供应商限流",
                     }
                     raise GatewayError(f"模型服务 {res.status_code} · {reason[res.status_code]}")
                 raise GatewayError(f"模型服务返回 {res.status_code}，请检查配置或重试")
@@ -138,6 +177,6 @@ class ModelGateway:
                 if len(buf) > 4096:
                     raise Invalid
             if not ended:
-                raise GatewayError("模型连接中断，请重试")
+                raise Unavailable("模型连接中断，请重试")
             if buf.strip():
                 yield unpack(buf)

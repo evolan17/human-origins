@@ -293,6 +293,8 @@ def test_seeded_roles_over_socket(queue):
         ("li-qingzhao", 1, "成婚", True, "赵氏"),
         ("bi-sheng", 0, "童年家庭", False, "证据不足"),
         ("bi-sheng", 0, "活版胶泥方法", True, "梦溪笔谈"),
+        ("han-yu", 0, "从师求学", True, "师说"),
+        ("tao-yuanming", 0, "村人为什么不知汉朝", True, "桃花源记"),
     ]
     for slug, index, q, expected, term in cases:
         c, cid, _ = setup_chat(slug, index)
@@ -308,6 +310,38 @@ def test_seeded_roles_over_socket(queue):
             spoken = [b["text"] for b in blocks if b["kind"] == "simulation"]
             assert bool(spoken) == expected
             assert not any(x in str(spoken) for x in ["沈括", "梦溪", "后序", "虚构"])
+
+
+def test_future_then_overview(queue):
+    for stage in (0, 1):
+        c, cid, _ = setup_chat("charles-darwin", stage)
+        with c.websocket_connect("ws://localhost:8080/api/v1/realtime") as ws:
+            for q in (
+                "你知道你死后社会达尔文主义十分盛行吗",
+                "你的观点有哪些",
+                "你如何看待2026年的人工智能？",
+                "你听过量子计算吗",
+            ):
+                send(ws, "message.send", cid, content=q)
+                rid = read(ws, "message.accepted")[0]["run_id"]
+                assert deliver(queue)
+                read(ws, "agent.completed")
+                result = c.get("runs/" + rid).json()["result"]
+                assert result[0]["speaker"] == "person"
+                if "观点" in q and stage:
+                    assert "自然选择" in result[0]["text"] and "生存斗争" in result[0]["text"]
+                    assert "变异" in result[0]["text"] and "依赖" in result[0]["text"]
+                    assert len(result[0]["citations"]) == 2
+                else:
+                    assert result[0]["kind"] == "reflection" and "？" in result[0]["text"]
+                    assert not result[0]["citations"] and "盛行" not in str(result)
+                    if "社会达尔文主义" in q:
+                        assert "自然界" in result[0]["text"]
+                    if "量子计算" in q:
+                        assert len(result) == 1 and "解决什么问题" in result[0]["text"]
+                if not stage:
+                    assert "自然选择" not in str(result)
+            assert len(c.get(f"conversations/{cid}/messages").json()) == 8
 
 
 def test_roundtable(queue):

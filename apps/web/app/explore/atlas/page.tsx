@@ -1,9 +1,13 @@
 import { api, Models } from "@origins/api";
 import { T } from "../../language";
 import Atlas from "./viewer";
+import Passage from "./journey";
 export const metadata = { title: "世界历史地图" };
 export default async function Page() {
-  const places = await api<Models["Place"][]>("/library/places");
+  const [places, routes] = await Promise.all([
+    api<Models["Place"][]>("/library/places"),
+    api<Models["Journey"][]>("/library/journeys"),
+  ]);
   return (
     <>
       <div className="kicker">
@@ -23,6 +27,9 @@ export default async function Page() {
       ) : (
         <p>暂无可定位的公开资料。</p>
       )}
+      {routes.map((route) => (
+        <Passage route={route} key={route.title} />
+      ))}
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { test, expect } from "@playwright/test";
+import { test, expect, Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
 test.beforeAll(() => {
@@ -9,7 +9,7 @@ test.beforeAll(() => {
   )
     throw Error("Requires isolated acceptance environment");
 });
-test("管理员录入独立史料，校验证据，预览并发布新档案", async ({ page }) => {
+async function adminLogin(page: Page) {
   const email = randomUUID() + "@example.org",
     password = randomUUID();
   execFileSync(
@@ -31,12 +31,93 @@ test("管理员录入独立史料，校验证据，预览并发布新档案", as
     ],
     { input: JSON.stringify({ email, password }) },
   );
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/admin/");
   await page.getByLabel("邮箱").fill(email);
   await page.getByLabel("密码").fill(password);
   await page.getByText("管理员登录").click();
+  await expect(page.getByText("采集与导入")).toBeVisible();
+  return email;
+}
+
+test("达尔文身后问题、观点与译文、历史恢复、研读签到", async ({ page }) => {
+  await page.addInitScript(() => {
+    const reader = Object.assign(new EventTarget(), {
+      getVoices: () => [],
+      cancel: () => {},
+      speak: () => {},
+    });
+    Object.defineProperty(window, "speechSynthesis", {
+      value: reader,
+      configurable: true,
+    });
+  });
+  await page.goto("/auth?next=/people/charles-darwin");
+  await page.getByText(/还没有账号/).click();
+  await page.getByLabel("邮箱").fill(randomUUID() + "@example.org");
+  await page.getByLabel("密码").fill(randomUUID());
+  await page.getByText("注册并登录").click();
+  await page.getByText("与达尔文对话").click();
+  await expect(page.locator(".topline")).toContainText("1859");
+  const ask = async (text: string) => {
+    await page.getByLabel("输入问题").fill(text);
+    await page.getByRole("button", { name: "发送", exact: true }).click();
+  };
+  await ask("你知道你死后社会达尔文主义十分盛行吗");
+  await expect(page.locator(".reflection")).toContainText("自然界", {
+    timeout: 15000,
+  });
+  await ask("你的观点有哪些");
+  const answer = page
+    .locator(".simulation")
+    .filter({ hasText: "生存斗争" })
+    .last();
+  await expect(answer).toContainText("有利的变异", { timeout: 15000 });
+  await expect(
+    answer.locator("button").filter({ hasText: /第[三四]章/ }),
+  ).toHaveCount(2);
+  await page.getByText("人物朗读设置").click();
+  await page.getByLabel("朗读时显示视频讲解员").check();
+  await page.reload();
+  await expect(answer).toContainText("依赖");
+  await answer.getByRole("button", { name: "朗读", exact: true }).click();
+  await expect(answer.locator("video")).toBeVisible();
+  await answer.getByRole("button", { name: "停止朗读" }).click();
+  await expect(answer.locator("video")).toHaveCount(0);
+  await answer.getByRole("button", { name: "翻译", exact: true }).click();
+  await answer.getByRole("button", { name: "生成译文" }).click();
+  await expect(answer).toContainText("Test translation", { timeout: 14000 });
+  await page.goto("/me");
+  await page.getByRole("button", { name: "每日签到" }).click();
+  await expect(page.getByText("今日已签到")).toBeDisabled();
+  await page.reload();
+  await expect(page.getByText("今日已签到")).toBeDisabled();
+  await expect(page.getByText(/前往 Stripe/)).toHaveCount(0);
+});
+test("窄屏图谱检索与行程播放", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 850 });
+  await page.goto("/explore/relations");
+  await page.getByLabel("图谱检索").fill("达尔文");
+  await page.getByRole("button", { name: "查找", exact: true }).click();
+  await expect(page.locator(".folio").last()).toContainText("达尔文");
+  await expect(page.getByRole("button", { name: /物种起源/ })).toHaveCount(2);
+  await page.getByRole("button", { name: /主张 2/ }).click();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+  await page.goto("/explore/atlas");
+  await page.getByText("播放行程").click();
+  await expect(page.getByText(/1832-01-06/)).toBeVisible();
+  await page.getByText("暂停", { exact: true }).click();
+  await expect(page.getByText(/因防疫未能登陆/)).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+});
+
+test("管理员录入独立史料，校验证据，预览并发布新档案", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const email = await adminLogin(page);
   await page.getByText("运营与模型").click();
   await expect(page.getByText(email)).toBeVisible();
   await page.getByLabel(/输出上限/).fill("512");
@@ -186,4 +267,90 @@ test("浏览器断流后仅恢复原任务", async ({ page }) => {
   await page.reload();
   await expect(page.locator(".user")).toHaveCount(1);
   await expect(page.locator(".simulation")).toHaveCount(1);
+});
+
+test("文献批量导入、真实 PDF 与 OCR、AI 摘录及人工核准", async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(110_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await adminLogin(page);
+  await page.getByText("采集与导入").click();
+  await expect(page.getByText("本地模型在线")).toBeVisible();
+  await page.getByLabel("OCR 识别语言").click();
+  await page.getByText("仅英文", { exact: true }).click();
+  const printable = await context.newPage();
+  await printable.setContent(
+    '<div style="padding:30px;width:900px;font:54px Arial">ARCHIVE RECORD 1863</div>',
+  );
+  const scan = await printable.locator("div").screenshot();
+  const pdf = await printable.pdf();
+  await printable.setContent(
+    '<img width="670" src="data:image/png;base64,' +
+      scan.toString("base64") +
+      '"/>',
+  );
+  const scannedPdf = await printable.pdf();
+  await printable.close();
+  const book = {
+    title: "导入校样" + randomUUID().slice(0, 6),
+    author: "校对测试",
+    original_date: "未定年",
+    edition: "验收稿",
+    license: "仅限隔离环境",
+    url: "https://example.org/qa",
+    passages: [{ locator: "首段", content: "用于验证待审稿的正确读取。" }],
+  };
+  const json = Buffer.from(
+    JSON.stringify([book, { ...book, title: "副本校样" }, book]),
+  );
+  await page.getByLabel("导入史料文件").setInputFiles([
+    { name: "batch.json", mimeType: "application/json", buffer: json },
+    { name: "text.pdf", mimeType: "application/pdf", buffer: pdf },
+    { name: "scan.png", mimeType: "image/png", buffer: scan },
+    { name: "scan-copy.pdf", mimeType: "application/pdf", buffer: scannedPdf },
+  ]);
+  await expect(page.getByText(/跳过 1 份重复稿/)).toBeVisible();
+  await expect(
+    page.getByRole("row").filter({ hasText: "scan-copy" }),
+  ).toBeVisible({ timeout: 50000 });
+  const drawer = page.locator(".ant-drawer-content-wrapper").last();
+  for (const [title, method] of [
+    ["text", "PDF"],
+    ["scan-copy", "OCR"],
+    ["scan.png", "OCR"],
+  ]) {
+    const row = page
+      .getByRole("row")
+      .filter({ hasText: title === "scan.png" ? /scan\s*OCR/ : title });
+    await expect(row).toContainText(method);
+    await row.getByRole("button", { name: /校\s*订/ }).click();
+    await expect(drawer.locator("textarea").first()).toHaveValue(/ARCHIVE/i);
+    await page.keyboard.press("Escape");
+    await expect(drawer).not.toBeVisible();
+  }
+  await page
+    .getByRole("row")
+    .filter({ hasText: book.title })
+    .getByRole("button", { name: /校\s*订/ })
+    .click();
+  await page.getByText("请求摘录").click();
+  await page.getByText("确认发送").click();
+  await expect(page.getByText("仅保留建议短摘")).toBeVisible({
+    timeout: 15000,
+  });
+  await expect(page.getByText("用于", { exact: true })).toBeVisible();
+  await drawer.getByRole("switch").click();
+  await drawer.getByRole("checkbox").check();
+  await page.getByText("核对并入库").click();
+  await expect(page.getByText(/已送入史料库/)).toBeVisible();
+  await page.getByText("已入库", { exact: true }).click();
+  await expect(
+    page.getByRole("row").filter({ hasText: book.title }),
+  ).toBeVisible();
+  await page.getByText("史料库", { exact: true }).click();
+  await expect(page.getByText(new RegExp(book.title))).toBeVisible();
+  expect(errors).toEqual([]);
 });

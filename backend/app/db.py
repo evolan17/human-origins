@@ -18,7 +18,9 @@ from sqlalchemy import (
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql.base import ischema_names
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.types import UserDefinedType
 
 engine = create_engine(
     os.environ.get("DATABASE_URL", "postgresql+psycopg://origins:local@localhost:55432/origins"),
@@ -67,6 +69,23 @@ class Setting(Base):
     __tablename__ = "app_settings"
     key = val(unique=True)
     data = val(JSONB)
+
+
+class MembershipEvent(Base):
+    __tablename__ = "membership_events"
+    user_id = ref("users")
+    reference = val(unique=True)
+    kind = val()
+    points = val(Integer)
+    expires = Column(DateTime(timezone=True))
+
+
+class Notebook(Base):
+    __tablename__ = "member_notebooks"
+    user_id = ref("users")
+    body = val()
+    revision = val(Integer)
+    __table_args__ = (UniqueConstraint("user_id"),)
 
 
 class Login(Base):
@@ -165,6 +184,48 @@ class Vector(Base):
     __tablename__ = "claim_vectors"
     claim_id = Column(Uuid, ForeignKey("claims.id", ondelete="CASCADE"), unique=True, nullable=False)
     weights = val(JSONB)
+
+
+class PGVector(UserDefinedType):
+    cache_ok = True
+
+    def __init__(self, dim=512):
+        self.dim = int(dim)
+
+    def get_col_spec(self, **kw):
+        return f"vector({self.dim})"
+
+
+ischema_names["vector"] = PGVector
+
+
+class DenseVector(Base):
+    __tablename__ = "claim_embeddings"
+    claim_id = Column(Uuid, ForeignKey("claims.id", ondelete="CASCADE"), unique=True, nullable=False)
+    model = val()
+    embedding = val(PGVector())
+    __table_args__ = (
+        Index(
+            "claim_embeddings_cosine",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )
+
+
+class Intake(Base):
+    __tablename__ = "source_intake"
+    owner_id = ref("users")
+    digest = val()
+    method = val()
+    source = val()
+    draft = val(JSONB)
+    state = val(default="pending")
+    revision = val(Integer, default=1)
+    edition_id = Column(Uuid, ForeignKey("document_versions.id"))
+    assistance = val(JSONB, default=dict)
+    __table_args__ = (UniqueConstraint("owner_id", "digest"),)
 
 
 class Evidence(Base):

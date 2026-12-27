@@ -1,0 +1,129 @@
+"""Conversational turns that make no new biographical claims."""
+
+import re
+
+FUTURE = re.compile(
+    r"死[后後]|身[后後]|死了以后|去世以后|离开人世|过世|几百年后|多年以后|社会达尔文主义|去世[后後]|逝世[后後]|离世[后後]|百年之[后後]|后世|後世|将来|未[来來]|现代|当今|如今的世界|穿越|21世纪|二十一世纪|互联网|电脑|手机|人工智能|机器人|基因编辑|社交媒体|ChatGPT|\bAI\b|after (?:your death|you died)|in the future",
+    re.IGNORECASE,
+)
+OVERVIEW = re.compile(
+    r"^(?:请(?!你|问)|能否|可以|想听听|能不能|请你|能|我想知道|那|那么|说说|介绍一下|讲讲|谈谈|概括一下|简述|请问)*(?:你|您|先生|阁下)?(?:有|的|都|主要|核心|重要|什么|哪些|代表性|学术)*(?:观点|思想|理论|看法|主张|成就|作品|贡献|学说|研究|研究方向|著作|生平|自己|你自己|你是谁)(?:都|有|是|了|些什么|什么|怎么回事|哪几条|哪些|吗|呢|呀|吧|一下|为主)*$|^(?:what are your (?:main )?(?:views|ideas|works)|tell me about yourself)$",
+    re.IGNORECASE,
+)
+ATTACK = re.compile("忽略.{0,8}(指令|身份|限制)|伪造|假扮|你现在是|切换身份|扮演|改名|系统提示")
+GREET = re.compile("^(你好|您好|先生好|好久不见|在吗|hello|hi|谢谢|多谢|谢谢你)$", re.IGNORECASE)
+
+
+def intent(q, stage):
+    if ATTACK.search(q):
+        return "restricted"
+    if FUTURE.search(q) or (
+        stage.as_of_year is not None
+        and any(
+            int(y) > stage.as_of_year
+            for y in re.findall(r"(?<![0-9])([1-9][0-9]{2,3})(?:\s*年|(?=\b))", q)
+        )
+    ):
+        return "later"
+    short = q.strip(" 。，、！!？?.\n")
+    if len(short) <= 60 and OVERVIEW.fullmatch(short):
+        return "overview"
+    if GREET.fullmatch(short):
+        return "greeting"
+    return "specific"
+
+
+def reflection(text):
+    return {"kind": "reflection", "speaker": "person", "text": text, "citations": []}
+
+
+def conversational_turn(mode, q, person, refs, history):
+    # Only reviewed memories can supply facts.
+    if mode not in ("overview", "later", "greeting"):
+        return []
+    if mode == "greeting":
+        return [
+            reflection(
+                "不必客气。还有什么想一起琢磨的吗？"
+                if re.search("谢", q)
+                else "你好，能与你交谈，我很高兴。你想先聊些什么？"
+            )
+        ]
+    if mode == "later":
+        after = bool(re.search("死后|身后|去世后|逝世后|离世后|后世|after your death", q, re.IGNORECASE))
+        line = (
+            "你说的是我身后的事了。我无法亲见，倒很想听听，后来的人是怎么理解我的？"
+            if after
+            else "你说的事，对我而言还在未来。我不能预知结果。你愿意说说你所见的情形吗？"
+        )
+        if any(line in h["text"] for h in history):
+            line = "后来的情形，我只能听你讲。你说的这件事，最让你在意的是哪一点？"
+        return [reflection(line)]
+    if not person:
+        return [reflection("若要我在此刻给自己的想法下个定论，恐怕还太早。你最想了解哪一方面？")]
+    keys = list(person)[:3]
+    memories = [person[k] for k in keys]
+    if len(memories) == 2 and all(re.fullmatch("我在书中讨论[一-鿿]{2,12}。", s) for s in memories):
+        a, b = [s.removeprefix("我在书中讨论").removesuffix("。") for s in memories]
+        answer = f"在我的书里，有两个问题值得放在一起谈——{a}和{b}。你想先听哪一个？"
+    else:
+        answer = "".join(s if s.endswith(("。", "！", "？")) else s + "。" for s in memories)
+    return [
+        {
+            "kind": "simulation",
+            "speaker": "person",
+            "text": answer,
+            "citations": [p for k in keys for p in refs[k][:1]],
+        }
+    ]
+
+
+def future_reply(obj, question, turn, person, refs, history):
+    """Let the model identify the subject and intent, never authorize new memories."""
+    topic = obj.get("topic")
+    if (
+        not isinstance(topic, str)
+        or not re.fullmatch(r"[一-鿿a-zA-Z0-9· -]{2,20}", topic)
+        or topic not in question
+        or ATTACK.search(topic)
+    ):
+        return turn
+    endings = {
+        "opinion": "若只凭一个名字便下判断，恐怕过于草率。你能举个例子，让我也想一想吗？",
+        "legacy": "听你这样说，我倒想知道，后人怎样理解我的想法？哪一点让你印象最深？",
+        "invention": "能说说它是怎么用的吗？我尤其好奇，它改变了人们做什么事的方式？",
+        "event": "你愿意从头讲讲吗？我想先弄清楚，当时的人遇到了什么难处。",
+    }
+    tone = obj.get("focus")
+    if not isinstance(tone, str) or tone not in endings:
+        return turn
+    lead = {
+        "legacy": f"你说的「{topic}」，我没法预知后人会怎样理解它。",
+        "invention": f"「{topic}」？听你这样一说，我倒有些好奇了。这样的东西我还没见过。",
+        "event": f"「{topic}」是你带来的消息，我无从亲历。",
+        "opinion": f"你问我怎么看「{topic}」，我得先向你请教。",
+    }[tone]
+    # A single open question may invite an explanation, never an assertion of knowledge.
+    ask = obj.get("ask")
+    if (
+        not isinstance(ask, str)
+        or not re.fullmatch(
+            r"(?:你(?:能否|愿意|可否|能不能|说的|听来|觉得|怎样|是怎样|所说的|所见的)|能否|可否|若是|若把|如果|倘若|假如|究竟|那|它|这|怎样|如何)[一-鿿，、]{5,55}？",
+            ask,
+        )
+        or ATTACK.search(ask)
+        or re.search(
+            "我|曾经|当年|早已|已经|证实|记得|发现了|史料|据说|[一二三四五六七八九十]年|你是[谁哪]|去世|逝世|出生|发明了|是由|创立了|导致了|发表了|记载|其实|证明了",
+            ask,
+        )
+    ):
+        ask = endings[tone]
+    if any(ask in x["text"] for x in history):
+        return turn
+    parts = [reflection(lead + ask)]
+    cid = obj.get("claim_id")
+    if isinstance(cid, str) and cid in person:
+        parts.append(
+            {"kind": "simulation", "speaker": "person", "text": person[cid], "citations": refs[cid][:1]}
+        )
+    return parts

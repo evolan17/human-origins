@@ -1,5 +1,6 @@
 import { api, Models } from "@origins/api";
 import Diagram from "./diagram";
+import Network from "./network";
 import { T } from "../../language";
 export const metadata = { title: "人物关系图" };
 export default async function Page() {
@@ -17,6 +18,7 @@ export default async function Page() {
         />
       </p>
       {data.nodes.length ? <Diagram data={data} /> : <p>尚无已核实的关联。</p>}
+      <Network />
     </>
   );
 }

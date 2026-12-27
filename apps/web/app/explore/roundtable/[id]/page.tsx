@@ -2,6 +2,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Dictate, Gloss, T, ReadAloud } from "../../../language";
+import { Translate } from "../../../translate";
 import Link from "next/link";
 import { api, Models, ApiError } from "@origins/api";
 import {
@@ -12,7 +13,7 @@ import { enter } from "../../../shell";
 import { Evidence } from "../../../shared";
 
 type Room = Models["Discussion"];
-function Blocks({ blocks }: { blocks: Models["Block"][] }) {
+function Blocks({ blocks, slug }: { blocks: Models["Block"][]; slug: string }) {
   return (
     <>
       {blocks.map((b, k) => (
@@ -21,6 +22,7 @@ function Blocks({ blocks }: { blocks: Models["Block"][] }) {
             {
               {
                 simulation: "人物模拟",
+                reflection: "人物回应 · 模拟",
                 quote: "原文",
                 fact: "观察员",
                 unknown: "未知或争议",
@@ -30,7 +32,8 @@ function Blocks({ blocks }: { blocks: Models["Block"][] }) {
           </small>
           <p>{b.text}</p>
           <Gloss text={b.citations[0]?.english} />
-          <ReadAloud text={b.text} />
+          <ReadAloud text={b.text} slug={slug} />
+          <Translate text={b.text} />
           {b.citations.map((p) => (
             <Evidence key={p.id} proof={p} />
           ))}
@@ -157,7 +160,10 @@ export default function Meeting() {
           {t.seat === 0 && <h3>{t.question}</h3>}
           <strong>{room.seats[t.seat].person.name}</strong>
           {t.response ? (
-            <Blocks blocks={t.response.content} />
+            <Blocks
+              blocks={t.response.content}
+              slug={room.seats[t.seat].person.slug}
+            />
           ) : t.failure ? (
             <p>{t.failure}</p>
           ) : (
@@ -168,7 +174,7 @@ export default function Meeting() {
       {busy && (
         <article className="folio" aria-live="polite">
           <h3>{next.person.name} · 正在发言</h3>
-          <Blocks blocks={stream} />
+          <Blocks blocks={stream} slug={next.person.slug} />
         </article>
       )}
       {error && (

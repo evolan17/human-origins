@@ -1,0 +1,36 @@
+# Single-host deployment. Put a TLS reverse proxy in front of the loopback port.
+x-production: &prod
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "12m", max-file: "4"}
+x-settings: &settings
+  APP_ENV: production
+  APP_ORIGIN: ${APP_ORIGIN:?Set a public HTTPS origin}
+services:
+  postgres:
+    <<: *prod
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a database password}
+  redis: *prod
+  reader: *prod
+  rabbitmq:
+    <<: *prod
+    environment:
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set a broker password}
+    volumes: ["broker:/var/lib/rabbitmq"]
+    hostname: origins-broker
+  api:
+    <<: *prod
+    environment: *settings
+  outbox-relay:
+    <<: *prod
+    environment: *settings
+  agent-worker:
+    <<: *prod
+    environment: *settings
+    stop_grace_period: 210s
+  web: *prod
+  nginx: *prod
+volumes:
+  broker:

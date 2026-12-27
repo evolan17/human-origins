@@ -19,6 +19,7 @@ export async function api<T>(
   data?: unknown,
 ): Promise<T> {
   const write = method !== "GET";
+  const binary = typeof Blob !== "undefined" && data instanceof Blob;
   if (write && !csrf()) await api("/auth/me");
   const r = await fetch(
     (typeof window === "undefined"
@@ -30,9 +31,18 @@ export async function api<T>(
       method,
       cache: "no-store",
       headers: write
-        ? { "Content-Type": "application/json", "X-CSRF-Token": csrf() || "" }
+        ? {
+            "Content-Type": binary
+              ? "application/octet-stream"
+              : "application/json",
+            "X-CSRF-Token": csrf() || "",
+          }
         : {},
-      body: data === undefined ? undefined : JSON.stringify(data),
+      body: binary
+        ? data
+        : data === undefined
+          ? undefined
+          : JSON.stringify(data),
     },
   );
   if (!r.ok)

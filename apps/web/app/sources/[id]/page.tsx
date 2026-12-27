@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ReadAloud, T } from "../../language";
+import { Translate } from "../../translate";
 import { Models } from "@origins/api";
 import { load, Heading } from "../../shared";
 import { ExternalLink } from "lucide-react";
@@ -17,7 +18,9 @@ export default async function Page(props: Props) {
   const d = await get(props);
   return (
     <main className="page wrap reading">
-      <div className="kicker">史料阅览　/　卷本 {d.revision}</div>
+      <div className="kicker">
+        <T zh="史料阅览　/　卷本" en="Sources / Edition" /> {d.revision}
+      </div>
       <h1>{d.title}</h1>
       <p className="lead">
         {d.author}　·　{d.original_date}{" "}
@@ -29,6 +32,7 @@ export default async function Page(props: Props) {
           <small>{p.locator}</small>
           <blockquote>{p.content}</blockquote>
           <ReadAloud text={p.content} />
+          <Translate text={p.content} />
         </article>
       ))}
       <section className="credits">
@@ -40,11 +44,11 @@ export default async function Page(props: Props) {
         </p>
         <p>{d.license}</p>
         <a className="inline" href={d.url} target="_blank" rel="noreferrer">
-          查阅出处 <ExternalLink size={15} />
+          <T zh="查阅出处" en="Visit source" /> <ExternalLink size={15} />
         </a>
       </section>
       <div className="flex gap-4">
-        关联人物{" "}
+        <T zh="关联人物" en="Related people" />{" "}
         {d.people.map((p) => (
           <Link className="inline" key={p.id} href={"/people/" + p.slug}>
             {p.name} →

@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import Operations from "./operations";
 import Topics from "./topics";
+import IntakePanel from "./intake";
 import { useState, useEffect, ReactNode } from "react";
 import {
   App,
@@ -417,6 +418,7 @@ function Panel() {
           items={[
             ["/", "人物与证据"],
             ["/sources", "史料库"],
+            ["/intake", "采集与导入"],
             ["/topics", "专题管理"],
             ["/reviews", "审核日志"],
             ["/operations", "运营与模型"],
@@ -426,7 +428,9 @@ function Panel() {
           }))}
         />
         <Card loading={busy && !persons.length}>
-          {path === "/topics" ? (
+          {path === "/intake" ? (
+            <IntakePanel fields={<BookFields />} refresh={refresh} />
+          ) : path === "/topics" ? (
             <Topics persons={persons} />
           ) : path === "/operations" ? (
             <Operations />

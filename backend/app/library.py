@@ -1,12 +1,13 @@
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import APIRouter, Query
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import String, or_, select
 
 from .auth import DB
 from .catalog import Card, Fact, Relation, Source, Topic, TopicNode, card, edition_view, fact
-from .db import Claim, Document, Edition, Evidence, Passage, Person, Version
+from .db import Claim, Document, Edition, Evidence, Passage, Person, Setting, Version
 from .topics import entries, live, supported
 from .vectors import matches
 
@@ -21,7 +22,36 @@ class Finding(BaseModel):
 
 def records(db, query=""):
     scores = matches(db, query) if query else {}
-    for p, v, c in db.execute(supported.order_by(Claim.event_start, Claim.created_at)):
+    stmt = supported
+    if query:
+
+        def like(col):
+            return col.icontains(query, autoescape=True)
+
+        source_match = (
+            select(Evidence.claim_id)
+            .join(Passage)
+            .join(Edition)
+            .join(Document)
+            .where(
+                Evidence.claim_id == Claim.id,
+                Edition.allowed,
+                ~Document.withdrawn,
+                or_(like(Edition.title), like(Edition.author), like(Passage.content)),
+            )
+            .exists()
+        )
+        stmt = stmt.where(
+            or_(
+                Claim.id.in_(list(scores)),
+                like(Version.name),
+                like(Version.aliases.cast(String)),
+                like(Claim.body),
+                like(Claim.keywords.cast(String)),
+                source_match,
+            )
+        )
+    for p, v, c in db.execute(stmt.order_by(Claim.event_start, Claim.created_at)):
         evidence = fact(db, c)
         if not evidence or not all(e.relation == "supports" for e in evidence.evidence):
             continue
@@ -95,6 +125,7 @@ def works(db: DB, q: str = Query("", max_length=80), era: str = "") -> list[Sour
             Edition.title.icontains(q, autoescape=True)
             | Edition.author.icontains(q, autoescape=True)
             | Passage.content.icontains(q, autoescape=True)
+            | Passage.locator.icontains(q, autoescape=True)
             | Version.name.icontains(q, autoescape=True)
         )
     if era:
@@ -155,10 +186,97 @@ class Place(BaseModel):
 
 @router.get("/library/places")
 def places(db: DB) -> list[Place]:
-    from .db import Setting
 
     points = db.scalar(select(Setting.data).where(Setting.key == "atlas")) or []
     by_id = {str(r.claim.id): r for r in records(db)}
     return [
         Place(**point, record=by_id[point["claim_id"]]) for point in points if point["claim_id"] in by_id
     ]
+
+
+class NetworkPage(BaseModel):
+    paths: list[Finding]
+    more: bool
+
+
+@router.get("/library/network")
+def network(
+    db: DB,
+    q: str = Query("", max_length=64),
+    slug: str = Query("", max_length=60),
+    edition: UUID | None = None,
+    page: int = Query(1, ge=1, le=100000),
+) -> NetworkPage:
+    # Page the graph in PostgreSQL before expanding provenance.
+    stmt = (
+        supported.join(Evidence, Evidence.claim_id == Claim.id)
+        .join(Passage)
+        .join(Edition)
+        .join(Document)
+        .where(Edition.allowed, ~Document.withdrawn, Evidence.relation == "supports")
+    )
+    if q.strip():
+        stmt = stmt.where(
+            or_(
+                *(
+                    col.icontains(q.strip(), autoescape=True)
+                    for col in (
+                        Version.name,
+                        Version.aliases.cast(String),
+                        Claim.body,
+                        Edition.title,
+                        Edition.author,
+                    )
+                )
+            )
+        )
+    if slug:
+        stmt = stmt.where(Person.slug == slug)
+    if edition:
+        stmt = stmt.where(Edition.id == edition)
+    rows = db.execute(
+        stmt.distinct().order_by(Person.slug, Claim.id).limit(9).offset((page - 1) * 8)
+    ).all()
+    paths = []
+    for p, v, c in rows[:8]:
+        claim = fact(db, c)
+        if claim and all(e.relation == "supports" for e in claim.evidence):
+            paths.append(Finding(person=card(p, v), claim=claim, score=1))
+    return NetworkPage(paths=paths, more=len(rows) > 8)
+
+
+class Waypoint(BaseModel):
+    date: str
+    name: str
+    en: str
+    note: str
+    translation: str
+    lat: float
+    lon: float
+    locator: str
+
+
+class Journey(BaseModel):
+    slug: str
+    title: str
+    en: str
+    source: str
+    url: str
+    stops: list[Waypoint]
+
+
+@router.get("/library/journeys")
+def journeys(db: DB) -> list[Journey]:
+    routes = db.scalar(select(Setting.data).where(Setting.key == "journeys")) or []
+    public = set(
+        db.scalars(
+            select(Person.slug)
+            .join(Version)
+            .where(
+                ~Person.archived,
+                Version.state == "published",
+                Person.slug.in_([r["slug"] for r in routes]),
+            )
+        )
+    )
+    return [Journey(**r) for r in routes if r["slug"] in public]

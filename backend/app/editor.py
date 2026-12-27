@@ -185,7 +185,7 @@ def books(db: DB, user: Admin) -> list[AdminSource]:
     ]
 
 
-def new_book(db, user, data, doc):
+def new_book(db, user, data, doc, *, intake=None):
     if doc.withdrawn:
         reject("文献已撤回，请另行建档")
     if (
@@ -206,7 +206,13 @@ def new_book(db, user, data, doc):
     db.add(e)
     db.flush()
     db.add_all([Passage(edition_id=e.id, **p.model_dump()) for p in data.passages])
-    save(db, user, "录入史料", data.title, f"v{e.revision}")
+    note = f"v{e.revision}"
+    if intake is not None:
+        intake.edition_id = e.id
+        intake.state = "approved"
+        intake.revision += 1
+        note += f" · 导入 {intake.id} · {intake.digest}"
+    save(db, user, "录入史料", data.title, note)
     return e.id
 
 

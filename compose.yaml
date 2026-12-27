@@ -10,17 +10,36 @@ x-backend: &backend
     BROKER_URL: amqp://origins:${RABBITMQ_PASSWORD:-local}@rabbitmq:5672//
     APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
     APP_ENV: ${APP_ENV:-local}
+    READER_URL: http://reader:8090
     LLM_PROVIDER: ${LLM_PROVIDER:-openai-compatible}
     LLM_MODEL: ${LLM_MODEL:-}
+    LLM_SECONDARY_MODEL: ${LLM_SECONDARY_MODEL:-}
     LLM_ALLOWED_MODELS: ${LLM_ALLOWED_MODELS:-}
     LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-1200}
     LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
   depends_on:
+    reader: {condition: service_healthy}
     postgres: {condition: service_healthy}
     redis: {condition: service_healthy}
 services:
+  reader:
+    build: ./infra/reader
+    image: ${COMPOSE_PROJECT_NAME}-reader:0.1
+    networks: [reading]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,nosuid,nodev,noexec"]
+    mem_limit: 1200m
+    pids_limit: 96
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:8090/health')"]
+      interval: 6s
+      timeout: 4s
+      retries: 15
   postgres:
-    image: postgres:18.4-alpine
+    build: {context: ., dockerfile: infra/pgvector.Dockerfile}
+    image: ${COMPOSE_PROJECT_NAME}-pgvector:18.4
     environment:
       POSTGRES_DB: origins
       POSTGRES_USER: origins
@@ -50,6 +69,12 @@ services:
       retries: 20
   api:
     <<: *backend
+    environment:
+      <<: *env
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_ID: ${STRIPE_PRICE_ID:-}
+    networks: [default, reading]
     command: sh -c "alembic upgrade head && python -m app.seed && exec uvicorn app.main:app --host 0.0.0.0 --no-access-log"
     healthcheck:
       test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health/ready')"]
@@ -57,6 +82,7 @@ services:
       timeout: 4s
       retries: 20
   agent-worker:
+    networks: [default, reading]
     pull_policy: never
     image: ${COMPOSE_PROJECT_NAME}-api:0.1
     depends_on:
@@ -66,6 +92,8 @@ services:
       <<: *env
       LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
       LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_SECONDARY_API_KEY: ${LLM_SECONDARY_API_KEY:-}
+      LLM_SECONDARY_BASE_URL: ${LLM_SECONDARY_BASE_URL:-}
     user: "65534:65534"
     command: celery -A workers.agent:celery worker -Q agent --pool=solo --concurrency=1 --loglevel=WARNING
     healthcheck:
@@ -109,4 +137,7 @@ services:
       retries: 15
 volumes:
   pgdata:
+networks:
+  reading:
+    internal: true
 

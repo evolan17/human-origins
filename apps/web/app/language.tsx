@@ -1,5 +1,6 @@
 "use client";
 import { Globe2, Mic, Volume2, Square } from "lucide-react";
+import { Guide, voiceProfile } from "./guide";
 import {
   createContext,
   ReactNode,
@@ -177,10 +178,13 @@ export function Dictate({
 export function ReadAloud({
   text,
   translation,
+  slug,
 }: {
   text: string;
   translation?: string | null;
+  slug?: string;
 }) {
+  const [guide, show] = useState(false);
   const english = useEnglish();
   const [playing, play] = useState(false),
     [error, fail] = useState(false);
@@ -210,6 +214,15 @@ export function ReadAloud({
     const content = english && translation ? translation : text;
     const line = new SpeechSynthesisUtterance(content);
     line.lang = /[一-鿿]/.test(content) ? "zh-CN" : "en-US";
+    if (slug) {
+      const options = voiceProfile(slug);
+      line.voice =
+        reader
+          .getVoices()
+          .find((v) => v.localService && v.voiceURI === options.voice) ?? null;
+      line.rate = options.rate || 1;
+      show(!!options.guide);
+    }
     const finish = () => {
       if (current.current === line) {
         play(false);
@@ -248,6 +261,7 @@ export function ReadAloud({
           <T zh="朗读" en="Read aloud" />
         )}
       </button>
+      {playing && guide && <Guide />}
       {error && (
         <small role="alert">
           <T

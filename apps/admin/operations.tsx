@@ -11,6 +11,7 @@ import {
   Select,
   Space,
   Table,
+  Switch,
   Tag,
 } from "antd";
 import { api, Models } from "@origins/api";
@@ -22,6 +23,8 @@ export default function Operations() {
   const [opts, setOpts] = useState<Models["Options"]>();
   const [days, period] = useState(7);
   const [usage, setUsage] = useState<Models["Usage"][]>([]);
+  const [stats, setStats] = useState<Models["Dashboard"]>();
+  const route = Form.useWatch("route", form);
   const [users, list] = useState<Models["UsersPage"]>();
   const [query, search] = useState({ page: 1, q: "" });
   const [revision, refresh] = useState(0);
@@ -42,6 +45,11 @@ export default function Operations() {
   }, [form, message]);
   useEffect(() => {
     let live = true;
+    api<Models["Dashboard"]>(root + "dashboard?days=" + days)
+      .then((x) => {
+        if (live) setStats(x);
+      })
+      .catch((e) => message.error(e.message));
     api<Models["Usage"][]>(root + "usage?days=" + days)
       .then((x) => {
         if (live) setUsage(x);
@@ -106,6 +114,30 @@ export default function Operations() {
           disabled={saving || !opts.models.length}
         >
           <Space wrap align="start">
+            <Form.Item name="route" label="首选服务">
+              <Select
+                style={{ minWidth: 130 }}
+                options={[
+                  { value: "primary", label: "主供应商" },
+                  {
+                    value: "secondary",
+                    label: "备供应商",
+                    disabled: !opts.secondary,
+                  },
+                ]}
+                onChange={(v) =>
+                  form.setFieldsValue({
+                    model:
+                      v === "secondary" ? opts.secondary : opts.limits.model,
+                    input_price: null,
+                    output_price: null,
+                  })
+                }
+              />
+            </Form.Item>
+            <Form.Item name="failover" valuePropName="checked" label="故障切换">
+              <Switch disabled={!opts.secondary || saving} />
+            </Form.Item>
             <Form.Item
               label="模型名称"
               name="model"
@@ -113,7 +145,10 @@ export default function Operations() {
             >
               <Select
                 style={{ minWidth: 200 }}
-                options={opts.models.map((value) => ({ value }))}
+                options={(route === "secondary"
+                  ? [opts.secondary]
+                  : opts.models
+                ).map((value) => ({ value }))}
                 onChange={() =>
                   form.setFieldsValue({ input_price: null, output_price: null })
                 }
@@ -141,6 +176,9 @@ export default function Operations() {
             </Form.Item>
           </Space>
           <p>
+            {opts.secondary
+              ? "开启切换后，首条输出前遇限流、服务端或网络故障，可将请求交给另一供应商一次。"
+              : "如需备用服务，请在部署环境设置 LLM_SECONDARY_MODEL、BASE_URL 和 API_KEY。"}
             单价按人民币元 / 百万 Token
             填写。留空时不估算费用。修改仅对新请求生效。
           </p>
@@ -191,6 +229,37 @@ export default function Operations() {
         统计保留会话中已结束的请求，含重试。Token
         仅累计已上报部分。费用只统计用量完整且已有单价的请求，实际扣费以供应商账单为准。
       </p>
+      <Divider />
+      <Space wrap>
+        <h2>对话活跃度 · UTC</h2>
+      </Space>
+      <p>按保留的请求统计，活跃用户按日去重。未发起请求的日期省略。</p>
+      <Table<Models["Activity"]>
+        dataSource={stats?.daily}
+        rowKey="day"
+        scroll={{ x: 850 }}
+        columns={[
+          { title: "日期", dataIndex: "day" },
+          { title: "活跃用户", dataIndex: "users" },
+          { title: "会话", dataIndex: "conversations" },
+          { title: "请求", dataIndex: "requests" },
+          { title: "完成", dataIndex: "completed" },
+          { title: "失败或中断", dataIndex: "failed" },
+          { title: "切换供应商", dataIndex: "fallback" },
+          { title: "均耗时 ms", dataIndex: "elapsed_ms" },
+        ]}
+      />
+      <h3>热门人物 · 按请求数</h3>
+      <Table<Models["Popular"]>
+        pagination={false}
+        dataSource={stats?.people}
+        rowKey="name"
+        columns={[
+          { title: "人物", dataIndex: "name" },
+          { title: "对话人数", dataIndex: "users" },
+          { title: "请求数", dataIndex: "requests" },
+        ]}
+      />
       <Divider />
       <Space wrap>
         <h2>账号管理</h2>

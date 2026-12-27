@@ -117,6 +117,7 @@
   margin-top: 6px;
 }
 .simulation p,
+.reflection p,
 .quote p {
   font: 20px/1.95 var(--serif);
 }

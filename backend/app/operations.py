@@ -1,5 +1,6 @@
 import os
 from datetime import datetime, timedelta
+from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query
@@ -8,7 +9,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from .auth import DB, Admin
-from .db import Login, Run, Setting, User, now
+from .db import Conversation, Login, Run, Setting, User, Version, now
 from .editor import save
 from .gateway import safe_model
 
@@ -67,6 +68,8 @@ def set_access(uid: UUID, data: Access, db: DB, admin: Admin) -> bool:
 class Policy(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     model: str
+    route: Literal["primary", "secondary"] = "primary"
+    failover: bool = False
     tokens: int = Field(ge=64, le=4096)
     timeout: float = Field(ge=1, le=180)
     input_price: float | None = Field(default=None, ge=0, le=100000)
@@ -77,6 +80,7 @@ class Options(BaseModel):
     policy: Policy
     limits: Policy
     models: list[str]
+    secondary: str
     custom: bool
 
 
@@ -101,12 +105,20 @@ def options(db):
         if db is not None
         else None
     )
-    policy = Policy(**saved) if saved and saved["model"] in models else default.model_copy()
+    secondary = safe_model(os.getenv("LLM_SECONDARY_MODEL", "").strip())
+    custom = bool(
+        saved
+        and (
+            saved["model"] in models
+            if saved.get("route", "primary") == "primary"
+            else secondary and saved["model"] == secondary
+        )
+        and (not saved.get("failover") or (model and secondary))
+    )
+    policy = Policy(**saved) if custom else default.model_copy()
     policy.timeout = min(default.timeout, policy.timeout)
     policy.tokens = min(default.tokens, policy.tokens)
-    return Options(
-        policy=policy, limits=default, models=models, custom=bool(saved and saved["model"] in models)
-    )
+    return Options(policy=policy, limits=default, models=models, secondary=secondary, custom=custom)
 
 
 @router.get("/model")
@@ -118,7 +130,9 @@ def settings(db: DB, admin: Admin) -> Options:
 def configure(data: Policy, db: DB, admin: Admin) -> Options:
     opts = options(db)
     if (
-        data.model not in opts.models
+        not data.model
+        or data.model not in (opts.models if data.route == "primary" else [opts.secondary])
+        or (data.failover and not (opts.secondary and opts.limits.model))
         or data.tokens > opts.limits.tokens
         or data.timeout > opts.limits.timeout
     ):
@@ -195,3 +209,71 @@ def usage(db: DB, admin: Admin, days: int = Query(7, ge=1, le=90)) -> list[Usage
         )
         for m, n, f, c, i, o, p, est in rows
     ]
+
+
+class Activity(BaseModel):
+    day: str
+    users: int
+    conversations: int
+    requests: int
+    completed: int
+    failed: int
+    fallback: int
+    elapsed_ms: int | None
+
+
+class Popular(BaseModel):
+    name: str
+    requests: int
+    users: int
+
+
+class Dashboard(BaseModel):
+    daily: list[Activity]
+    people: list[Popular]
+
+
+@router.get("/dashboard")
+def dashboard(db: DB, admin: Admin, days: int = Query(7, ge=1, le=90)) -> Dashboard:
+    start = now().replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=days - 1)
+    date = func.date(func.timezone("UTC", Run.created_at))
+    base = (
+        select(
+            func.count(Conversation.user_id.distinct()).label("users"), func.count().label("requests")
+        )
+        .select_from(Run)
+        .join(Conversation)
+        .where(Run.created_at >= start)
+    )
+    daily = (
+        base.add_columns(
+            date.label("day"),
+            func.count(Conversation.id.distinct()).label("conversations"),
+            func.count().filter(Run.state == "completed").label("completed"),
+            func.count().filter(Run.state.in_(("failed", "interrupted"))).label("failed"),
+            func.count().filter(Run.budget["failover_used"].as_boolean()).label("fallback"),
+            func.avg(Run.elapsed_ms).label("elapsed_ms"),
+        )
+        .group_by(date)
+        .order_by(date.desc())
+    )
+    people = (
+        base.join(Version, Version.id == Run.version_id)
+        .add_columns(Version.name.label("name"))
+        .group_by(Version.person_id, Version.name)
+        .order_by(func.count().desc(), Version.name)
+        .limit(10)
+    )
+    return Dashboard(
+        daily=[
+            Activity(
+                **{
+                    **row,
+                    "day": str(row.day),
+                    "elapsed_ms": round(row.elapsed_ms) if row.elapsed_ms is not None else None,
+                }
+            )
+            for row in db.execute(daily).mappings()
+        ],
+        people=[Popular(**row) for row in db.execute(people).mappings()],
+    )

@@ -2,24 +2,28 @@
 
 人间来处　·　与过去的人相遇，理解今天的世界。
 
-种子收录苏轼、李清照、毕昇、范仲淹、王安石、杜甫、司马光、苏辙、达尔文、林肯共 10 人及 10 部作品和文献。提供[印刷术与知识传播](http://localhost:8080/origins/printing)、[北宋笔下的山水](http://localhost:8080/origins/landscapes)、[书信与墓志中的故人](http://localhost:8080/origins/letters)三个专题。所有馆藏数据由 PostgreSQL 提供。人物台词为 AI 模拟，事实与引文可回查原文。
+初始馆藏包括 20 位人物、20 部作品和文献、46 条附证据的主张。[新增十篇作品](docs/p0.md)的引文均可回到对应文库版本。提供[印刷术与知识传播](http://localhost:8080/origins/printing)、[北宋笔下的山水](http://localhost:8080/origins/landscapes)、[书信与墓志中的故人](http://localhost:8080/origins/letters)三个专题。所有馆藏数据由 PostgreSQL 提供。人物台词为 AI 模拟，事实与引文可回查原文。
 
 ## 新功能入口
+
+本轮新增的对话边界处理、知识图谱、行程回放、译文、音色、积分、支付及运维工具，详见[使用与验收说明](docs/dialogue-and-services.md)。已有会话固定原档案版本。要体验新版达尔文，可在[人物档案](http://localhost:8080/people/charles-darwin)选择 1859 年并新建会话。
 
 | 入口 | 操作 |
 | --- | --- |
 | [首页](http://localhost:8080/) | 点击“赏画”查看山水全景。用箭头或滑动浏览人物，点击肖像查看档案，点击对话图标选择人生阶段。 |
-| [证据检索](http://localhost:8080/explore) | 试试“谁关心贫苦百姓”或 evolution。检索结果附原文与出处 |
-| [人物关系](http://localhost:8080/explore/relations) | 选择人物查看已发布专题中的人物关联。箭头表示提及，实际关系请读证据 |
+| [采集与导入](http://localhost:8080/admin/intake) | 管理员批量导入、PDF 解析、图片识别、文库采集、AI 摘录和人工校订。详见[操作说明](docs/p0.md) |
+| [证据检索](http://localhost:8080/explore) | 试试“谁认为学习需要有人教导”或 evolution。检索结果附原文与出处 |
+| [人物关系和图谱](http://localhost:8080/explore/relations) | 查看已发布专题的人物关联，按人物、作品、主张筛查证据 |
 | [作品馆](http://localhost:8080/explore/works) | 按题名、作者、原文和人物搜索，按时期筛选，进入作品核对版本 |
 | [万物溯源](http://localhost:8080/origins) | 输入任意主题，在馆藏范围内匹配人物、作品及原文 |
 | [全球时间轴](http://localhost:8080/explore/timeline) | 限定起止年份，任选一至两个人物对读。未定年事件在无年份筛选时单列 |
-| [历史地图](http://localhost:8080/explore/atlas) | 选择标记和缩放级别，核对地点性质、坐标依据及史料 |
+| [历史地图](http://localhost:8080/explore/atlas) | 选择标记和缩放级别，核对地点依据，播放达尔文航程 |
+| [我的馆藏](http://localhost:8080/me) | 每日签到、积分兑换、会员研读笔记和历史对话 |
 | [跨时空圆桌](http://localhost:8080/explore/roundtable) | 登录后邀请 2 至 4 位不同人物，各选人生阶段。可停止、恢复、删除 |
 
-右上角 EN 开启英文辅助阅读，偏好保存在本机。核心导航、部分界面及首批 26 条主张提供英文释义，原文及人物台词保留原语言。对话和圆桌提供语音输入，听写完成后可编辑再发送。对话、圆桌和作品原文支持按段朗读。功能依赖浏览器语音服务、语言包和麦克风权限，建议使用 localhost 或 HTTPS。浏览器可能将声音送往它的识别服务，开启听写前会提示确认。
+右上角 EN 开启英文辅助阅读，偏好保存在本机。核心导航、部分界面及 46 条初始主张提供英文释义，原文及人物台词保留原语言。对话和圆桌提供语音输入，听写完成后可编辑再发送。对话、圆桌和作品原文支持按段朗读。功能依赖浏览器语音服务、语言包和麦克风权限，建议使用 localhost 或 HTTPS。浏览器可能将声音送往它的识别服务，开启听写前会提示确认。
 
-升级已有部署时保留原来的 .env 和数据卷，在根目录执行下方启动命令。API 启动时自动应用迁移 004、005，补充新档案、索引、地图及释义。圆桌使用现有 worker，每轮每位参与者分别触发一次生成，可能各自重试一次。关闭页面后不自动递交下一席，已提交的请求仍可能计费。重新打开历史圆桌可继续。
+升级已有部署时保留原来的 .env 和数据卷，在根目录执行下方启动命令。API 启动时自动应用迁移至 007，补充新档案、索引、地图及释义。圆桌使用现有 worker，每轮每位参与者分别触发一次生成。关闭页面后不自动递交下一席，已提交的请求仍可能计费。重新打开历史圆桌可继续。
 
 ## 本地启动
 
@@ -34,7 +38,9 @@ docker compose ps
 
 浏览器请使用 [首页](http://localhost:8080/)、[人物馆](http://localhost:8080/people)、[印刷专题](http://localhost:8080/origins/printing)、[编研台](http://localhost:8080/admin/)。[就绪检查](http://localhost:8080/api/v1/health/ready) 和 [OpenAPI](http://localhost:8080/api/v1/openapi.json) 走同一网关。默认 Origin 是 `http://localhost:8080`，改用 IP 或其他域名时要同步修改 APP_ORIGIN 并重建服务。
 
-Nginx 只绑定 127.0.0.1。管理端编译后由 Nginx 直接托管。Web、API、agent-worker、outbox-relay、PostgreSQL、RabbitMQ 和 Redis 在 Compose 内网通信。示例数据库与队列口令只供本机开发。生产环境需自行部署 TLS、设置 APP_ENV=production、匹配的 HTTPS Origin 和独立强口令。连接串中的用户名和口令使用 URL 安全字符。不要将 .env、会话信息、完整 Compose 展开配置或密钥提交到仓库。
+Nginx 只绑定 127.0.0.1。管理端编译后由 Nginx 直接托管。Web、API、agent-worker、outbox-relay、PostgreSQL、RabbitMQ、Redis 和本地识别服务 在 Compose 内网通信。示例数据库与队列口令只供本机开发。生产环境需自行部署 TLS、设置 APP_ENV=production、匹配的 HTTPS Origin 和独立强口令。连接串中的用户名和口令使用 URL 安全字符。不要将 .env、会话信息、完整 Compose 展开配置或密钥提交到仓库。
+
+首次构建还需下载 pgvector 源码、Poppler、Tesseract 语言包和本地中文模型。Compose 在原 PostgreSQL 18.4 Alpine 基础上安装 pgvector 并保留原数据卷，无需新的 API Key。自管 PostgreSQL 需要先安装 pgvector 并允许迁移角色创建 vector 扩展。识别服务使用独立容器和内部网络，不映射宿主端口。首次接入前可参考[版本与资源说明](docs/p0.md)。
 
 ### 创建管理员
 
@@ -64,7 +70,8 @@ docker compose exec api python -m app.bootstrap
 | LLM_MODEL | 所选供应商支持的确切模型名称，无内置默认模型 |
 | LLM_ALLOWED_MODELS | 可选，同一供应商及密钥可用的其他模型名，以英文逗号分隔。默认只允许 LLM_MODEL |
 | LLM_TIMEOUT_SECONDS | 每次运行总超时，默认 60 秒 |
-| LLM_MAX_OUTPUT_TOKENS | 两次尝试合计的最大输出预算，默认 1200 |
+| LLM_MAX_OUTPUT_TOKENS | 单次运行含格式重试和故障切换的总输出预算，默认 1200 |
+| LLM_SECONDARY_BASE_URL、LLM_SECONDARY_MODEL、LLM_SECONDARY_API_KEY | 可选，备用 OpenAI 兼容供应商，备选由后台手动启用 |
 
 供应商需支持 Bearer 鉴权、Chat Completions、max_tokens、SSE 流式输出及按提示产生 JSONL。供应商会收到用户问题、最近最多 16 条已完成历史消息中的用户和人物内容与检索证据。使用前应确认资料许可和供应商隐私条款。密钥只填在 LLM_API_KEY，不能填入模型名称或示例文件。
 
@@ -81,7 +88,7 @@ docker compose exec -T agent-worker python -m app.smoke
 
 ### 数据和停止
 
-API 启动时自动迁移、按 slug 跳过已有档案并导入种子。以下命令也可单独执行。停止命令保留数据库卷。
+API 启动时自动迁移并补充缺失种子。原始目录版达尔文在满足[换版条件](docs/dialogue-and-services.md)时会保留原版并新增正文版，其他已有档案按 slug 跳过。以下命令也可单独执行。停止命令保留数据库卷。
 
 ```powershell
 docker compose exec -T api alembic upgrade head
@@ -126,7 +133,7 @@ pnpm generate
 ## 代码和证据
 
 - `apps/web` 用 Next.js App Router、Tailwind CSS、shadcn/ui 风格的本地 Button、TanStack Query 和 Zustand，`apps/admin` 用 Vite、React Router 和 Ant Design。
-- `backend/app` 包含鉴权、版本审核、检索、模型适配、会话及 WebSocket。迁移见 `backend/migrations/versions`。原文定位、授权和取得日期见 `seed/archives.json` 与 `backend/app/seed.py`。
+- `backend/app` 包含鉴权、版本审核、检索、模型适配、会话及 WebSocket。迁移见 `backend/migrations/versions`。原文定位和取得日期见 `seed/archives.json`、`seed/collection.json` 和 `seed/essays.json`，导入逻辑见 `backend/app/seed.py`。
 - `contracts` 与 `packages` 存放导出的 OpenAPI、双向事件 Schema、生成类型和原生 WebSocket 客户端。写操作先请求 GET /api/v1/auth/me，再携带同源 Cookie、Origin 和 X-CSRF-Token。WebSocket 地址为 `ws://localhost:8080/api/v1/realtime`。
 - 会话固定在创建时的档案和阶段。请求按会话与 request_id 去重，消息、run、outbox 原子写入。投递允许重复，worker 以数据库锁和状态条件领取并终结。Redis Streams 每个 run 最多 128 个事件，保留一小时。客户端按序重放，事件缺失时读 GET /api/v1/runs/{id} 及消息快照。取消期间会检查状态并关闭本地模型流，供应商侧可能仍有计费。
 - [本次馆藏与圆桌验收](docs/library.md) · [MVP 验收记录](docs/mvp/acceptance.md) · [早期增量验收](docs/increment.md) · [最小评测集](evaluations/cases.json) · [夜游馆插画与字体](docs/mvp/night-art.md) · [初版插画](docs/mvp/art.md)

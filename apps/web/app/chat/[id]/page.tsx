@@ -23,6 +23,8 @@ import { Portrait } from "../../shared";
 import Stages from "../../stages";
 import { Button } from "../../ui/button";
 import "./chat.css";
+import { Translate } from "../../translate";
+import { VoiceOptions } from "../../guide";
 import { Dictate, ReadAloud, T, Gloss, useEnglish } from "../../language";
 
 type Chat = Models["Chat"];
@@ -39,8 +41,17 @@ const labels = {
   quote: "原文摘录",
   unknown: "未知 / 争议",
   simulation: "人物模拟 · AI",
+  reflection: "人物回应 · 模拟",
 };
-function Bubble({ b, show }: { b: Block; show: (r: Ref) => void }) {
+function Bubble({
+  b,
+  show,
+  slug,
+}: {
+  slug: string;
+  b: Block;
+  show: (r: Ref) => void;
+}) {
   const english = useEnglish();
   const summary = b.citations[0]?.english;
   return (
@@ -50,6 +61,7 @@ function Bubble({ b, show }: { b: Block; show: (r: Ref) => void }) {
           ? {
               user: "You",
               simulation: "AI simulation",
+              reflection: "In character · simulation",
               quote: "Original text",
               fact: "Evidence",
               unknown: "Unknown / disputed",
@@ -62,10 +74,12 @@ function Bubble({ b, show }: { b: Block; show: (r: Ref) => void }) {
           <Gloss text={summary ? "Evidence note · " + summary : null} />
           <ReadAloud
             text={b.text}
+            slug={slug}
             translation={b.kind === "fact" ? summary : null}
           />
         </>
       )}
+      <Translate text={b.text} />
       {b.citations.map((r, i) => (
         <button key={r.id} onClick={() => show(r)}>
           <BookOpen size={14} />[{i + 1}]{" "}
@@ -77,6 +91,7 @@ function Bubble({ b, show }: { b: Block; show: (r: Ref) => void }) {
   );
 }
 function Content({ id }: { id: string }) {
+  const en = useEnglish();
   const [chat, setChat] = useState<Chat>(),
     [profile, setProfile] = useState<Profile>();
   const [letters, setLetters] = useState<Letter[]>([]),
@@ -224,15 +239,18 @@ function Content({ id }: { id: string }) {
           <X />
         </button>
         <Portrait p={p} />
-        <small>AI 艺术想象</small>
+        <small>
+          <T zh="AI 艺术想象" en="AI illustration" />
+        </small>
         <h2>{p.name}</h2>
         <small>
           {p.era}　{p.identity}
         </small>
         <p>{p.bio}</p>
+        <VoiceOptions slug={p.slug} />
         {profile && <Stages p={profile} compact current={chat.stage.id} />}
         <Link className="inline" href="/me">
-          历史对话 <ArrowUpRight size={16} />
+          <T zh="历史对话" en="History" /> <ArrowUpRight size={16} />
         </Link>
       </aside>
       <section className="center">
@@ -249,7 +267,9 @@ function Content({ id }: { id: string }) {
               {p.name} · {chat.stage.label}
             </strong>
             <small>
-              AI 人物模拟　·　{status}　·　档案 v{p.revision}
+              {en ? "AI simulation" : "AI 人物模拟"}　·　
+              {en && status === "已连接" ? "Connected" : status}　·　
+              {en ? "Profile" : "档案"} v{p.revision}
             </small>
           </div>
           <button
@@ -263,16 +283,23 @@ function Content({ id }: { id: string }) {
         <div className="transcript" ref={log} aria-live="polite">
           {letters.length === 0 && !pending && (
             <div className="intro">
-              <div className="kicker">相遇于此</div>
-              <h2>与{p.name}对话</h2>
+              <div className="kicker">
+                <T zh="相遇于此" en="Across time" />
+              </div>
+              <h2>{en ? "Talk to " + p.name : "与" + p.name + "对话"}</h2>
               <p>{chat.stage.description}</p>
-              <p>台词由 AI 模拟。观察员提供有据记载，点按引文可核对原文。</p>
+              <p>
+                <T
+                  zh="台词由 AI 模拟。观察员提供有据记载，点按引文可核对原文。"
+                  en="Dialogue is simulated. Select a citation to check the original source."
+                />
+              </p>
             </div>
           )}
           {letters.map((l) => (
             <div key={l.id}>
               {l.content.map((b, i) => (
-                <Bubble key={i} b={b} show={show} />
+                <Bubble key={i} b={b} show={show} slug={p.slug} />
               ))}
               {l.role === "user" && l.failure && (
                 <div className="warning">
@@ -282,7 +309,7 @@ function Content({ id }: { id: string }) {
                     onClick={() => ask(l.content[0].text)}
                   >
                     <RotateCcw size={14} />
-                    重试
+                    <T zh="重试" en="Retry" />
                   </button>
                 </div>
               )}
@@ -295,7 +322,7 @@ function Content({ id }: { id: string }) {
             </div>
           )}
           {blocks.map((b, i) => (
-            <Bubble key={i} b={b} show={show} />
+            <Bubble key={i} b={b} show={show} slug={p.slug} />
           ))}
           {progress && <p className="note">{progress}…</p>}
           {error && <p role="alert">{error}</p>}
@@ -309,7 +336,15 @@ function Content({ id }: { id: string }) {
             aria-label="输入问题"
             maxLength={1200}
             rows={2}
-            placeholder={chat.available ? "想问些什么？" : "该档案已撤回"}
+            placeholder={
+              chat.available
+                ? en
+                  ? "Ask a question…"
+                  : "想问些什么？"
+                : en
+                  ? "Profile withdrawn"
+                  : "该档案已撤回"
+            }
             value={draft}
             onChange={(e) => set(e.target.value)}
             onKeyDown={(e) => {
@@ -341,7 +376,7 @@ function Content({ id }: { id: string }) {
                 }}
               >
                 <Square size={15} />
-                停止
+                <T zh="停止" en="Stop" />
               </Button>
             ) : (
               <Button
@@ -363,8 +398,15 @@ function Content({ id }: { id: string }) {
         >
           <X />
         </button>
-        <h3>历史观察员</h3>
-        <p className="note">以现代视角查验出处</p>
+        <h3>
+          <T zh="历史观察员" en="Historian" />
+        </h3>
+        <p className="note">
+          <T
+            zh="以现代视角查验出处"
+            en="Review the evidence from a modern perspective"
+          />
+        </p>
         {r ? (
           <div className="citation">
             <small>
@@ -388,18 +430,27 @@ function Content({ id }: { id: string }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                查阅原文 ↗
+                <T zh="查阅原文" en="Read original" /> ↗
               </a>
             ) : (
-              <small>会话存档引用</small>
+              <small>
+                <T zh="会话存档引用" en="Archived citation" />
+              </small>
             )}
           </div>
         ) : (
-          <p>尚未引用史料。点击对话中的出处，可在这里核对主张和对应的文字。</p>
+          <p>
+            <T
+              zh="尚未引用史料。点击对话中的出处，可在这里核对主张和对应的文字。"
+              en="Select a citation in the conversation to view the claim and its source."
+            />
+          </p>
         )}
         {profile && profile.version_id === p.version_id && (
           <div className="shelf">
-            <h4>关联史料</h4>
+            <h4>
+              <T zh="关联史料" en="Sources" />
+            </h4>
             {profile.claims.flatMap((c) =>
               c.evidence.map((e) => (
                 <button

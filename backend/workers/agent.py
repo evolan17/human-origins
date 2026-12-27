@@ -24,3 +24,17 @@ celery.conf.update(
 @celery.task(name="origins.answer")
 def answer(rid):
     asyncio.run(execute(UUID(rid)))
+
+
+@celery.task(name="origins.organize")
+def organize(iid, job):
+    from app.organize import run
+
+    asyncio.run(run(UUID(iid), job))
+
+
+@celery.task(name="origins.translate")
+def translate(uid, jid):
+    from app.translation import perform
+
+    asyncio.run(perform(uid, jid))

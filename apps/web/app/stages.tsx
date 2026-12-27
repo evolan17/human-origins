@@ -67,7 +67,14 @@ export default function Stages({
           <T zh={"与" + p.name + "对话"} en={"Talk to " + p.name} />
         )}
       </Button>
-      {compact && <p className="note">切换阶段后另开会话，原记录保留。</p>}
+      {compact && (
+        <p className="note">
+          <T
+            zh="切换阶段后另开会话，原记录保留。"
+            en="A new stage opens a separate chat. Your previous messages are kept."
+          />
+        </p>
+      )}
       <p role="alert">{error}</p>
     </div>
   );

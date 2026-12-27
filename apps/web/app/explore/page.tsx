@@ -24,8 +24,8 @@ export default async function Explore({
       </h1>
       <p className="lead">
         <T
-          zh="输入作品、词句或概念，找出不同人物留下的相关记载。结果按原文匹配与概念相似度排列。"
-          en="Search in English or Chinese. Results combine text matches with concept similarity."
+          zh="输入作品、词句或问题，按原文、概念和语义相似度查找记载。点开出处可核对原文。"
+          en="Find passages by text, concept or semantic similarity. Follow each source to verify the evidence."
         />
       </p>
       <form className="search">

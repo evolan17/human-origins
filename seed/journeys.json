@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "charles-darwin",
+    "title": "达尔文 · 贝格尔号的首段航程",
+    "en": "Darwin · The Beagle crosses the Atlantic",
+    "source": "Charles Darwin · The Voyage of the Beagle · Ch. I",
+    "url": "https://www.gutenberg.org/files/944/944-h/944-h.htm",
+    "stops": [
+      {
+        "date": "1831-12-27",
+        "name": "德文波特",
+        "en": "Devonport",
+        "lat": 50.37,
+        "lon": -4.17,
+        "note": "贝格尔号从英国德文波特启航。",
+        "translation": "The Beagle sailed from Devonport.",
+        "locator": "Devonport"
+      },
+      {
+        "date": "1832-01-06",
+        "name": "特内里费岛",
+        "en": "Tenerife",
+        "lat": 28.3,
+        "lon": -16.6,
+        "note": "船抵岛外，因防疫未能登陆。",
+        "translation": "Quarantine prevented the party from landing.",
+        "locator": "Teneriffe"
+      },
+      {
+        "date": "1832-01-16",
+        "name": "普拉亚",
+        "en": "Praia",
+        "lat": 14.92,
+        "lon": -23.51,
+        "note": "船在圣地亚哥岛的普拉亚抛锚。",
+        "translation": "The ship anchored at Praia on Santiago Island.",
+        "locator": "Porto Praya"
+      },
+      {
+        "date": "1832-02-16",
+        "name": "圣保罗岩礁",
+        "en": "St. Paul’s Rocks",
+        "lat": 0.967,
+        "lon": -29.25,
+        "note": "横渡大西洋途中，船在岩礁附近停航。",
+        "translation": "The ship hove to near the rocks during the crossing.",
+        "locator": "ST. PAUL’S ROCKS"
+      },
+      {
+        "date": "1832-02-29",
+        "name": "萨尔瓦多",
+        "en": "Salvador",
+        "lat": -12.97,
+        "lon": -38.5,
+        "note": "达尔文记下首次独自漫步巴西森林的见闻。",
+        "translation": "Darwin recounts his first solitary walk in a Brazilian forest.",
+        "locator": "BAHIA, OR SAN SALVADOR"
+      }
+    ]
+  }
+]
