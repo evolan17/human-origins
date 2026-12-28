@@ -49,7 +49,13 @@ class Fact(Record):
     evidence: list[Proof]
 
 
+class PortraitInfo(Record):
+    kind: str
+    credit: str
+
+
 class Card(Record):
+    portrait: PortraitInfo | None = None
     state: str
     slug: str
     version_id: UUID
@@ -113,7 +119,12 @@ def require(x):
 
 def card(p, v):
     return Card(
-        **{k: getattr(v, k) for k in Card.model_fields if k not in ("id", "slug", "version_id")},
+        **{
+            k: getattr(v, k)
+            for k in Card.model_fields
+            if k not in ("id", "slug", "version_id", "portrait")
+        },
+        portrait=v.portrait if not p.archived and v.state in ("draft", "published") else None,
         id=p.id,
         slug=p.slug,
         version_id=v.id,
@@ -170,7 +181,17 @@ def profile(db, p, v):
         select(Stage).where(Stage.version_id == v.id).order_by(Stage.as_of_year, Stage.created_at)
     ).all()
     claims = db.scalars(
-        select(Claim).where(Claim.version_id == v.id).order_by(Claim.event_start, Claim.created_at)
+        select(Claim)
+        .where(Claim.version_id == v.id)
+        .order_by(
+            # The biography includes undated events between dated records.
+            *(
+                []
+                if any((s.boundary or "").startswith("life:") for s in stages)
+                else [Claim.event_start]
+            ),
+            Claim.created_at,
+        )
     )
     return Profile(
         **card(p, v).model_dump(), stages=stages, claims=[f for c in claims if (f := fact(db, c))]

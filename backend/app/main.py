@@ -16,6 +16,7 @@ from . import (
     library,
     membership,
     operations,
+    portraits,
     realtime,
     roundtable,
     topics,
@@ -36,6 +37,7 @@ mount(catalog.router)
 mount(editor.router)
 mount(intake.router)
 mount(operations.router)
+mount(portraits.router)
 mount(topics.router)
 mount(translation.router)
 mount(library.router)

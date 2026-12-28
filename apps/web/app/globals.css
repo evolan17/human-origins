@@ -385,12 +385,6 @@ nav a[aria-current]:before {
 .person:hover .portrait {
   transform: scale(1.055);
 }
-.firstScroll {
-  background-image: url("/portrait-scroll-i.webp");
-}
-.secondScroll {
-  background-image: url("/portrait-scroll-ii.webp");
-}
 .monogram {
   background: radial-gradient(ellipse at top, #225462, #0b1b2d);
   display: grid;

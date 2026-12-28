@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -66,6 +67,117 @@ def upgrade_catalogue(db, p):
     old.state = "historical"
     db.flush()
     return edition.document_id, [str(c.id) for c, _ in rows]
+
+
+def enrich_essay(db, p, original):
+    """Keep conversations pinned to v1. Do not publish over editorial work."""
+    from .editor import make_draft
+
+    if not p or p.archived:
+        return None
+    versions = db.scalars(select(Version).where(Version.person_id == p.id)).all()
+    if len(versions) != 1:
+        return None
+    old = versions[0]
+    if old.revision != 1 or old.state != "published" or old.portrait_id or old.bio != original["bio"]:
+        return None
+    digest = hashlib.sha256(json.dumps(original["claims"], ensure_ascii=False).encode()).hexdigest()
+    rows = db.execute(
+        select(Claim, Edition)
+        .select_from(Claim)
+        .join(Evidence)
+        .join(Passage)
+        .join(Edition)
+        .join(Document)
+        .where(
+            Claim.version_id == old.id,
+            ~Document.withdrawn,
+            Edition.allowed,
+            Edition.digest == digest,
+            Claim.status == "verified",
+            Evidence.relation == "supports",
+        )
+    ).all()
+    expected = {(c[2], c[3]) for c in original["claims"]}
+    if len(rows) != len(expected) or {(c.body, c.memory) for c, _ in rows} != expected:
+        return None
+    if db.scalar(
+        select(Edition.id).where(Edition.document_id == rows[0][1].document_id, Edition.revision != 1)
+    ):
+        return None
+    new = make_draft(db, p)
+    old.state = "historical"
+    db.flush()
+    new.state = "published"
+    return new
+
+
+def seed_life(db, life, original):
+    slug = life["slug"]
+    p = db.scalar(select(Person).where(Person.slug == slug).with_for_update())
+    if original:
+        v = enrich_essay(db, p, original)
+        if not v:
+            return
+        v.bio = life["bio"] + original["bio"]
+        v.coverage = f"据《{original['title']}》选段与《{life['title']}》。作品成篇与传记阶段分开对话。"
+    elif not p:
+        v = Version(
+            person_id=insert(db, Person, slug=slug),
+            revision=1,
+            state="published",
+            limited=True,
+            coverage=f"据《{life['title']}》选录。人物口吻为转述，身后记载仅供对读。",
+            **{k: life[k] for k in ("name", "era", "aliases", "identity", "unknowns", "bio")},
+        )
+        db.add(v)
+    else:
+        return
+    db.flush()
+    edition = insert(
+        db,
+        Edition,
+        document_id=insert(db, Document),
+        revision=1,
+        edition="维基文库 · 列传节选",
+        license="古籍正文短摘，转录与标点参见所链接的维基文库原页及署名、相同方式共享条款。",
+        allowed=True,
+        accessed=date(2026, 12, 28),
+        original_date="后世修史 · 列传",
+        digest=hashlib.sha256(json.dumps(life["records"], ensure_ascii=False).encode()).hexdigest(),
+        **{k: life[k] for k in ("title", "author", "url")},
+    )
+    for phase, label in enumerate(life["stages"], 1):
+        insert(
+            db,
+            Stage,
+            version_id=v.id,
+            label=label,
+            precision="event",
+            boundary=f"life:{slug}:{phase}",
+            description=f"谈到「{label}」为止的有据经历，后事由观察员补充。",
+        )
+    for r in life["records"]:
+        phase = r["phase"]
+        match = re.match(r"^(\d{3,4}) 年", r["at"])
+        year = int(match[1]) if match else None
+        passage = insert(db, Passage, edition_id=edition, locator=r["at"], content=r["quote"])
+        cid = insert(
+            db,
+            Claim,
+            version_id=v.id,
+            category="经历" if phase else "身后与追述",
+            precision="event" if phase else "year" if year else "unknown",
+            event_start=year,
+            event_end=year,
+            boundary=f"life:{slug}:{phase}" if phase else None,
+            body=r["body"],
+            memory=r["memory"] if phase else None,
+            keywords=r["keywords"],
+        )
+        insert(db, Evidence, claim_id=cid, passage_id=passage)
+        insert(db, Timeline, claim_id=cid, label=r["at"])
+    insert(db, Review, subject=slug, action="补录人物生平", note=life["title"])
 
 
 def seed():
@@ -178,11 +290,20 @@ def seed():
                 action="初始化" if revision == 1 else "补充作品正文",
                 note=f"作品原文短摘 · v{revision}",
             )
+        lives = [
+            life
+            for filename in ("lives", "ming")
+            for life in json.loads((root / f"{filename}.json").read_text("utf8"))
+        ]
+        originals = {item["slug"]: item for item in items}
+        for life in lives:
+            seed_life(db, life, originals.get(life["slug"]))
         index_claims(db)
         glossary = json.loads(
             (Path(__file__).resolve().parents[2] / "seed" / "glosses.json").read_text("utf8")
         )
         glossary.update(json.loads((root / "essay_glosses.json").read_text("utf8")))
+        glossary.update({r["body"]: r["en"] for life in lives for r in life["records"]})
         row = db.scalar(select(Setting).where(Setting.key == "glosses:en"))
         if row is None:
             insert(db, Setting, key="glosses:en", data=glossary)

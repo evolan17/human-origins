@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import Operations from "./operations";
+import PortraitEditor, { PreviewPortrait } from "./portrait";
 import Topics from "./topics";
 import IntakePanel from "./intake";
 import { useState, useEffect, ReactNode } from "react";
@@ -623,6 +624,21 @@ function Panel() {
                   ),
                 },
                 {
+                  key: "portrait",
+                  label: "人物肖像",
+                  children: (
+                    <PortraitEditor
+                      key={draft.version_id}
+                      p={draft}
+                      saved={(p) =>
+                        setDraft((old) =>
+                          old?.version_id === p.version_id ? p : old,
+                        )
+                      }
+                    />
+                  ),
+                },
+                {
                   key: "review",
                   label: "预览与发布",
                   children: (
@@ -631,6 +647,7 @@ function Panel() {
                         {draft.name}
                       </Typography.Title>
                       {draft.era} · {draft.identity}
+                      <PreviewPortrait p={draft} />
                       <p>{draft.bio}</p>
                       <p>{draft.coverage}</p>
                       <p>未知项　{draft.unknowns.join("、")}</p>

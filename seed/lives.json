@@ -1,0 +1,971 @@
+[
+  {
+    "slug": "han-yu",
+    "name": "韩愈",
+    "title": "新唐书卷176 · 韩愈传",
+    "author": "欧阳修、宋祁等",
+    "url": "https://zh.wikisource.org/zh/%E6%96%B0%E5%94%90%E6%9B%B8_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7176",
+    "bio": "韩愈，字退之。幼年失怙，靠读书走上仕途。从阳山到潮州，他的任职经历数次因进言而改变，晚年官至吏部侍郎。",
+    "stages": [
+      "登第以后",
+      "阳山任上",
+      "重任吏部侍郎"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "幼时 · 家庭",
+        "quote": "嫂鄭鞠之",
+        "body": "韩愈兄长去世后，由嫂嫂郑氏抚养。",
+        "memory": "兄长去世以后，是嫂嫂郑氏把我养大的。",
+        "keywords": [
+          "家人",
+          "兄长",
+          "童年",
+          "嫂嫂",
+          "小时候"
+        ],
+        "en": "His sister-in-law raised him after his brother died."
+      },
+      {
+        "phase": 1,
+        "at": "登科 · 进士",
+        "quote": "擢進士第",
+        "body": "韩愈考中进士。",
+        "memory": "若问科场，我考中过进士。",
+        "keywords": [
+          "科举",
+          "进士",
+          "求学"
+        ],
+        "en": "He passed the jinshi examination."
+      },
+      {
+        "phase": 2,
+        "at": "任官 · 阳山",
+        "quote": "上疏極論宮市，德宗怒，貶陽山令",
+        "body": "韩愈上疏论宫市，触怒德宗，被贬为阳山县令。",
+        "memory": "我上疏直陈宫市的事，惹得天子发怒，便被贬到阳山做县令。",
+        "keywords": [
+          "宫市",
+          "阳山",
+          "贬谪",
+          "直言"
+        ],
+        "en": "A memorial criticizing palace purchases led to his demotion to Yangshan."
+      },
+      {
+        "phase": 3,
+        "at": "贬谪 · 潮州",
+        "quote": "乃貶潮州刺史",
+        "body": "韩愈又被贬为潮州刺史。",
+        "memory": "我也曾被贬往潮州，做那里的刺史。",
+        "keywords": [
+          "潮州",
+          "广东",
+          "贬谪"
+        ],
+        "en": "He was demoted to the prefecture of Chaozhou."
+      },
+      {
+        "phase": 3,
+        "at": "晚年 · 吏部",
+        "quote": "復為吏部侍郎",
+        "body": "韩愈后来复任吏部侍郎。",
+        "memory": "后来我又任了吏部侍郎。",
+        "keywords": [
+          "晚年",
+          "吏部",
+          "官职"
+        ],
+        "en": "He returned to office as vice minister of personnel."
+      },
+      {
+        "phase": 0,
+        "at": "824 年 · 长庆四年 · 卒",
+        "quote": "長慶四年卒",
+        "body": "韩愈卒于唐长庆四年。",
+        "memory": null,
+        "keywords": [
+          "卒年",
+          "去世"
+        ],
+        "en": "He died in the fourth year of Changqing."
+      }
+    ]
+  },
+  {
+    "slug": "li-bai",
+    "name": "李白",
+    "title": "新唐书卷202 · 李白传",
+    "author": "欧阳修、宋祁等",
+    "url": "https://zh.wikisource.org/zh-hant/%E6%96%B0%E5%94%90%E6%9B%B8_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7202",
+    "bio": "李白，字太白。早年隐居岷山，后与友人同居徂徕山。天宝初入长安，曾供奉翰林。经历流放与赦还，晚年投靠在当涂任职的李阳冰。",
+    "stages": [
+      "徂徕结交",
+      "长安供奉",
+      "晚居当涂"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "早年 · 岷山",
+        "quote": "既長，隱岷山",
+        "body": "李白长大后曾隐居岷山。",
+        "memory": "我长大以后，曾到岷山隐居。",
+        "keywords": [
+          "隐居",
+          "岷山",
+          "游历",
+          "早年"
+        ],
+        "en": "Li Bai lived in seclusion on Mount Min."
+      },
+      {
+        "phase": 1,
+        "at": "任城 · 结交",
+        "quote": "號「竹溪六逸」",
+        "body": "李白与同游诸友合称竹溪六逸。",
+        "memory": "说起那群朋友，我们还有个名号，叫竹溪六逸。",
+        "keywords": [
+          "朋友",
+          "竹溪六逸",
+          "徂徕山"
+        ],
+        "en": "He and his companions were known as the Six Idlers of Bamboo Brook."
+      },
+      {
+        "phase": 2,
+        "at": "天宝初 · 诗名",
+        "quote": "知章見其文",
+        "body": "贺知章在长安读过李白的文章。",
+        "memory": "到长安时，我去见贺知章，他读了我的文章。",
+        "keywords": [
+          "贺知章",
+          "谪仙",
+          "长安"
+        ],
+        "en": "He Zhizhang read the poet’s writing in Chang’an."
+      },
+      {
+        "phase": 2,
+        "at": "天宝初 · 翰林",
+        "quote": "有詔供奉翰林",
+        "body": "李白奉诏供奉翰林。",
+        "memory": "我那时奉诏供奉翰林。",
+        "keywords": [
+          "皇帝",
+          "翰林",
+          "玄宗",
+          "入京"
+        ],
+        "en": "He was summoned to serve at the Hanlin Academy."
+      },
+      {
+        "phase": 3,
+        "at": "流放 · 赦还",
+        "quote": "會赦，還尋陽",
+        "body": "李白在流放夜郎途中遇赦，返回寻阳。",
+        "memory": "说起夜郎，我遇赦以后回了寻阳。",
+        "keywords": [
+          "流放",
+          "夜郎",
+          "寻阳",
+          "遇赦"
+        ],
+        "en": "After a pardon he returned to Xunyang."
+      },
+      {
+        "phase": 3,
+        "at": "晚年 · 当涂",
+        "quote": "李陽冰為當塗令，白依之",
+        "body": "李白晚年投靠任当涂令的李阳冰。",
+        "memory": "李阳冰在当涂做县令，我便去投靠他。",
+        "keywords": [
+          "当涂",
+          "晚年",
+          "李阳冰"
+        ],
+        "en": "He stayed with Li Yangbing in Dangtu."
+      },
+      {
+        "phase": 0,
+        "at": "传末 · 卒年",
+        "quote": "白已卒，年六十餘",
+        "body": "本传记李白去世时六十余岁。",
+        "memory": null,
+        "keywords": [
+          "去世",
+          "年龄"
+        ],
+        "en": "The biography puts his age at death in his sixties."
+      }
+    ]
+  },
+  {
+    "slug": "zhuge-liang",
+    "name": "诸葛亮",
+    "title": "三国志卷35 · 诸葛亮传",
+    "author": "陈寿",
+    "url": "https://zh.wikisource.org/zh/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B735",
+    "bio": "诸葛亮，字孔明，琅邪阳都人。早年随叔父辗转，后助刘备、出使江东。受托辅政后南征北伐，在五丈原一带分兵屯田。",
+    "stages": [
+      "出使江东",
+      "223 年 · 永安受托",
+      "234 年 · 五丈原驻军"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "早年 · 家世",
+        "quote": "亮早孤",
+        "body": "诸葛亮少年丧父。",
+        "memory": "我年少时便失去了父亲。",
+        "keywords": [
+          "父亲",
+          "家庭",
+          "童年"
+        ],
+        "en": "Zhuge Liang lost his father early in life."
+      },
+      {
+        "phase": 1,
+        "at": "夏口 · 请行",
+        "quote": "請奉命求救於孫將軍",
+        "body": "刘备至夏口，诸葛亮请命向孙权求援。",
+        "memory": "到了夏口，事势急迫，我便请命去向孙将军求援。",
+        "keywords": [
+          "孙权",
+          "江东",
+          "夏口",
+          "联盟",
+          "赤壁"
+        ],
+        "en": "At Xiakou he proposed asking Sun Quan for help."
+      },
+      {
+        "phase": 2,
+        "at": "211 年 · 建安十六年 · 荆州",
+        "quote": "亮與關羽鎮荊州",
+        "body": "诸葛亮曾与关羽镇守荆州。",
+        "memory": "我曾和关羽一同镇守荆州。",
+        "keywords": [
+          "关羽",
+          "荆州",
+          "镇守"
+        ],
+        "en": "He guarded Jingzhou with Guan Yu."
+      },
+      {
+        "phase": 2,
+        "at": "223 年 · 章武三年 · 永安",
+        "quote": "屬以後事",
+        "body": "刘备在永安病重，将后事托付诸葛亮。",
+        "memory": "在永安，先主把身后的事托付给了我。",
+        "keywords": [
+          "托孤",
+          "永安",
+          "刘备",
+          "白帝城"
+        ],
+        "en": "Liu Bei entrusted him with affairs at Yong’an."
+      },
+      {
+        "phase": 3,
+        "at": "225 年 · 建兴三年 · 南征",
+        "quote": "亮率眾南征",
+        "body": "诸葛亮于建兴三年春率军南征。",
+        "memory": "建兴三年春，我领兵南下。",
+        "keywords": [
+          "南征",
+          "南中"
+        ],
+        "en": "He led a southern campaign in the third year of Jianxing."
+      },
+      {
+        "phase": 3,
+        "at": "234 年 · 建兴十二年 · 屯田",
+        "quote": "分兵屯田，為久駐之基",
+        "body": "诸葛亮在五丈原驻军时分兵屯田，谋求久驻。",
+        "memory": "粮食接济不上，兵马如何久驻？我便分出一部分人手屯田。",
+        "keywords": [
+          "粮草",
+          "屯田",
+          "五丈原",
+          "北伐"
+        ],
+        "en": "He assigned soldiers to farm to sustain the campaign."
+      },
+      {
+        "phase": 0,
+        "at": "234 年 · 传末 · 病卒",
+        "quote": "其秋病卒",
+        "body": "本卷所附进诸葛亮集表记其当年秋天病卒。",
+        "memory": null,
+        "keywords": [
+          "病卒",
+          "去世"
+        ],
+        "en": "An appended account records his death from illness that autumn."
+      }
+    ]
+  },
+  {
+    "slug": "tao-yuanming",
+    "name": "陶渊明",
+    "title": "宋书卷93 · 陶潜传",
+    "author": "沈约",
+    "url": "https://zh.wikisource.org/zh-hant/%E5%AE%8B%E6%9B%B8_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B793",
+    "bio": "陶渊明，又名陶潜，寻阳柴桑人。早年曾任州祭酒，后躬耕自给。辞去彭泽令时作《归去来》，义熙末辞而不就征召。",
+    "stages": [
+      "辞去州职",
+      "辞彭泽令",
+      "义熙末年"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "少时 · 自况",
+        "quote": "嘗著五柳先生傳以自況",
+        "body": "陶渊明曾以《五柳先生传》自况。",
+        "memory": "若要认识我，不妨读一读我写的《五柳先生传》。",
+        "keywords": [
+          "五柳先生",
+          "文章",
+          "自传"
+        ],
+        "en": "Tao used the biography of Mr. Five Willows to portray himself."
+      },
+      {
+        "phase": 1,
+        "at": "初仕 · 州祭酒",
+        "quote": "起為州祭酒",
+        "body": "陶渊明曾出任州祭酒。",
+        "memory": "初出来做事，我曾任州祭酒。",
+        "keywords": [
+          "出仕",
+          "早年",
+          "祭酒"
+        ],
+        "en": "He served as a provincial official."
+      },
+      {
+        "phase": 2,
+        "at": "生计 · 耕种",
+        "quote": "躬耕自資",
+        "body": "陶渊明一度靠亲自耕作维持生活。",
+        "memory": "那时的生计，靠的是我亲自下田耕种。",
+        "keywords": [
+          "田园",
+          "农事",
+          "种地",
+          "生活"
+        ],
+        "en": "He farmed for his own livelihood."
+      },
+      {
+        "phase": 2,
+        "at": "彭泽 · 去职",
+        "quote": "解印綬去職",
+        "body": "陶渊明解印离开彭泽令任所。",
+        "memory": "做彭泽令时，我解下印绶，辞去了官职。",
+        "keywords": [
+          "辞官",
+          "彭泽",
+          "归隐",
+          "五斗米"
+        ],
+        "en": "He resigned as magistrate of Pengze."
+      },
+      {
+        "phase": 3,
+        "at": "义熙末 · 辞召",
+        "quote": "徴著作佐郎，不就",
+        "body": "义熙末，陶渊明辞谢著作佐郎的征召。",
+        "memory": "后来又征召我做著作佐郎，我没有去。",
+        "keywords": [
+          "征召",
+          "著作佐郎",
+          "晚年"
+        ],
+        "en": "He declined an appointment to the palace library."
+      },
+      {
+        "phase": 0,
+        "at": "427 年 · 元嘉四年 · 卒",
+        "quote": "潛元嘉四年卒",
+        "body": "陶渊明卒于元嘉四年。",
+        "memory": null,
+        "keywords": [
+          "去世",
+          "卒年"
+        ],
+        "en": "He died in the fourth year of Yuanjia."
+      }
+    ]
+  },
+  {
+    "slug": "tao-hongjing",
+    "name": "陶弘景",
+    "title": "梁书卷51 · 陶弘景传",
+    "author": "姚思廉",
+    "url": "https://zh.wikisource.org/wiki/%E6%A2%81%E6%9B%B8/%E5%8D%B751",
+    "bio": "陶弘景，字通明，丹阳秣陵人。少时读葛洪的书，曾为诸王侍读，辞禄后居句曲山。除本草医术外，传记还记载了他对天文和地理的兴趣。",
+    "stages": [
+      "诸王侍读",
+      "句曲山居",
+      "505 年 · 积金东涧"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "十岁 · 阅读",
+        "quote": "得葛洪《神仙傳》",
+        "body": "陶弘景十岁时读到葛洪《神仙传》。",
+        "memory": "我十岁那年，得了一部葛洪的《神仙传》，日夜研读。",
+        "keywords": [
+          "读书",
+          "葛洪",
+          "少年",
+          "神仙传"
+        ],
+        "en": "He read Ge Hong’s biographies of immortals at ten."
+      },
+      {
+        "phase": 1,
+        "at": "少年 · 入仕",
+        "quote": "引爲諸王侍讀",
+        "body": "陶弘景曾任诸王侍读。",
+        "memory": "我曾为诸王侍读。",
+        "keywords": [
+          "早年",
+          "侍读",
+          "官职"
+        ],
+        "en": "He served as a reader to princes."
+      },
+      {
+        "phase": 2,
+        "at": "492 年 · 永明十年 · 辞禄",
+        "quote": "上表辭祿，詔許之",
+        "body": "陶弘景在永明十年获准辞禄。",
+        "memory": "我上表辞禄，朝廷准了。",
+        "keywords": [
+          "辞官",
+          "归隐"
+        ],
+        "en": "The court granted his request to leave office."
+      },
+      {
+        "phase": 2,
+        "at": "山居 · 句容",
+        "quote": "止于句容之句曲山",
+        "body": "陶弘景居于句容的句曲山。",
+        "memory": "我在句容的句曲山住了下来。",
+        "keywords": [
+          "茅山",
+          "句曲山",
+          "住处"
+        ],
+        "en": "He settled on Mount Juqu in Jurong."
+      },
+      {
+        "phase": 3,
+        "at": "山居 · 松风",
+        "quote": "特愛松風",
+        "body": "陶弘景尤其喜爱松间风声。",
+        "memory": "山里有一种声音，我尤其爱听，那便是松风。",
+        "keywords": [
+          "松风",
+          "山水",
+          "喜欢"
+        ],
+        "en": "He especially enjoyed wind in the pines."
+      },
+      {
+        "phase": 3,
+        "at": "505 年 · 天监四年 · 迁居",
+        "quote": "移居積金東澗",
+        "body": "陶弘景于天监四年移居积金东涧。",
+        "memory": "到了天监四年，我迁居积金东涧。",
+        "keywords": [
+          "积金东涧",
+          "晚年"
+        ],
+        "en": "He moved to Jijin’s eastern ravine."
+      },
+      {
+        "phase": 0,
+        "at": "536 年 · 大同二年 · 卒",
+        "quote": "大同二年，卒",
+        "body": "陶弘景卒于大同二年。",
+        "memory": null,
+        "keywords": [
+          "卒年",
+          "去世"
+        ],
+        "en": "He died in the second year of Datong."
+      }
+    ]
+  },
+  {
+    "slug": "wu-jun",
+    "name": "吴均",
+    "title": "梁书卷49 · 吴均传",
+    "author": "姚思廉",
+    "url": "https://zh.wikisource.org/zh/%E6%A2%81%E6%9B%B8_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B749",
+    "bio": "吴均，字叔庠，吴兴故鄣人。家境清寒而好学，任主簿时与柳恽赋诗。撰《齐春秋》失官后，奉命编修《通史》，列传尚未写完便去世了。",
+    "stages": [
+      "吴兴主簿",
+      "扬州记室",
+      "奉敕修史"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "早年 · 好学",
+        "quote": "家世寒賤",
+        "body": "吴均出身寒微。",
+        "memory": "我的家境原本很清寒。",
+        "keywords": [
+          "家世",
+          "出身",
+          "童年"
+        ],
+        "en": "Wu Jun came from modest circumstances."
+      },
+      {
+        "phase": 1,
+        "at": "天监初 · 吴兴",
+        "quote": "召補主簿，日引與賦詩",
+        "body": "柳恽召吴均补主簿，常邀他赋诗。",
+        "memory": "在吴兴做主簿时，柳恽常邀我一同赋诗。",
+        "keywords": [
+          "吴兴",
+          "柳恽",
+          "赋诗"
+        ],
+        "en": "Liu Yun invited him to compose poetry while serving as registrar."
+      },
+      {
+        "phase": 2,
+        "at": "扬州 · 掌文翰",
+        "quote": "引兼記室，掌文翰",
+        "body": "吴均在扬州兼任记室，掌文翰。",
+        "memory": "在扬州兼任记室，文书便归我掌管。",
+        "keywords": [
+          "扬州",
+          "记室",
+          "文书"
+        ],
+        "en": "He handled correspondence in Yangzhou."
+      },
+      {
+        "phase": 3,
+        "at": "撰史 · 免职",
+        "quote": "敕付省焚之，坐免職",
+        "body": "吴均所撰《齐春秋》被命焚毁，他因此免职。",
+        "memory": "《齐春秋》奉命被焚，我也因此免了职。",
+        "keywords": [
+          "齐春秋",
+          "免职",
+          "焚书"
+        ],
+        "en": "The destruction of his history of Qi cost him his post."
+      },
+      {
+        "phase": 3,
+        "at": "再召 · 通史",
+        "quote": "使撰《通史》",
+        "body": "吴均再次受召，奉命撰《通史》。",
+        "memory": "后来召我入见，又命我撰《通史》。",
+        "keywords": [
+          "通史",
+          "修史",
+          "著作"
+        ],
+        "en": "He was later commissioned to compile a general history."
+      },
+      {
+        "phase": 0,
+        "at": "520 年 · 普通元年 · 卒",
+        "quote": "普通元年，卒",
+        "body": "吴均卒于普通元年。",
+        "memory": null,
+        "keywords": [
+          "去世",
+          "卒年"
+        ],
+        "en": "He died in the first year of Putong."
+      }
+    ]
+  },
+  {
+    "slug": "liu-yuxi",
+    "name": "刘禹锡",
+    "title": "新唐书卷168 · 刘禹锡传",
+    "author": "欧阳修、宋祁等",
+    "url": "https://zh.wikisource.org/zh-hant/%E6%96%B0%E5%94%90%E6%9B%B8_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7168",
+    "bio": "刘禹锡，字梦得。科举入仕，贬朗州后依当地曲调写竹枝辞，后来历任多地刺史。晚年常与白居易以诗往还。",
+    "stages": [
+      "科场登第",
+      "朗州作辞",
+      "晚年唱和"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "初仕 · 科举",
+        "quote": "擢進士第，登博學宏辭科",
+        "body": "刘禹锡中进士，又登博学宏辞科。",
+        "memory": "我先中进士，后来又登博学宏辞科。",
+        "keywords": [
+          "进士",
+          "科举",
+          "宏辞"
+        ],
+        "en": "Liu Yuxi passed both the jinshi and the literary examinations."
+      },
+      {
+        "phase": 2,
+        "at": "贬谪 · 朗州",
+        "quote": "斥朗州司馬",
+        "body": "刘禹锡被贬为朗州司马。",
+        "memory": "那次贬谪，我到了朗州做司马。",
+        "keywords": [
+          "贬谪",
+          "司马",
+          "朗州"
+        ],
+        "en": "He was demoted to a post in Langzhou."
+      },
+      {
+        "phase": 2,
+        "at": "朗州 · 竹枝",
+        "quote": "作《竹枝辭》十餘篇",
+        "body": "刘禹锡依据当地歌声作竹枝辞十余篇。",
+        "memory": "听着当地人唱竹枝，我依着那曲调写了十多篇。",
+        "keywords": [
+          "民歌",
+          "竹枝词",
+          "竹枝辞"
+        ],
+        "en": "Local melodies inspired over ten Bamboo Branch songs."
+      },
+      {
+        "phase": 3,
+        "at": "外任 · 苏州",
+        "quote": "出為蘇州刺史",
+        "body": "刘禹锡曾任苏州刺史。",
+        "memory": "我也去过苏州，在那里做刺史。",
+        "keywords": [
+          "苏州",
+          "刺史"
+        ],
+        "en": "He served as prefect of Suzhou."
+      },
+      {
+        "phase": 3,
+        "at": "晚年 · 诗友",
+        "quote": "與白居易酬復頗多",
+        "body": "刘禹锡晚年与白居易多有诗作酬答。",
+        "memory": "说到诗友，我和白居易有不少诗作往还。",
+        "keywords": [
+          "朋友",
+          "白居易",
+          "唱和",
+          "诗友"
+        ],
+        "en": "He often exchanged poems with Bai Juyi."
+      },
+      {
+        "phase": 0,
+        "at": "传末 · 卒",
+        "quote": "卒，年七十二",
+        "body": "本传记刘禹锡卒年七十二。",
+        "memory": null,
+        "keywords": [
+          "去世",
+          "年龄"
+        ],
+        "en": "His biography gives his age at death as seventy-two."
+      }
+    ]
+  },
+  {
+    "slug": "ouyang-xiu",
+    "name": "欧阳修",
+    "title": "宋史卷319 · 欧阳修传",
+    "author": "脱脱等",
+    "url": "https://zh.wikisource.org/zh-hant/%E5%AE%8B%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7319",
+    "bio": "欧阳修，字永叔，庐陵人。幼年随母识字，登科后任职西京，后知滁州，以醉翁自号。曾主持贡举，晚号六一居士。",
+    "stages": [
+      "西京初仕",
+      "滁州醉翁",
+      "六一居士"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "幼时 · 学书",
+        "quote": "以荻畫地學書",
+        "body": "欧阳修幼年家贫，以荻秆在地上练字。",
+        "memory": "儿时家贫，母亲教我读书，我用荻秆在地上练字。",
+        "keywords": [
+          "小时候",
+          "母亲",
+          "童年",
+          "画荻"
+        ],
+        "en": "As a child he traced characters on the ground with reeds."
+      },
+      {
+        "phase": 1,
+        "at": "登科 · 西京",
+        "quote": "調西京推官",
+        "body": "欧阳修登科后被调任西京推官。",
+        "memory": "登科之后，我到西京做了推官。",
+        "keywords": [
+          "科举",
+          "洛阳",
+          "西京"
+        ],
+        "en": "He took a post in the western capital."
+      },
+      {
+        "phase": 2,
+        "at": "外任 · 滁州",
+        "quote": "在滁州，號「醉翁」",
+        "body": "欧阳修在滁州自号醉翁。",
+        "memory": "在滁州时，我给自己取了个号，叫醉翁。",
+        "keywords": [
+          "醉翁",
+          "滁州",
+          "名号"
+        ],
+        "en": "In Chuzhou he called himself the Old Drunkard."
+      },
+      {
+        "phase": 3,
+        "at": "1057 年 · 嘉祐二年 · 贡举",
+        "quote": "知嘉祐二年貢舉",
+        "body": "欧阳修主持嘉祐二年的贡举。",
+        "memory": "嘉祐二年的贡举，由我主持。",
+        "keywords": [
+          "贡举",
+          "考试",
+          "主考"
+        ],
+        "en": "He presided over the second Jiayou year’s examinations."
+      },
+      {
+        "phase": 3,
+        "at": "晚年 · 别号",
+        "quote": "晚更號「六一居士」",
+        "body": "欧阳修晚年改号六一居士。",
+        "memory": "如今说起别号，我已改称六一居士了。",
+        "keywords": [
+          "晚年",
+          "六一居士",
+          "名号"
+        ],
+        "en": "In old age he adopted the name Liuyi Jushi."
+      },
+      {
+        "phase": 0,
+        "at": "1072 年 · 熙宁五年 · 卒",
+        "quote": "五年，卒，贈太子太師",
+        "body": "欧阳修卒于熙宁五年，获赠太子太师。",
+        "memory": null,
+        "keywords": [
+          "卒年",
+          "去世"
+        ],
+        "en": "He died in the fifth year of Xining."
+      }
+    ]
+  },
+  {
+    "slug": "zhou-dunyi",
+    "name": "周敦颐",
+    "title": "宋史卷427 · 周敦颐传",
+    "author": "脱脱等",
+    "url": "https://zh.wikisource.org/zh/%E5%AE%8B%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7427",
+    "bio": "周敦颐，字茂叔，道州营道人。做过分宁主簿、桂阳令，在广东任上重视刑狱，后来安家庐山莲花峰下。其著述包括《通书》。",
+    "stages": [
+      "分宁断狱",
+      "桂阳任上",
+      "庐山家居"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "分宁 · 主簿",
+        "quote": "為分寧主簿",
+        "body": "周敦颐曾任分宁主簿。",
+        "memory": "我做过分宁主簿。",
+        "keywords": [
+          "分宁",
+          "主簿",
+          "初仕"
+        ],
+        "en": "Zhou Dunyi served as registrar in Fenning."
+      },
+      {
+        "phase": 1,
+        "at": "分宁 · 断案",
+        "quote": "有獄久不決",
+        "body": "周敦颐到任分宁时遇到一桩久悬的案件。",
+        "memory": "我到分宁时，有件案子悬了许久。",
+        "keywords": [
+          "案件",
+          "断案",
+          "诉讼"
+        ],
+        "en": "A long-unresolved case awaited him in Fenning."
+      },
+      {
+        "phase": 2,
+        "at": "南安 · 争狱",
+        "quote": "敦頤獨與之辨",
+        "body": "在南安，周敦颐曾独自为一名依法不当死的囚犯争辩。",
+        "memory": "有个囚犯依法不当处死，我独自为他争辩。",
+        "keywords": [
+          "南安",
+          "争辩",
+          "刑狱"
+        ],
+        "en": "He spoke up for a prisoner in Nan’an."
+      },
+      {
+        "phase": 2,
+        "at": "迁任 · 桂阳",
+        "quote": "移郴之桂陽令",
+        "body": "周敦颐调任郴州桂阳令。",
+        "memory": "后来我调到郴州，做了桂阳令。",
+        "keywords": [
+          "郴州",
+          "桂阳",
+          "知县"
+        ],
+        "en": "He became magistrate of Guiyang."
+      },
+      {
+        "phase": 3,
+        "at": "晚年 · 庐山",
+        "quote": "家廬山蓮花峰下",
+        "body": "周敦颐安家于庐山莲花峰下。",
+        "memory": "我的家安在庐山莲花峰下。",
+        "keywords": [
+          "莲花峰",
+          "庐山",
+          "居住"
+        ],
+        "en": "He settled below Lotus Peak on Mount Lu."
+      },
+      {
+        "phase": 0,
+        "at": "传末 · 卒",
+        "quote": "卒，年五十七",
+        "body": "本传记周敦颐卒年五十七。",
+        "memory": null,
+        "keywords": [
+          "年龄",
+          "去世"
+        ],
+        "en": "His biography records his death at age fifty-seven."
+      }
+    ]
+  },
+  {
+    "slug": "du-mu",
+    "name": "杜牧",
+    "title": "新唐书卷166 · 杜牧传",
+    "author": "欧阳修、宋祁等",
+    "url": "https://zh.wikisource.org/zh-hant/%E6%96%B0%E5%94%90%E6%9B%B8_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7166",
+    "bio": "杜牧，字牧之。登进士第后曾在江西和淮南幕府任职，参与修史，也撰文讨论藩镇问题。历任黄、池、睦三州刺史，后迁中书舍人。",
+    "stages": [
+      "淮南幕府",
+      "撰写罪言",
+      "中书舍人"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "登第 · 进士",
+        "quote": "第進士",
+        "body": "杜牧考中进士。",
+        "memory": "我曾在科场上考中进士。",
+        "keywords": [
+          "科举",
+          "进士"
+        ],
+        "en": "Du Mu passed the jinshi examination."
+      },
+      {
+        "phase": 1,
+        "at": "入幕 · 淮南",
+        "quote": "淮南節度府掌書記",
+        "body": "杜牧曾在淮南节度府掌书记。",
+        "memory": "在淮南节度府，我做过掌书记。",
+        "keywords": [
+          "淮南",
+          "幕府",
+          "掌书记"
+        ],
+        "en": "He served as a secretary in Huainan."
+      },
+      {
+        "phase": 2,
+        "at": "论政 · 藩镇",
+        "quote": "故作《罪言》",
+        "body": "杜牧撰《罪言》议论藩镇问题。",
+        "memory": "说到藩镇，我曾写过一篇《罪言》。",
+        "keywords": [
+          "罪言",
+          "藩镇",
+          "政治"
+        ],
+        "en": "He discussed regional commands in his essay Zuiyan."
+      },
+      {
+        "phase": 3,
+        "at": "外任 · 三州",
+        "quote": "歷黃、池、睦三州刺史",
+        "body": "杜牧先后出任黄州、池州、睦州刺史。",
+        "memory": "我先后在黄州、池州、睦州做过刺史。",
+        "keywords": [
+          "黄州",
+          "池州",
+          "睦州",
+          "刺史"
+        ],
+        "en": "He governed Huangzhou, Chizhou and Muzhou."
+      },
+      {
+        "phase": 3,
+        "at": "迁官 · 中书",
+        "quote": "遷中書舍人",
+        "body": "杜牧后迁中书舍人。",
+        "memory": "后来我迁任中书舍人。",
+        "keywords": [
+          "中书舍人",
+          "晚年"
+        ],
+        "en": "He later became a drafter in the central secretariat."
+      },
+      {
+        "phase": 0,
+        "at": "传末 · 卒",
+        "quote": "卒，年五十",
+        "body": "本传记杜牧卒年五十。",
+        "memory": null,
+        "keywords": [
+          "年龄",
+          "去世"
+        ],
+        "en": "His biography gives his age at death as fifty."
+      }
+    ]
+  }
+]

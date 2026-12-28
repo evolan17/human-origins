@@ -1,4 +1,8 @@
 # Isolated automated browser suite only. Use with -p origins-qa.
+# Published profiles are immutable. Keep the earlier QA dataset for upgrade tests.
+volumes:
+  pgdata:
+    name: ${COMPOSE_PROJECT_NAME}-lives-v1
 x-test: &test
   APP_ENV: test
   APP_ORIGIN: http://localhost:18080

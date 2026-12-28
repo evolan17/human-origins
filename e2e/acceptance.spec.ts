@@ -174,7 +174,7 @@ test("管理员录入独立史料，校验证据，预览并发布新档案", as
   await expect(page.getByText("验收主张", { exact: false })).toBeVisible();
   const api = "/api/v1/persons/" + slug;
   expect((await page.request.get(api)).status()).toBe(404);
-  await page.getByText("预览与发布").click();
+  await page.getByRole("tab", { name: "预览与发布" }).click();
   await page.getByText("确认发布").click();
   await expect(page.getByText(/已核实主张须关联/)).toBeVisible();
   await page.getByText("主张与证据").click();
@@ -193,7 +193,28 @@ test("管理员录入独立史料，校验证据，预览并发布新档案", as
     .click();
   await page.getByText("保存草稿").click();
   await expect(page.getByText(/已关联 1 条证据/)).toBeVisible();
-  await page.getByText("预览与发布").click();
+  await page.getByRole("tab", { name: "人物肖像" }).click();
+  const data = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 240;
+    canvas.height = 300;
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  await page
+    .getByLabel("选择肖像")
+    .setInputFiles({
+      name: "portrait.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(data, "base64"),
+    });
+  await page.getByLabel("肖像出处").fill("验收用图");
+  await page.getByRole("button", { name: "保存肖像至草稿" }).click();
+  await expect(page.getByText("肖像草稿已更新，发布后公开")).toBeVisible();
+  await expect(page.getByRole("img", { name: /肖像预览/ }).first()).toHaveCSS(
+    "background-image",
+    /admin\/portraits/,
+  );
+  await page.getByRole("tab", { name: "预览与发布" }).click();
   await field("审核备注").fill("证据已核对");
   await page.getByText("确认发布").click();
   await expect(page.getByText(/v1 · 已发布/).first()).toBeVisible();
@@ -201,6 +222,11 @@ test("管理员录入独立史料，校验证据，预览并发布新档案", as
     .poll(async () => (await page.request.get(api)).status())
     .toBe(200);
   await page.goto("/people/" + slug);
+  await expect(page.getByText(/验收用图/)).toBeVisible();
+  await expect(page.locator(".profile .portrait")).toHaveCSS(
+    "background-image",
+    /v1\/portraits/,
+  );
   await expect(page.getByText("验收主张")).toBeVisible();
   await page.locator(".proof").first().click();
   await expect(page.locator(".excerpt:target")).toContainText("验收测试材料");

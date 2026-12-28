@@ -1,10 +1,16 @@
 import Stages from "../../stages";
-import { Gloss, T } from "../../language";
+import { Gloss } from "../../language";
 import Link from "next/link";
 import { Profile } from "@origins/api";
-import { Heading, Portrait, Evidence, load } from "../../shared";
+import {
+  Heading,
+  Portrait,
+  PortraitCredit,
+  Evidence,
+  load,
+} from "../../shared";
 import { Star } from "../../shell";
-import { portraits } from "../../portraits";
+
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ stage?: string }>;
@@ -17,19 +23,22 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Page(props: Props) {
   const p = await find(props);
+  const hasBiography = p.stages.some((s) => s.boundary?.startsWith("life:"));
+  const works = p.claims.filter(
+    (f) => !f.timeline || f.category === "作品与贡献",
+  );
   return (
     <main className="wrap page">
-      <Link href="/people" className="crumb">
-        ←　人物馆
+      <Link
+        href={p.era === "明" ? "/ming?person=" + p.slug : "/people"}
+        className="crumb"
+      >
+        ←　{p.era === "明" ? "明史卷" : "人物馆"}
       </Link>
       <section className="profile">
         <div>
           <Portrait p={p} />
-          {portraits.includes(p.slug) && (
-            <small>
-              <T zh="人物图像为 AI 艺术想象" en="AI artistic interpretation" />
-            </small>
-          )}
+          <PortraitCredit p={p} />
         </div>
         <div>
           <div className="kicker">
@@ -48,7 +57,10 @@ export default async function Page(props: Props) {
         <section>
           <Heading title="生平时间轴" tag="据史料" />
           {p.claims
-            .filter((f) => f.timeline)
+            .filter(
+              (f) =>
+                f.timeline && (!hasBiography || f.category !== "作品与贡献"),
+            )
             .map((f) => (
               <article className="moment" key={f.id}>
                 <strong>{f.timeline}</strong>
@@ -62,25 +74,24 @@ export default async function Page(props: Props) {
                 ))}
               </article>
             ))}
-          <Heading title="作品与贡献" tag="相关史料" />
-          {p.claims
-            .filter((f) => !f.timeline || f.category !== "经历")
-            .map((f) => (
-              <article key={f.id} className="entry">
-                <p>
-                  {f.status === "unknown"
-                    ? "【未知】"
-                    : f.status === "disputed"
-                      ? "【争议】"
-                      : ""}
-                  {f.body}
-                </p>
-                <Gloss text={f.english} />
-                {f.evidence.map((e) => (
-                  <Evidence key={e.id} proof={e} />
-                ))}
-              </article>
-            ))}
+          {works.length > 0 && <Heading title="作品与贡献" tag="相关史料" />}
+          {works.map((f) => (
+            <article key={f.id} className="entry">
+              {hasBiography && f.timeline && <strong>{f.timeline}</strong>}
+              <p>
+                {f.status === "unknown"
+                  ? "【未知】"
+                  : f.status === "disputed"
+                    ? "【争议】"
+                    : ""}
+                {f.body}
+              </p>
+              <Gloss text={f.english} />
+              {f.evidence.map((e) => (
+                <Evidence key={e.id} proof={e} />
+              ))}
+            </article>
+          ))}
         </section>
         <aside>
           <h3>档案留白</h3>

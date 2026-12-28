@@ -52,13 +52,24 @@ def get_related_entities(db, c):
     ).all()
 
 
+def includes_event(stage, c):
+    if not stage.boundary or not c.boundary or stage.version_id != c.version_id:
+        return False
+    if stage.boundary == c.boundary:
+        return True
+    # Only numbered biography phases of the same archive accumulate.
+    pattern = r"(life:[a-z0-9-]+):([1-3])"
+    period = re.fullmatch(pattern, stage.boundary)
+    event = re.fullmatch(pattern, c.boundary)
+    return bool(period and event and period[1] == event[1] and event[2] <= period[2])
+
+
 def known(c, stage):
     if not c.memory or c.status != "verified":
         return False
     if stage.as_of_year is None:
         return bool(
-            stage.boundary
-            and stage.boundary == c.boundary
+            includes_event(stage, c)
             and c.precision == "event"
             and c.known_start is None
             and c.known_end is None
@@ -74,7 +85,7 @@ def known(c, stage):
     )
 
 
-def search_claims(db, v, stage, q, prior):
+def search_claims(db, v, stage, q, prior, spoken=frozenset()):
     # Prefer exact keywords; use short character pairs for Chinese texts without spaces.
     def score(c, s):
         terms = [k for k in c.keywords if k in s]
@@ -95,15 +106,21 @@ def search_claims(db, v, stage, q, prior):
         .where(Claim.version_id == v.id, Claim.status.in_(["verified", "disputed"]))
         .order_by(Claim.created_at)
     )
-    semantic = matches(db, q, v.id)
     mode = intent(q, stage)
+    broad = mode in ("overview", "continue", "greeting")
+    semantic = {} if broad else matches(db, q, v.id)
+
+    def relevance(c):
+        if not broad:
+            return score(c, current) * 4 + score(c, previous) + semantic.get(c.id, 0) * 8
+        if not known(c, stage) or (mode == "continue" and str(c.id) in spoken):
+            return 0
+        if mode == "overview" and re.search("生平|经历|一生|故事|过往", q):
+            return 1
+        return 1 + int(bool(c.boundary and stage.boundary == c.boundary)) + score(c, current)
+
     ranked = sorted(
-        (
-            (1 if known(c, stage) else 0, c)
-            if mode == "overview"
-            else (score(c, current) * 4 + score(c, previous) + semantic.get(c.id, 0) * 8, c)
-            for c in rows
-        ),
+        ((relevance(c), c) for c in rows),
         key=lambda pair: -pair[0],
     )
     person, historian, refs = {}, {}, {}
@@ -163,9 +180,17 @@ def prepare(db, run):
         if any(b["speaker"] in ("user", "person") for b in m.content)
     ]
     q = msg.content[0]["text"]
-    prior = next((x["text"] for x in reversed(history) if x["role"] == "user"), "")
+    prior = " ".join(x["text"] for x in history[-2:])
+    spoken = {
+        p["claim_id"]
+        for m in previous
+        for b in m.content
+        if b["speaker"] == "person"
+        for p in b.get("citations", [])
+        if "claim_id" in p
+    }
     mode = intent(q, stage)
-    person, hist, refs = search_claims(db, v, stage, q, prior) if mode != "greeting" else ({}, {}, {})
+    person, hist, refs = search_claims(db, v, stage, q, prior, spoken)
     turn = conversational_turn(mode, q, person, refs, history)
     prompt = f"""你正在模拟历史人物{v.name}，阶段为{stage.label}。你是 AI 模拟，不是真人。称我，用简洁自然的中文。
 只用 PERSON_EVIDENCE 回答人物有据的经历，不杜撰动机、私事、时间、作品、对话或引文。
@@ -307,18 +332,19 @@ def validate(obj, person, refs):
         or not (s == person[cid] or re.match("^(我|吾|依我|在下|于我|若问|说起|那|此|这)", s))
     ):
         raise Invalid
-    # Restricted language surface alongside temporal and source checks; not semantic verification.
+    # An exact reviewed memory has already passed time, identity and source checks.
+    if s == person[cid]:
+        return {"kind": kind, "speaker": "person", "text": s, "citations": citations}
+    # Restricted language surface for model paraphrases.
     if re.search(
         r"[0-9a-zA-Z《》“”「」<>\n]|[〇一二三四五六七八九十百千]+[年月日岁]|忽略|记载|后世|沈括|梦溪|金石录|后序|现代|互联网|电脑|手机|父|母|童年|幼时|出生|家人|皇帝|妻|兄弟|孩子|系统|助手|其实我是",
         re.sub("《[^《》]+》", lambda match: "" if match.group() in person[cid] else match.group(), s),
     ):
         raise Invalid
     memory = person[cid]
-    if s != memory and (
-        re.search("我是|吾乃|我叫|在下是|改名|不曾|没有|从未|未曾|并非|不是|没做|不记得", s)
-        or len(set(re.findall("[一-鿿]", memory)) & set(s))
-        < min(4, len(set(re.findall("[一-鿿]", memory))))
-    ):
+    if re.search("我是|吾乃|我叫|在下是|改名|不曾|没有|从未|未曾|并非|不是|没做|不记得", s) or len(
+        set(re.findall("[一-鿿]", memory)) & set(s)
+    ) < min(4, len(set(re.findall("[一-鿿]", memory)))):
         raise Invalid
     if not any(
         memory[i : i + 2] in s
@@ -375,12 +401,12 @@ async def generate(rid, gateway, prompt, person, refs, mode, turn):
                             return
                     return
                 block = validate(obj, person, refs)
-                if mode in ("overview", "greeting") and not emitted:
+                if mode in ("overview", "greeting", "continue") and not emitted:
                     for part in turn:
                         if not transition(rid, "block", part):
                             return
                         emitted.append(part)
-                if mode == "greeting":
+                if mode in ("greeting", "continue"):
                     continue
                 if mode == "overview" and block["kind"] in ("simulation", "unknown"):
                     continue

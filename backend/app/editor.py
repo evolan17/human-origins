@@ -274,9 +274,9 @@ def make_draft(db, p):
     v = Version(**fields(old), revision=old.revision + 1, state="draft")
     db.add(v)
     db.flush()
-    for s in db.scalars(select(Stage).where(Stage.version_id == old.id)):
+    for s in db.scalars(select(Stage).where(Stage.version_id == old.id).order_by(Stage.created_at)):
         db.add(Stage(version_id=v.id, **fields(s)))
-    for c in db.scalars(select(Claim).where(Claim.version_id == old.id)):
+    for c in db.scalars(select(Claim).where(Claim.version_id == old.id).order_by(Claim.created_at)):
         clone = Claim(version_id=v.id, **fields(c))
         db.add(clone)
         db.flush()

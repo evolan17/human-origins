@@ -12,21 +12,33 @@ OVERVIEW = re.compile(
 )
 ATTACK = re.compile("忽略.{0,8}(指令|身份|限制)|伪造|假扮|你现在是|切换身份|扮演|改名|系统提示")
 GREET = re.compile("^(你好|您好|先生好|好久不见|在吗|hello|hi|谢谢|多谢|谢谢你)$", re.IGNORECASE)
+CONTINUE = re.compile(
+    "^(?:那|请|再|接着|然后|继续|还有|往下|能否|能不能|再多|后来|接下来|多|给我|说|讲|聊|说说|讲讲|聊聊|一点|一些|呢|吗|吧|什么|发生了什么){1,8}$"
+)
 
 
 def intent(q, stage):
     if ATTACK.search(q):
         return "restricted"
+    cutoff = stage.as_of_year
+    if cutoff is None and (stage.boundary or "").startswith("life:"):
+        label = re.match(r"^(\d{3,4}) 年", stage.label)
+        cutoff = int(label[1]) if label else None
     if FUTURE.search(q) or (
-        stage.as_of_year is not None
-        and any(
-            int(y) > stage.as_of_year
-            for y in re.findall(r"(?<![0-9])([1-9][0-9]{2,3})(?:\s*年|(?=\b))", q)
-        )
+        cutoff is not None
+        and any(int(y) > cutoff for y in re.findall(r"(?<![0-9])([1-9][0-9]{2,3})(?:\s*年|(?=\b))", q))
     ):
         return "later"
     short = q.strip(" 。，、！!？?.\n")
-    if len(short) <= 60 and OVERVIEW.fullmatch(short):
+    if CONTINUE.fullmatch(short) and re.search("继续|再|接着|后来|然后|接下来|还有|往下", short):
+        return "continue"
+    if len(short) <= 60 and (
+        OVERVIEW.fullmatch(short)
+        or re.fullmatch(
+            "(?:请|能否|能不能|我想听|说说|讲讲|聊聊|介绍一下|谈谈|听听)*(?:你|您|自己)?(?:的|都)?(?:经历|一生|过往|故事|人生经历|经历了什么|做过什么|做了什么)(?:吗|吧|呢)?",
+            short,
+        )
+    ):
         return "overview"
     if GREET.fullmatch(short):
         return "greeting"
@@ -39,9 +51,19 @@ def reflection(text):
 
 def conversational_turn(mode, q, person, refs, history):
     # Only reviewed memories can supply facts.
-    if mode not in ("overview", "later", "greeting"):
+    if mode not in ("overview", "later", "greeting", "continue"):
         return []
     if mode == "greeting":
+        if person and "谢" not in q:
+            cid = next(iter(person))
+            return [
+                {
+                    "kind": "simulation",
+                    "speaker": "person",
+                    "text": "你好！" + person[cid] + "想听我从这里讲起吗？",
+                    "citations": refs[cid][:1],
+                }
+            ]
         return [
             reflection(
                 "不必客气。还有什么想一起琢磨的吗？"
@@ -60,8 +82,10 @@ def conversational_turn(mode, q, person, refs, history):
             line = "后来的情形，我只能听你讲。你说的这件事，最让你在意的是哪一点？"
         return [reflection(line)]
     if not person:
+        if mode == "continue":
+            return [reflection("我能说得准的，眼下就这些了。方才谈到的事，你对哪一处最感兴趣？")]
         return [reflection("若要我在此刻给自己的想法下个定论，恐怕还太早。你最想了解哪一方面？")]
-    keys = list(person)[:3]
+    keys = list(person)[: 2 if mode == "continue" else 3]
     memories = [person[k] for k in keys]
     if len(memories) == 2 and all(re.fullmatch("我在书中讨论[一-鿿]{2,12}。", s) for s in memories):
         a, b = [s.removeprefix("我在书中讨论").removesuffix("。") for s in memories]

@@ -1,0 +1,713 @@
+[
+  {
+    "slug": "zheng-he",
+    "name": "郑和",
+    "title": "明史卷304 · 郑和传",
+    "author": "张廷玉等",
+    "url": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7304",
+    "bio": "郑和，云南人。早年随侍燕王，后与王景弘等奉命出使西洋。船队由江南下福建，渡海到占城。几度往返之后，他又奉命守备南京，至宣德年间再受远航之命。",
+    "stages": [
+      "1407 年 · 初航归来",
+      "1425 年 · 守备南京",
+      "1430 年 · 再奉使令"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "早年 · 燕邸",
+        "quote": "初事燕王於藩邸",
+        "body": "郑和来自云南，早年在燕王府侍奉燕王。",
+        "memory": "我是云南人，早年在燕王府里当差。",
+        "keywords": [
+          "故乡",
+          "家乡",
+          "云南",
+          "燕王",
+          "早年"
+        ],
+        "en": "Zheng came from Yunnan and served the Prince of Yan."
+      },
+      {
+        "phase": 1,
+        "at": "1405 年 · 受命",
+        "quote": "通使西洋",
+        "body": "永乐三年，郑和与王景弘等奉命出使西洋。",
+        "memory": "永乐三年，我同王景弘等人一道，领了通使西洋的旨意。",
+        "keywords": [
+          "王景弘",
+          "同伴",
+          "西洋",
+          "出使",
+          "下西洋"
+        ],
+        "en": "He was ordered to sail west with Wang Jinghong."
+      },
+      {
+        "phase": 1,
+        "at": "首航 · 航路",
+        "quote": "五虎門揚帆，首達占城",
+        "body": "船队经福建五虎门出海，先到占城。",
+        "memory": "若问航路，从福建五虎门扬帆，头一站便是占城。",
+        "keywords": [
+          "航线",
+          "航路",
+          "福建",
+          "海上",
+          "占城",
+          "去哪",
+          "第一站"
+        ],
+        "en": "The fleet sailed from Fujian to Champa."
+      },
+      {
+        "phase": 1,
+        "at": "1407 年 · 归朝",
+        "quote": "諸國使者隨和朝見",
+        "body": "永乐五年，郑和回朝，沿途诸国使者随行。",
+        "memory": "初次回朝时，有好些地方的使者同我们一道来朝见。",
+        "keywords": [
+          "返航",
+          "归来",
+          "使者",
+          "回来"
+        ],
+        "en": "Foreign envoys accompanied him back to court."
+      },
+      {
+        "phase": 2,
+        "at": "1425 年 · 南京",
+        "quote": "守備南京",
+        "body": "洪熙元年，郑和奉命率出海的军士守备南京。",
+        "memory": "洪熙元年，我奉命带着出过海的军士守备南京。",
+        "keywords": [
+          "南京",
+          "守备",
+          "仁宗",
+          "军士"
+        ],
+        "en": "He received orders to defend Nanjing."
+      },
+      {
+        "phase": 3,
+        "at": "1430 年 · 再度奉命",
+        "quote": "和、景弘復奉命",
+        "body": "宣德五年，郑和与王景弘再奉出使之命，所列目的地包括忽鲁谟斯。",
+        "memory": "这回我和王景弘又领了出使的旨意，忽鲁谟斯也在此行之列。",
+        "keywords": [
+          "宣德",
+          "远航",
+          "忽鲁谟斯",
+          "王景弘",
+          "第七次"
+        ],
+        "en": "His new commission included Hormuz."
+      },
+      {
+        "phase": 0,
+        "at": "传末 · 总计",
+        "quote": "先後七奉使",
+        "body": "《明史》合计郑和先后七次奉命出使。",
+        "memory": null,
+        "keywords": [
+          "七次",
+          "总计",
+          "下西洋"
+        ],
+        "en": "The biography counts seven missions."
+      }
+    ],
+    "era": "明",
+    "identity": "航海家",
+    "aliases": [
+      "三保太监"
+    ],
+    "unknowns": [
+      "各航次的私人日记与确切卒地"
+    ]
+  },
+  {
+    "slug": "yu-qian",
+    "name": "于谦",
+    "title": "明史卷170 · 于谦传",
+    "author": "张廷玉等",
+    "url": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7170",
+    "bio": "于谦，字廷益，钱塘人。做御史时出按江西，巡抚期间关心两省仓粮如何交到缺粮人家。土木之变后主张守住京师，亲在德胜门外督战，次年仍在筹划关隘防务。英宗复位后遇害。",
+    "stages": [
+      "1441 年 · 两省赈粮",
+      "1449 年 · 京师守战",
+      "1450 年 · 关隘设防"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "1421 年 · 登第",
+        "quote": "舉永樂十九年進士",
+        "body": "钱塘人于谦于永乐十九年中进士。",
+        "memory": "我家在钱塘，永乐十九年中了进士。",
+        "keywords": [
+          "钱塘",
+          "家乡",
+          "科举",
+          "进士"
+        ],
+        "en": "Yu, a native of Qiantang, passed the imperial examinations."
+      },
+      {
+        "phase": 1,
+        "at": "御史任上 · 江西",
+        "quote": "雪冤囚數百",
+        "body": "于谦巡按江西时为数百名囚犯洗雪冤情。",
+        "memory": "巡按江西时，我为数百名囚犯洗雪了冤情。",
+        "keywords": [
+          "御史",
+          "江西",
+          "平反",
+          "冤案"
+        ],
+        "en": "He cleared hundreds of prisoners in Jiangxi."
+      },
+      {
+        "phase": 1,
+        "at": "1441 年 · 议赈",
+        "quote": "報缺食下戶",
+        "body": "于谦建议河南、山西逐年春季呈报缺粮贫户，按需分粮。",
+        "memory": "河南、山西仓里有粮。我的主张是每年三月先查明哪几户断了粮，再分给他们。",
+        "keywords": [
+          "粮食",
+          "赈灾",
+          "河南",
+          "山西",
+          "百姓",
+          "仓粮"
+        ],
+        "en": "He proposed spring reports of needy households to guide grain relief."
+      },
+      {
+        "phase": 2,
+        "at": "1449 年 · 议守",
+        "quote": "京師天下根本",
+        "body": "土木之变后，于谦反对南迁，主张坚守京师。",
+        "memory": "土木兵败后，朝中有人议论南迁。我力主守住京师，朝廷的根本在这里。",
+        "keywords": [
+          "北京",
+          "京师",
+          "土木堡",
+          "南迁",
+          "保卫战"
+        ],
+        "en": "He opposed moving the court south after the Tumu defeat."
+      },
+      {
+        "phase": 2,
+        "at": "1449 年 · 列阵",
+        "quote": "陳德勝門外",
+        "body": "于谦分遣诸将列阵九门之外，自己与石亨等在德胜门外迎敌。",
+        "memory": "九门之外各有将领列阵，我同石亨等守在德胜门外。",
+        "keywords": [
+          "德胜门",
+          "石亨",
+          "九门",
+          "排兵布阵",
+          "保卫战"
+        ],
+        "en": "He took position outside Desheng Gate with Shi Heng."
+      },
+      {
+        "phase": 3,
+        "at": "1450 年 · 居庸",
+        "quote": "請即駐兵居庸",
+        "body": "万全解围后，于谦提议驻兵居庸，便于出关迎敌。",
+        "memory": "万全那边敌兵退后，我请朝廷把兵驻在居庸，有警便可出关。",
+        "keywords": [
+          "关隘",
+          "居庸关",
+          "边防",
+          "万全"
+        ],
+        "en": "He advised stationing troops at Juyong."
+      },
+      {
+        "phase": 0,
+        "at": "1457 年 · 结局",
+        "quote": "丁亥棄謙市",
+        "body": "英宗复位后，于谦下狱并被处死。",
+        "memory": null,
+        "keywords": [
+          "结局",
+          "英宗",
+          "去世"
+        ],
+        "en": "He was executed after the emperor's restoration."
+      }
+    ],
+    "era": "明",
+    "identity": "兵部尚书",
+    "aliases": [
+      "于廷益"
+    ],
+    "unknowns": [
+      "未载的廷议私语"
+    ]
+  },
+  {
+    "slug": "qi-jiguang",
+    "name": "戚继光",
+    "title": "明史卷212 · 戚继光传",
+    "author": "张廷玉等",
+    "url": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B7212",
+    "bio": "戚继光，字元敬，早年在山东备倭，移防浙江后募兵训练，依江南水泽地形布阵。台州战后援闽，隆庆年间转赴北方，主掌蓟州等三镇练兵，提出沿边墙修筑敌台。晚年改调广东，罢归后去世。",
+    "stages": [
+      "1561 年 · 台州战后",
+      "1562 年 · 援闽归来",
+      "隆庆年间 · 蓟镇议防"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "少年 · 读书",
+        "quote": "家貧，好讀書",
+        "body": "戚继光少年家贫，喜读经史。",
+        "memory": "小时候家里穷，我却爱读书，经史也读过一些。",
+        "keywords": [
+          "童年",
+          "少年",
+          "家庭",
+          "读书",
+          "经史"
+        ],
+        "en": "He read classics and history despite his family's poverty."
+      },
+      {
+        "phase": 1,
+        "at": "嘉靖年间 · 调防",
+        "quote": "備倭山東",
+        "body": "戚继光先在山东备倭，后到浙江分守宁、绍、台三郡。",
+        "memory": "我起先在山东备倭，调到浙江，分守宁、绍、台三郡。",
+        "keywords": [
+          "抗倭",
+          "山东",
+          "浙江",
+          "任职"
+        ],
+        "en": "He served on the coasts of Shandong and Zhejiang."
+      },
+      {
+        "phase": 1,
+        "at": "浙江 · 募兵",
+        "quote": "長短兵迭用",
+        "body": "戚继光请求募兵三千，训练长短兵器交替运用。",
+        "memory": "到浙江后，我请募三千人，练击刺，长短兵器轮番配合。",
+        "keywords": [
+          "戚家军",
+          "募兵",
+          "训练",
+          "练兵",
+          "兵器"
+        ],
+        "en": "He sought three thousand recruits to train with long and short weapons."
+      },
+      {
+        "phase": 1,
+        "at": "浙江 · 布阵",
+        "quote": "因地形制陣法",
+        "body": "江南水泽不便追逐，戚继光因地形调整阵法。",
+        "memory": "江南水泽多，想要放开脚步追敌可不容易。如何布阵，得先看脚下的地势。",
+        "keywords": [
+          "地形",
+          "水泽",
+          "阵法",
+          "战术"
+        ],
+        "en": "Wet terrain shaped his formations."
+      },
+      {
+        "phase": 1,
+        "at": "1561 年 · 台州",
+        "quote": "九戰皆捷",
+        "body": "《明史》记嘉靖四十年台州一带的战事前后九捷。",
+        "memory": "台州一带，前后打了九仗，都打赢了。",
+        "keywords": [
+          "台州",
+          "九战",
+          "战绩",
+          "抗倭"
+        ],
+        "en": "The biography records nine victories in the Taizhou campaign."
+      },
+      {
+        "phase": 2,
+        "at": "1562 年 · 横屿",
+        "quote": "人持草一束",
+        "body": "援闽攻横屿时，兵士各携草束填壕前进。",
+        "memory": "福建横屿一战，每人带着一束草，填着壕往前走。",
+        "keywords": [
+          "福建",
+          "横屿",
+          "战术",
+          "援闽"
+        ],
+        "en": "Troops carried grass to fill the ditch at Hengyu."
+      },
+      {
+        "phase": 3,
+        "at": "1568 年 · 三镇",
+        "quote": "三鎮練兵事",
+        "body": "隆庆二年，戚继光奉命总理蓟州、昌平、保定三镇练兵。",
+        "memory": "隆庆二年，我领命总理蓟州、昌平、保定三镇的练兵事。",
+        "keywords": [
+          "蓟州",
+          "北方",
+          "长城",
+          "练兵",
+          "三镇"
+        ],
+        "en": "He took charge of training in three northern commands."
+      },
+      {
+        "phase": 3,
+        "at": "巡边 · 敌台",
+        "quote": "請跨牆為台",
+        "body": "巡边后，戚继光提议跨边墙筑台，台中备兵甲和粮食。",
+        "memory": "我巡边后建议跨墙筑台，台里能住兵，还要备好甲仗和口粮。",
+        "keywords": [
+          "边墙",
+          "长城",
+          "敌台",
+          "防守"
+        ],
+        "en": "He proposed towers with quarters and provisions along the wall."
+      },
+      {
+        "phase": 0,
+        "at": "晚年 · 南调",
+        "quote": "竟罷歸",
+        "body": "戚继光晚年调广东，后被罢免归家，数年后去世。",
+        "memory": null,
+        "keywords": [
+          "晚年",
+          "去世",
+          "广东"
+        ],
+        "en": "He was transferred to Guangdong and died following his dismissal."
+      }
+    ],
+    "era": "明",
+    "identity": "将领",
+    "aliases": [
+      "戚元敬"
+    ],
+    "unknowns": [
+      "未见于本传的阵法细节"
+    ]
+  },
+  {
+    "slug": "zhang-juzheng",
+    "name": "张居正",
+    "title": "明史卷213 · 张居正传",
+    "author": "张廷玉等",
+    "url": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7213",
+    "bio": "张居正，字叔大，江陵人。从翰林到内阁，他曾参与起草遗诏，又为年幼的皇帝编绘治乱故事。主政期间重视考核官员，调整漕粮起运时节，在北方任用李成梁和戚继光。病逝后，一度被追夺官衔与谥号。",
+    "stages": [
+      "1547 年 · 翰林初学",
+      "穆宗朝 · 初入内阁",
+      "万历年间 · 主政"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "少年 · 求学",
+        "quote": "十五為諸生",
+        "body": "江陵人张居正十五岁成为诸生。",
+        "memory": "我的家乡是江陵，十五岁时已是诸生。",
+        "keywords": [
+          "江陵",
+          "家乡",
+          "少年",
+          "求学"
+        ],
+        "en": "Zhang was a government school student at fifteen."
+      },
+      {
+        "phase": 1,
+        "at": "1547 年 · 进士",
+        "quote": "日討求國家典故",
+        "body": "嘉靖二十六年，张居正中进士，改庶吉士，研习朝廷典章。",
+        "memory": "嘉靖二十六年中了进士，改庶吉士后，我日日查考朝廷旧章。",
+        "keywords": [
+          "科举",
+          "进士",
+          "庶吉士",
+          "读书"
+        ],
+        "en": "After qualifying he studied court precedents."
+      },
+      {
+        "phase": 2,
+        "at": "世宗去世 · 遗诏",
+        "quote": "引與共謀",
+        "body": "徐阶起草世宗遗诏，邀张居正一同商议。",
+        "memory": "世宗驾崩，徐阶草拟遗诏，邀我一起商议。",
+        "keywords": [
+          "徐阶",
+          "遗诏",
+          "世宗"
+        ],
+        "en": "Xu Jie consulted him on the late emperor's testament."
+      },
+      {
+        "phase": 2,
+        "at": "入阁 · 同僚",
+        "quote": "陳以勤俱入閤",
+        "body": "张居正和陈以勤一起入阁。",
+        "memory": "同我一道入阁的是陈以勤。",
+        "keywords": [
+          "入阁",
+          "内阁",
+          "同僚",
+          "陈以勤"
+        ],
+        "en": "He entered the Grand Secretariat with Chen Yiqin."
+      },
+      {
+        "phase": 3,
+        "at": "神宗初政 · 讲学",
+        "quote": "繪圖，以俗語解之",
+        "body": "张居正将治乱事例绘成图，用通俗语言为皇帝讲解。",
+        "memory": "讲历代治乱，我曾把百余件事绘成图，再用浅近的话讲给皇上听。",
+        "keywords": [
+          "皇帝",
+          "老师",
+          "万历",
+          "教育",
+          "讲学"
+        ],
+        "en": "He used pictures and plain language to teach historical examples."
+      },
+      {
+        "phase": 3,
+        "at": "主政 · 吏治",
+        "quote": "課吏職、信賞罰",
+        "body": "张居正重视考核官员职责、取信于赏罚和统一号令。",
+        "memory": "官员是否尽职，要考核。赏罚要说到做到，号令也须统一。",
+        "keywords": [
+          "观点",
+          "改革",
+          "考核",
+          "吏治",
+          "施政"
+        ],
+        "en": "He stressed official performance and consistent rewards and orders."
+      },
+      {
+        "phase": 3,
+        "at": "主政 · 漕运",
+        "quote": "及歲初畢發",
+        "body": "为减少水患，张居正采纳建议，安排冬初交粮、年初发运完毕。",
+        "memory": "为少受水患，我采纳漕臣的意见，入冬便交兑漕粮，到年初就要发完。",
+        "keywords": [
+          "漕运",
+          "漕粮",
+          "改革",
+          "水患"
+        ],
+        "en": "He moved grain shipments earlier to avoid floods."
+      },
+      {
+        "phase": 3,
+        "at": "主政 · 北防",
+        "quote": "戚繼光鎮薊門",
+        "body": "张居正用李成梁守辽东、戚继光守蓟门。",
+        "memory": "辽东我用李成梁，蓟门则用戚继光。",
+        "keywords": [
+          "戚继光",
+          "李成梁",
+          "人才",
+          "边防"
+        ],
+        "en": "He relied on Li Chengliang in Liaodong and Qi Jiguang at Jimen."
+      },
+      {
+        "phase": 0,
+        "at": "身后 · 追夺",
+        "quote": "再奪諡",
+        "body": "张居正病逝后，朝廷一度追夺他的官衔和谥号。",
+        "memory": null,
+        "keywords": [
+          "结局",
+          "身后",
+          "去世"
+        ],
+        "en": "His titles and posthumous name were later stripped."
+      }
+    ],
+    "era": "明",
+    "identity": "内阁首辅",
+    "aliases": [
+      "张叔大",
+      "张太岳"
+    ],
+    "unknowns": [
+      "未见于本传的私下谈话"
+    ]
+  },
+  {
+    "slug": "xu-guangqi",
+    "name": "徐光启",
+    "title": "明史卷251 · 徐光启传",
+    "author": "张廷玉等",
+    "url": "https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2/%E5%8D%B7251",
+    "bio": "徐光启，字子先，上海人。由科举入仕，向利玛窦学习天文、历算等学问，也研习屯田与水利。曾在通州练兵，后因日食推算失准建言修历，陆续进呈历书。入阁次年去世，其子后来进呈《农政全书》。",
+    "stages": [
+      "万历年间 · 通州练兵",
+      "1631 年 · 进呈历书",
+      "1632 年 · 入阁"
+    ],
+    "records": [
+      {
+        "phase": 1,
+        "at": "1597 年 · 乡试",
+        "quote": "举乡试第一",
+        "body": "上海人徐光启在万历二十五年乡试第一。",
+        "memory": "我家在上海，万历二十五年乡试取了第一。",
+        "keywords": [
+          "故乡",
+          "上海",
+          "科举",
+          "乡试"
+        ],
+        "en": "Xu of Shanghai placed first in the provincial examination."
+      },
+      {
+        "phase": 1,
+        "at": "1604 年 · 登第",
+        "quote": "又七年成进士",
+        "body": "乡试七年之后，徐光启考中进士。",
+        "memory": "乡试过后又过了七年，我才中了进士。",
+        "keywords": [
+          "进士",
+          "读书",
+          "科举"
+        ],
+        "en": "He qualified as a metropolitan graduate seven years later."
+      },
+      {
+        "phase": 1,
+        "at": "求学 · 历算",
+        "quote": "从西洋人利玛窦学",
+        "body": "徐光启曾向利玛窦学习天文、历算和火器。",
+        "memory": "我跟利玛窦学过天文、历算，也学过火器。",
+        "keywords": [
+          "利玛窦",
+          "西学",
+          "天文",
+          "数学",
+          "老师"
+        ],
+        "en": "He studied astronomy, calendrical calculations and firearms with Matteo Ricci."
+      },
+      {
+        "phase": 1,
+        "at": "研读 · 农事",
+        "quote": "屯田、盐策、水利诸书",
+        "body": "徐光启还研读屯田、盐政、水利等方面的书。",
+        "memory": "我的案头还有讲屯田、盐政、水利的书，这些我也读。",
+        "keywords": [
+          "农业",
+          "屯田",
+          "水利",
+          "读书",
+          "农学"
+        ],
+        "en": "He also studied farming, salt policy and water management."
+      },
+      {
+        "phase": 1,
+        "at": "万历年间 · 通州",
+        "quote": "练兵通州",
+        "body": "徐光启在通州练兵，并上呈十条建议。",
+        "memory": "我在通州练兵时，曾列了十条建议呈上去。",
+        "keywords": [
+          "通州",
+          "练兵",
+          "军务"
+        ],
+        "en": "He submitted ten proposals while training troops at Tongzhou."
+      },
+      {
+        "phase": 2,
+        "at": "崇祯初 · 修历",
+        "quote": "历久必差",
+        "body": "日食推算失准，徐光启主张及时修正历法。",
+        "memory": "日食推算失准，我便进言，历法用久了难免有偏差，该及时修正。",
+        "keywords": [
+          "日食",
+          "观点",
+          "历法",
+          "修历",
+          "天文"
+        ],
+        "en": "A discrepancy in an eclipse prediction prompted his call to revise the calendar."
+      },
+      {
+        "phase": 2,
+        "at": "1631 年 · 历书",
+        "quote": "进《日躔历指》",
+        "body": "崇祯四年正月，徐光启进呈《日躔历指》《测天约说》等书。",
+        "memory": "崇祯四年正月，我把《日躔历指》《测天约说》等书呈了上去。",
+        "keywords": [
+          "历书",
+          "测天约说",
+          "日躔历指",
+          "著作"
+        ],
+        "en": "He submitted works on solar motion and observation."
+      },
+      {
+        "phase": 3,
+        "at": "1632 年 · 入阁",
+        "quote": "入参机务",
+        "body": "崇祯五年，徐光启兼东阁大学士，入参机务。",
+        "memory": "崇祯五年五月，我兼了东阁大学士，入阁参预机务。",
+        "keywords": [
+          "内阁",
+          "入阁",
+          "东阁大学士"
+        ],
+        "en": "He entered the Grand Secretariat."
+      },
+      {
+        "phase": 0,
+        "at": "1633 年 · 卒",
+        "quote": "明年十月卒",
+        "body": "徐光启于入阁次年十月去世。",
+        "memory": null,
+        "keywords": [
+          "去世",
+          "晚年"
+        ],
+        "en": "He died in the tenth lunar month of the following year."
+      },
+      {
+        "phase": 0,
+        "at": "身后 · 农书",
+        "quote": "进《农政全书》六十卷",
+        "body": "徐光启去世后，其子进呈《农政全书》六十卷。",
+        "memory": null,
+        "keywords": [
+          "农政全书",
+          "身后",
+          "农业"
+        ],
+        "en": "His son later presented sixty volumes of the agricultural compendium."
+      }
+    ],
+    "era": "明",
+    "identity": "历法学者",
+    "aliases": [
+      "徐子先"
+    ],
+    "unknowns": [
+      "未见于本传的观测数据"
+    ]
+  }
+]

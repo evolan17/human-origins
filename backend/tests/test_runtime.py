@@ -312,6 +312,24 @@ def test_seeded_roles_over_socket(queue):
             assert not any(x in str(spoken) for x in ["沈括", "梦溪", "后序", "虚构"])
 
 
+def test_ming_continuation(queue):
+    c, cid, _ = setup_chat("zheng-he", 0)
+    cited = set()
+    with c.websocket_connect("ws://localhost:8080/api/v1/realtime") as ws:
+        for q in ("你好", "继续讲讲", "然后呢"):
+            send(ws, "message.send", cid, content=q)
+            rid = read(ws, "message.accepted")[0]["run_id"]
+            assert deliver(queue)
+            read(ws, "agent.completed")
+            result = c.get("runs/" + rid).json()["result"]
+            assert result[0]["kind"] == "simulation"
+            ids = {x["claim_id"] for x in result[0]["citations"]}
+            assert ids and not (ids & cited)
+            cited.update(ids)
+            assert "南京" not in str(result) and "忽鲁谟斯" not in str(result)
+        assert len(cited) == 4
+
+
 def test_future_then_overview(queue):
     for stage in (0, 1):
         c, cid, _ = setup_chat("charles-darwin", stage)

@@ -59,6 +59,7 @@ export function Star({ id }: { id: string }) {
 const links = [
   ["/", "首页", "Home"],
   ["/people", "人物馆", "People"],
+  ["/ming", "明史卷", "Ming"],
   ["/explore", "馆藏探索", "Explore"],
   ["/origins", "万物溯源", "Origins"],
   ["/me", "我的馆藏", "My collection"],
@@ -159,7 +160,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <footer>
           <div className="wrap row">
             <span>人间来处　·　历史人物馆</span>
-            <span>人物图像为 AI 艺术想象</span>
+            <span>默认肖像为 AI 艺术想象</span>
           </div>
         </footer>
       )}

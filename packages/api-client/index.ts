@@ -1,4 +1,5 @@
 import type { components } from "./schema";
+export { portraitArt, artOrder } from "./portraits";
 export type Models = components["schemas"];
 export type Card = Models["Card"];
 export type Profile = Models["Profile"];

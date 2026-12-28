@@ -10,6 +10,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -19,7 +20,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql.base import ischema_names
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, deferred, relationship, sessionmaker
 from sqlalchemy.types import UserDefinedType
 
 engine = create_engine(
@@ -102,9 +103,19 @@ class Person(Base):
     archived = val(Boolean, default=False)
 
 
+class PortraitAsset(Base):
+    __tablename__ = "portrait_assets"
+    person_id = ref("persons")
+    credit = val()
+    kind = val()
+    data = deferred(val(LargeBinary))
+
+
 class Version(Base):
     __tablename__ = "person_versions"
     person_id = ref("persons")
+    portrait_id = ref("portrait_assets", optional=True)
+    portrait = relationship(PortraitAsset, lazy="selectin")
     revision = val(Integer)
     state = val(default="draft")
     name = val()

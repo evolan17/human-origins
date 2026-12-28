@@ -19,7 +19,7 @@ import {
   Frame,
 } from "../../../../../packages/realtime/client";
 import { enter } from "../../shell";
-import { Portrait } from "../../shared";
+import { Portrait, PortraitCredit } from "../../shared";
 import Stages from "../../stages";
 import { Button } from "../../ui/button";
 import "./chat.css";
@@ -239,9 +239,7 @@ function Content({ id }: { id: string }) {
           <X />
         </button>
         <Portrait p={p} />
-        <small>
-          <T zh="AI 艺术想象" en="AI illustration" />
-        </small>
+        <PortraitCredit p={p} />
         <h2>{p.name}</h2>
         <small>
           {p.era}　{p.identity}

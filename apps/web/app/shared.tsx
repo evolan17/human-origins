@@ -4,7 +4,7 @@ import { ArrowUpRight, BookOpen, ArrowRight } from "lucide-react";
 import { Card, Models, api, ApiError } from "@origins/api";
 import { notFound } from "next/navigation";
 import { QuickTalk } from "./museum";
-import { portraits } from "./portraits";
+import { portraitArt } from "./portraits";
 export { SearchBar } from "./museum";
 
 export async function load<T>(path: string) {
@@ -17,24 +17,34 @@ export async function load<T>(path: string) {
 }
 
 export function Portrait({ p }: { p: Card }) {
-  const index = portraits.indexOf(p.slug);
-  const offset = index % 5;
+  const art = portraitArt(p);
   return (
     <div
-      className={
-        "portrait " +
-        (index < 0 ? "monogram" : index < 5 ? "firstScroll" : "secondScroll")
+      className={"portrait" + (art ? "" : " monogram")}
+      aria-label={
+        p.name +
+        " · " +
+        (!art ? "姓名字牌" : art.ai ? "AI 艺术想象" : "授权图片")
       }
-      aria-label={p.name + (index < 0 ? " · 姓名字牌" : " · AI 艺术想象")}
       role="img"
-      style={
-        index < 0
-          ? undefined
-          : { backgroundPosition: 0.17 + offset * 24.915 + "% 21%" }
-      }
+      style={art?.style}
     >
-      {index < 0 ? p.name[0] : null}
+      {!art ? p.name[0] : null}
     </div>
+  );
+}
+export function PortraitCredit({ p }: { p: Card }) {
+  const art = portraitArt(p);
+  if (!art) return null;
+  return (
+    <small>
+      {art.ai ? (
+        <T zh="人物图像为 AI 艺术想象" en="AI artistic interpretation" />
+      ) : (
+        <T zh="授权图片" en="Licensed image" />
+      )}
+      {art.credit && " · " + art.credit}
+    </small>
   );
 }
 

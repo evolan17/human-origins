@@ -136,13 +136,16 @@ def test_essay_seeds():
         "liu-yuxi",
     ]:
         profile = c.get("persons/" + slug).json()
-        assert len(profile["claims"]) == 2
+        assert len(profile["claims"]) >= 8
+        assert len(profile["stages"]) == 4
         assert all(item["english"] and item["evidence"] for item in profile["claims"])
         with Session() as db:
             from app.db import Stage
 
             s = db.get(Stage, UUID(profile["stages"][0]["id"]))
-            assert all(known(db.get(Claim, UUID(item["id"])), s) for item in profile["claims"])
+            claims = [db.get(Claim, UUID(item["id"])) for item in profile["claims"]]
+            assert [x.category for x in claims if known(x, s)] == ["作品与贡献"] * 2
+            assert all(not known(x, s) for x in claims[2:])
 
 
 @pytest.mark.skipif(not os.getenv("READER_URL"), reason="requires local reader")
