@@ -26,6 +26,13 @@ def answer(rid):
     asyncio.run(execute(UUID(rid)))
 
 
+@celery.task(name="origins.biography")
+def biography(key, job, pid):
+    from app.biographer import perform
+
+    asyncio.run(perform(key, job, pid))
+
+
 @celery.task(name="origins.organize")
 def organize(iid, job):
     from app.organize import run

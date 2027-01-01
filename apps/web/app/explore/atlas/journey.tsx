@@ -16,6 +16,14 @@ export default function Passage({ route }: { route: Models["Journey"] }) {
     return () => clearTimeout(id);
   }, [i, playing, end]);
   const points = route.stops.map((p) => [p.lon + 180, 90 - p.lat]);
+  const x = points.map((p) => p[0]),
+    y = points.map((p) => p[1]);
+  const bounds = [
+    Math.min(...x) - 8,
+    Math.min(...y) - 10,
+    Math.max(...x) - Math.min(...x) + 33,
+    Math.max(...y) - Math.min(...y) + 20,
+  ];
   return (
     <section style={{ marginBlock: 48 }}>
       <div className="kicker">01 — {route.source}</div>
@@ -33,7 +41,7 @@ export default function Passage({ route }: { route: Models["Journey"] }) {
           role="img"
           aria-label={route.title}
           width="100%"
-          viewBox="115 31 134 83"
+          viewBox={bounds.join(" ")}
           style={{ background: "#112e40", borderRadius: 8 }}
         >
           <image
@@ -72,7 +80,13 @@ export default function Passage({ route }: { route: Models["Journey"] }) {
                 strokeWidth=".4"
                 fill={i === k ? "#cb592f" : "#163847"}
               />
-              <text x={x + 4} y={y + 1.4} fontSize={3.6} fill="#fff5da">
+              <text
+                x={x + 4}
+                y={y + 1.4}
+                fontSize={3.6}
+                fill="#fff5da"
+                opacity={i === k || route.stops.length < 7 ? 1 : 0}
+              >
                 {route.stops[k].en}
               </text>
             </g>
@@ -94,7 +108,7 @@ export default function Passage({ route }: { route: Models["Journey"] }) {
             target="_blank"
             rel="noreferrer"
           >
-            Ch. I · {stop.locator} ↗
+            {stop.locator} ↗
           </a>
           <input
             type="range"

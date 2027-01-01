@@ -86,12 +86,51 @@ test("达尔文身后问题、观点与译文、历史恢复、研读签到", as
   await answer.getByRole("button", { name: "翻译", exact: true }).click();
   await answer.getByRole("button", { name: "生成译文" }).click();
   await expect(answer).toContainText("Test translation", { timeout: 14000 });
+  await page.getByText("跨会话偏好").click();
+  await page.getByLabel("对话偏好").fill("多从作品举例");
+  await page.getByText("保存偏好").click();
+  await expect(page.getByText("已保存，下轮对话起生效")).toBeVisible();
+  const downloaded = page.waitForEvent("download");
+  await page.getByRole("button", { name: "导出对话" }).click();
+  expect((await downloaded).suggestedFilename()).toContain("对话.txt");
   await page.goto("/me");
+  await page.locator("summary").filter({ hasText: "对话偏好" }).click();
+  await expect(page.getByText("多从作品举例")).toBeVisible();
+  await page.getByRole("button", { name: "忘记偏好" }).click();
+  await expect(page.getByText("多从作品举例")).toHaveCount(0);
   await page.getByRole("button", { name: "每日签到" }).click();
   await expect(page.getByText("今日已签到")).toBeDisabled();
   await page.reload();
   await expect(page.getByText("今日已签到")).toBeDisabled();
   await expect(page.getByText(/前往 Stripe/)).toHaveCount(0);
+});
+test("明史卷年表、十六帝与郑和航路", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto("/volumes/ming");
+  await expect(page.locator("article.moment")).toHaveCount(32);
+  await page.getByLabel("查找事件").fill("1405");
+  await page.getByText("筛选年表 →").click();
+  await expect(page.locator("article.moment").first()).toContainText("1405");
+  await page.getByRole("link", { name: "帝王世系" }).click();
+  await expect(page.locator(".reigns li")).toHaveCount(17);
+  await expect(
+    page.locator(".reigns li").filter({ hasText: "朱祁镇" }),
+  ).toHaveCount(2);
+  await page.goto("/ming/atlas");
+  await expect(page.getByLabel("行程时间")).toHaveAttribute("max", "8");
+  expect(
+    await page.evaluate(() => document.body.scrollWidth <= window.innerWidth),
+  ).toBeTruthy();
+});
+test("编研工作台加载现行版并切换素材与对账", async ({ page }) => {
+  await adminLogin(page);
+  await page.getByText("分卷工作台").click();
+  await expect(page.getByText("保存并送审")).toBeVisible();
+  await page.getByRole("tab", { name: "地点与路线" }).click();
+  await expect(page.getByText("新增路线")).toBeVisible();
+  await page.getByRole("tab", { name: "肖像素材库" }).click();
+  await page.getByRole("tab", { name: "支付核对" }).click();
+  await expect(page.getByText(/核对已入账款项/)).toBeVisible();
 });
 test("窄屏图谱检索与行程播放", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 850 });
@@ -99,13 +138,13 @@ test("窄屏图谱检索与行程播放", async ({ page }) => {
   await page.getByLabel("图谱检索").fill("达尔文");
   await page.getByRole("button", { name: "查找", exact: true }).click();
   await expect(page.locator(".folio").last()).toContainText("达尔文");
-  await expect(page.getByRole("button", { name: /物种起源/ })).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /物种起源/ })).toHaveCount(5);
   await page.getByRole("button", { name: /主张 2/ }).click();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
   await page.goto("/explore/atlas");
-  await page.getByText("播放行程").click();
+  await page.getByText("播放行程").first().click();
   await expect(page.getByText(/1832-01-06/)).toBeVisible();
   await page.getByText("暂停", { exact: true }).click();
   await expect(page.getByText(/因防疫未能登陆/)).toBeVisible();
@@ -200,13 +239,11 @@ test("管理员录入独立史料，校验证据，预览并发布新档案", as
     canvas.height = 300;
     return canvas.toDataURL("image/png").split(",")[1];
   });
-  await page
-    .getByLabel("选择肖像")
-    .setInputFiles({
-      name: "portrait.png",
-      mimeType: "image/png",
-      buffer: Buffer.from(data, "base64"),
-    });
+  await page.getByLabel("选择肖像").setInputFiles({
+    name: "portrait.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(data, "base64"),
+  });
   await page.getByLabel("肖像出处").fill("验收用图");
   await page.getByRole("button", { name: "保存肖像至草稿" }).click();
   await expect(page.getByText("肖像草稿已更新，发布后公开")).toBeVisible();

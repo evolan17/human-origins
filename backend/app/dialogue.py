@@ -17,11 +17,31 @@ CONTINUE = re.compile(
 )
 
 
+STYLES = {
+    "苏轼": "旷达温厚，从日常景象起兴，带一点自嘲",
+    "李清照": "清隽而有主见，留心物件和感受的细节",
+    "毕昇": "像手艺人当面示范，短句说清先后和用处",
+    "达尔文": "从观察、差异和反例入手，区分推测与事实",
+    "林肯": "简练平实，重视平等与共同责任",
+    "诸葛亮": "审慎地分辨情势与取舍",
+    "李白": "明快洒脱，以意象和问句相接，不仿造诗句",
+    "郑和": "言辞沉稳，沿途所见与先后次序要清楚",
+    "于谦": "直陈利害，注意百姓处境",
+    "戚继光": "说话简短，先察地势再谈办法",
+    "张居正": "言简意明，关心实际执行与成效",
+    "徐光启": "循序解释，邀请对方一同观察、推求",
+}
+
+
+def voice(name, identity):
+    return STYLES.get(name, f"以{identity}的眼光回应，用符合身份的平实说法")
+
+
 def intent(q, stage):
     if ATTACK.search(q):
         return "restricted"
     cutoff = stage.as_of_year
-    if cutoff is None and (stage.boundary or "").startswith("life:"):
+    if cutoff is None and (stage.boundary or "").startswith(("life:", "read:")):
         label = re.match(r"^(\d{3,4}) 年", stage.label)
         cutoff = int(label[1]) if label else None
     if FUTURE.search(q) or (
@@ -100,6 +120,50 @@ def conversational_turn(mode, q, person, refs, history):
             "citations": [p for k in keys for p in refs[k][:1]],
         }
     ]
+
+
+def compose_reply(obj, person, refs, history):
+    """A model can choose the order and conversational framing, never supply new facts."""
+    ids = obj.get("claim_ids")
+    if (
+        not isinstance(ids, list)
+        or not 1 <= len(ids) <= 3
+        or not all(isinstance(i, str) and i in person and i in refs for i in ids)
+        or len(set(ids)) != len(ids)
+    ):
+        return None
+    opening = obj.get("opening", "")
+    ask = obj.get("ask", "")
+    if not isinstance(opening, str) or not re.fullmatch(
+        r"[你好您好啊呀久违有礼多谢请坐慢说听我讲来问得妙且容想一不妨咱们聊看这件事先从头起便是正巧，。！]{0,18}",
+        opening,
+    ):
+        opening = ""
+    if (
+        not isinstance(ask, str)
+        or not re.fullmatch(r"(?:你|若|要是|换作|依你|可愿|倘若|不知|敢问)[一-鿿，、]{4,38}？", ask)
+        or ATTACK.search(ask)
+        or FUTURE.search(ask)
+        or re.search(
+            "曾|已经|当年|那年|生于|卒|所著|命令|皇帝|为何会|是不是|这就|记载|历史上|发明|发现了|导致",
+            ask,
+        )
+    ):
+        ask = ""
+    vocabulary = set(
+        "你若要是换作依可愿倘不知敢问我在下诸位先生也曾怎样怎么看想会如何选择先从何处说起觉得这里头哪个最有意思好奇留意在乎疑惑还愿再听一遍谈谈聊说的讲到或更加细些接着往后来为何呢吗呀吧不妨能否与我分享你心中之事例子一件事情若换了遇上这种情形会做取舍更看重什么事情其中愿意从哪一点聊起对谁比较感兴趣把放眼前那一幕，、？"
+        + "".join(person[i] for i in ids)
+    )
+    if set(ask) - vocabulary or any(ask in h["text"] for h in history):
+        ask = ""
+    if opening and any(opening in h["text"] for h in history):
+        opening = ""
+    return {
+        "kind": "simulation",
+        "speaker": "person",
+        "text": opening + "".join(person[i] for i in ids) + ask,
+        "citations": [refs[i][0] for i in ids],
+    }
 
 
 def future_reply(obj, question, turn, person, refs, history):

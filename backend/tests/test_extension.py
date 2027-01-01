@@ -20,10 +20,13 @@ def test_public_graph():
     page = c.get("library/network").json()
     assert len(page["paths"]) == 8 and page["more"]
     data = c.get("library/network?q=达尔文").json()
-    assert len(data["paths"]) == 2
+    assert len(data["paths"]) == 5
     item = data["paths"][0]
     eid = item["claim"]["evidence"][0]["edition_id"]
-    assert c.get(f"library/network?edition={eid}").json() == data
+    single = c.get(f"library/network?edition={eid}").json()
+    assert single["paths"] == [
+        row for row in data["paths"] if row["claim"]["evidence"][0]["edition_id"] == eid
+    ]
     assert c.get("library/network?slug=no-person").json()["paths"] == []
     journey = c.get("library/journeys").json()[0]
     assert journey["slug"] == "charles-darwin" and len(journey["stops"]) == 5

@@ -29,6 +29,9 @@ export default async function Page({
         </div>
         <SearchBar value={q} />
       </div>
+      <Link href="/volumes" className="inline">
+        按朝代与时期分卷阅读 →
+      </Link>
       <div className="filters">
         {(["era", "identity"] as const).map((key) => (
           <div className="flex flex-wrap items-center gap-2" key={key}>

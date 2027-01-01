@@ -48,6 +48,11 @@ export default async function Ming({
             />
           </p>
         </section>
+        <div className="volumeLinks">
+          <Link href="/ming/lineage">明朝十六帝　↗</Link>
+          <Link href="/volumes/ming">明代大事年表与专题　↗</Link>
+          <Link href="/volumes">历代分卷　↗</Link>
+        </div>
         <div className="mingShelf">
           {cards.map((p, i) => (
             <Link

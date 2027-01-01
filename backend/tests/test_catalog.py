@@ -33,6 +33,7 @@ def test_seed():
     seed()
     assert people == c.get("persons").json()
     assert [p["name"] for p in people[:3]] == names
+    assert "资料有限" in c.get("persons/bi-sheng").json()["coverage"]
     assert c.get("persons", params={"q": "苏軾"}).json() == people[:1]
     assert c.get("persons", params={"q": "苏轼"}).json() == people[:1]
     for term, slug in [

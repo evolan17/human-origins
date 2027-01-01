@@ -1,0 +1,148 @@
+{
+  "journey": {
+    "slug": "zheng-he",
+    "title": "郑和 · 初下西洋",
+    "en": "Zheng He · The first voyage",
+    "source": "上海中国航海博物馆 · 郑和研究会",
+    "url": "https://www.wti.ac.cn/wti/zhls/7351.jhtml",
+    "stops": [
+      {
+        "name": "刘家港",
+        "en": "Liujiagang",
+        "lat": 31.62,
+        "lon": 121.2,
+        "note": "太仓一带，以现代近似坐标示意。",
+        "translation": "Approximate location of Liujiagang.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 刘家港"
+      },
+      {
+        "name": "五虎门",
+        "en": "Wuhumen",
+        "lat": 26.13,
+        "lon": 119.7,
+        "note": "闽江口一带，以现代近似坐标示意。",
+        "translation": "Approximate location of Wuhumen.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 五虎门"
+      },
+      {
+        "name": "占城",
+        "en": "Champa",
+        "lat": 13.75,
+        "lon": 109.2,
+        "note": "今越南中南部，以现代近似坐标示意。",
+        "translation": "Approximate location of Champa.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 占城"
+      },
+      {
+        "name": "爪哇",
+        "en": "Java",
+        "lat": -6.9,
+        "lon": 112.5,
+        "note": "今印度尼西亚爪哇岛，以现代近似坐标示意。",
+        "translation": "Approximate location of Java.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 爪哇"
+      },
+      {
+        "name": "旧港",
+        "en": "Palembang",
+        "lat": -2.99,
+        "lon": 104.76,
+        "note": "今印度尼西亚巨港，以现代近似坐标示意。",
+        "translation": "Approximate location of Palembang.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 旧港"
+      },
+      {
+        "name": "满剌加",
+        "en": "Melaka",
+        "lat": 2.2,
+        "lon": 102.25,
+        "note": "今马来西亚马六甲，以现代近似坐标示意。",
+        "translation": "Approximate location of Melaka.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 满剌加"
+      },
+      {
+        "name": "南巫里",
+        "en": "Lamuri",
+        "lat": 5.55,
+        "lon": 95.32,
+        "note": "今班达亚齐附近，以现代近似坐标示意。",
+        "translation": "Approximate location of Lamuri.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 南巫里"
+      },
+      {
+        "name": "锡兰",
+        "en": "Ceylon",
+        "lat": 6.95,
+        "lon": 79.86,
+        "note": "今斯里兰卡，以现代近似坐标示意。",
+        "translation": "Approximate location of Ceylon.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 锡兰"
+      },
+      {
+        "name": "古里",
+        "en": "Calicut",
+        "lat": 11.26,
+        "lon": 75.78,
+        "note": "今印度科泽科德，以现代近似坐标示意。",
+        "translation": "Approximate location of Calicut.",
+        "date": "1405 — 1407",
+        "locator": "首次航行 · 古里"
+      }
+    ]
+  },
+  "points": [
+    {
+      "name": "刘家河",
+      "lat": 31.62,
+      "lon": 121.2,
+      "slug": "zheng-he",
+      "source": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7304",
+      "location": "https://www.openstreetmap.org/?mlat=31.62&mlon=121.2",
+      "note": "文献涉及的地点，以现代近似坐标示意，不能推定精确位置。"
+    },
+    {
+      "name": "德胜门",
+      "lat": 39.95,
+      "lon": 116.38,
+      "slug": "yu-qian",
+      "source": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7170",
+      "location": "https://www.openstreetmap.org/?mlat=39.95&mlon=116.38",
+      "note": "文献涉及的地点，以现代近似坐标示意，不能推定精确位置。"
+    },
+    {
+      "name": "台州",
+      "lat": 28.68,
+      "lon": 121.42,
+      "slug": "qi-jiguang",
+      "source": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B7212",
+      "location": "https://www.openstreetmap.org/?mlat=28.68&mlon=121.42",
+      "note": "文献涉及的地点，以现代近似坐标示意，不能推定精确位置。"
+    },
+    {
+      "name": "江陵",
+      "lat": 30.35,
+      "lon": 112.21,
+      "slug": "zhang-juzheng",
+      "source": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7213",
+      "location": "https://www.openstreetmap.org/?mlat=30.35&mlon=112.21",
+      "note": "文献涉及的地点，以现代近似坐标示意，不能推定精确位置。"
+    },
+    {
+      "name": "上海",
+      "lat": 31.23,
+      "lon": 121.47,
+      "slug": "xu-guangqi",
+      "source": "https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2/%E5%8D%B7251",
+      "location": "https://www.openstreetmap.org/?mlat=31.23&mlon=121.47",
+      "note": "文献涉及的地点，以现代近似坐标示意，不能推定精确位置。"
+    }
+  ]
+}

@@ -27,7 +27,8 @@ for (const width of [360, 768, 1280])
     await page.getByText("作品馆", { exact: true }).click();
     await page.getByLabel("搜索作品").fill("林肯");
     await page.getByRole("button", { name: "检索", exact: true }).click();
-    await expect(page.locator(".folio")).toHaveCount(1);
+    await expect(page.locator(".folio")).toHaveCount(2);
+    await expect(page.getByText("《葛底斯堡演说 · 补读》")).toBeVisible();
     await page.getByText("《葛底斯堡演说》").click();
     await expect(
       page.getByRole("button", { name: "朗读" }).first(),

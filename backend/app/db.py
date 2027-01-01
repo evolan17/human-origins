@@ -72,6 +72,23 @@ class Setting(Base):
     data = val(JSONB)
 
 
+class LinkedAccount(Base):
+    __tablename__ = "linked_accounts"
+    user_id = ref("users", cascade=True)
+    kind = val()
+    identifier = val(unique=True)
+    __table_args__ = (UniqueConstraint("user_id", "kind"),)
+
+
+class Personal(Base):
+    __tablename__ = "personal_library"
+    user_id = ref("users", cascade=True)
+    verified = val(Boolean, default=False)
+    progress = val(JSONB, default=dict)
+    memories = val(JSONB, default=dict)
+    __table_args__ = (UniqueConstraint("user_id"),)
+
+
 class MembershipEvent(Base):
     __tablename__ = "membership_events"
     user_id = ref("users")
@@ -79,6 +96,10 @@ class MembershipEvent(Base):
     kind = val()
     points = val(Integer)
     expires = Column(DateTime(timezone=True))
+    payment_id = Column(Text, unique=True)
+    amount = Column(Integer)
+    currency = Column(Text)
+    refunded = Column(Integer)
 
 
 class Notebook(Base):

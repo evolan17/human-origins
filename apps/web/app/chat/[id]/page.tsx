@@ -23,6 +23,7 @@ import { Portrait, PortraitCredit } from "../../shared";
 import Stages from "../../stages";
 import { Button } from "../../ui/button";
 import "./chat.css";
+import { Export, Memory } from "../../personal";
 import { Translate } from "../../translate";
 import { VoiceOptions } from "../../guide";
 import { Dictate, ReadAloud, T, Gloss, useEnglish } from "../../language";
@@ -246,6 +247,8 @@ function Content({ id }: { id: string }) {
         </small>
         <p>{p.bio}</p>
         <VoiceOptions slug={p.slug} />
+        {letters.length > 0 && <Export id={chat.id} />}
+        <Memory key={chat.id} id={chat.id} stage={chat.stage.id} />
         {profile && <Stages p={profile} compact current={chat.stage.id} />}
         <Link className="inline" href="/me">
           <T zh="历史对话" en="History" /> <ArrowUpRight size={16} />

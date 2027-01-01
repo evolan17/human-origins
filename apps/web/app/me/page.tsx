@@ -1,6 +1,7 @@
 "use client";
 import { useEnglish } from "../language";
 import History from "./history";
+import { Center } from "../personal";
 import Membership from "./membership";
 import { useMe, useStars } from "../shell";
 import { api } from "@origins/api";
@@ -58,6 +59,7 @@ export default function Me() {
         </Link>
       )}
       <Membership key={me.id} />
+      <Center key={"personal" + me.id} />
       <History uid={me.id} />
       <Link className="inline" href="/explore/roundtable">
         {en ? "My roundtables →" : "我的圆桌 →"}

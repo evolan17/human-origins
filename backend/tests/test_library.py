@@ -25,6 +25,7 @@ def test_relations():
     assert {(slugs[e["source"]], slugs[e["target"]]) for e in graph["edges"]} == {
         ("su-zhe", "su-shi"),
         ("sima-guang", "wang-anshi"),
+        ("zhang-juzheng", "qi-jiguang"),
     }
     assert all(e["claim"]["evidence"] for e in graph["edges"])
 
@@ -45,12 +46,12 @@ def test_timeline_and_trace():
     rows = c.get(
         "library/timeline?start=1800&end=1900&person=charles-darwin&person=abraham-lincoln"
     ).json()
-    assert {r["claim"]["event_start"] for r in rows} == {1859, 1863}
+    assert {r["claim"]["event_start"] for r in rows} == {1837, 1842, 1844, 1859, 1863}
 
 
 def test_map():
     points = client().get("library/places").json()
-    assert len(points) == 4
+    assert len(points) == 9
     assert all(
         abs(p["lat"]) <= 90 and abs(p["lon"]) <= 180 and p["record"]["claim"]["evidence"] for p in points
     )

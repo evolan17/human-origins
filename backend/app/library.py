@@ -9,7 +9,7 @@ from .auth import DB
 from .catalog import Card, Fact, Relation, Source, Topic, TopicNode, card, edition_view, fact
 from .db import Claim, Document, Edition, Evidence, Passage, Person, Setting, Version
 from .topics import entries, live, supported
-from .vectors import matches
+from .vectors import matches, vector
 
 router = APIRouter()
 
@@ -142,6 +142,12 @@ def trace(db: DB, q: str = Query(min_length=1, max_length=80)) -> Topic:
     edges = []
     for r in search(db, q):
         p = r.person
+        # A semantic near-neighbour alone does not establish a historical link.
+        words = vector(
+            " ".join([p.name, *p.aliases, r.claim.body, *(e.content for e in r.claim.evidence)])
+        )
+        if r.score < 1 and not vector(q).keys() & words.keys():
+            continue
         nodes[p.id] = TopicNode(id=p.id, code=p.slug, slug=p.slug, label=p.name)
         for proof in r.claim.evidence:
             eid = proof.edition_id

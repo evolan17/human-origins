@@ -2,9 +2,11 @@
 
 人间来处　·　与过去的人相遇，理解今天的世界。
 
-初始馆藏包括 25 位人物、35 份作品和文献、151 条附证据的主张。[新增十篇作品](docs/p0.md)的引文均可回到对应文库版本。提供[印刷术与知识传播](http://localhost:8080/origins/printing)、[北宋笔下的山水](http://localhost:8080/origins/landscapes)、[书信与墓志中的故人](http://localhost:8080/origins/letters)三个专题。所有馆藏数据由 PostgreSQL 提供。人物台词为 AI 模拟，事实与引文可回查原文。
+初始馆藏包括 25 位人物、83 个阶段、60 份作品和文献（含补读）、198 条附证据的主张。[新增十篇作品](docs/p0.md)的引文均可回到对应文库版本。提供[印刷术与知识传播](http://localhost:8080/origins/printing)、[北宋笔下的山水](http://localhost:8080/origins/landscapes)、[书信与墓志中的故人](http://localhost:8080/origins/letters)、[明代北防与用人](http://localhost:8080/origins/frontier)四个专题。所有馆藏数据由 PostgreSQL 提供。人物台词为 AI 模拟，事实与引文可回查原文。
 
 ## 新功能入口
+
+前往[历代分卷](http://localhost:8080/volumes)、[明史大事年表](http://localhost:8080/volumes/ming)、[十六帝世系](http://localhost:8080/ming/lineage)、[郑和航路](http://localhost:8080/ming/atlas)、[个人研读](http://localhost:8080/me)或[分卷工作台](http://localhost:8080/admin/studio)。本次升级的权限、可选登录方式、订阅、备份与测试记录见[分卷与研读验收说明](docs/volumes-and-study.md)。
 
 本轮新增的对话边界处理、知识图谱、行程回放、译文、音色、积分、支付及运维工具，详见[使用与验收说明](docs/dialogue-and-services.md)。已有会话固定原档案版本。要体验新版达尔文，可在[人物档案](http://localhost:8080/people/charles-darwin)选择 1859 年并新建会话。
 
@@ -89,7 +91,7 @@ docker compose exec -T agent-worker python -m app.smoke
 
 ### 数据和停止
 
-API 启动时自动迁移并补充缺失种子。原始目录版达尔文在满足[换版条件](docs/dialogue-and-services.md)时会保留原版并新增正文版，其他已有档案按 slug 跳过。以下命令也可单独执行。停止命令保留数据库卷。
+API 启动时自动迁移并补充缺失种子。原始目录版达尔文在满足[换版条件](docs/dialogue-and-services.md)时会保留原版并新增正文版。符合[补读条件](docs/volumes-and-study.md)的原始种子会新建档案版本。以下命令也可单独执行。停止命令保留数据库卷。
 
 ```powershell
 docker compose exec -T api alembic upgrade head

@@ -10,6 +10,16 @@ def test_portrait_lifecycle():
     u = client()
     account(u)
     p = u.get("persons/du-fu").json()
+
+    def locations():
+        return {
+            pt["name"]
+            for pt in u.get("library/places").json()
+            if pt["record"]["person"]["slug"] == "du-fu"
+        }
+
+    before = locations()
+    assert before
     base = "admin/persons/" + p["id"]
     raw = BytesIO()
     Image.new("RGB", (200, 250), "red").save(raw, "PNG")
@@ -37,6 +47,7 @@ def test_portrait_lifecycle():
     assert a.post(base + "/publish", json={}).status_code == 200
     assert u.get(public).status_code == 200
     assert u.get("persons/du-fu").json()["portrait"] == first
+    assert locations() == before
     stale = url
     url = draft()
     assert a.delete(stale).status_code == 409

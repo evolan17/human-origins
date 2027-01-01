@@ -1,0 +1,298 @@
+[
+  {
+    "slug": "ming",
+    "era": "明",
+    "title": "明史卷",
+    "intro": "从洪武到崇祯，以人物、事件与史料对读明代。",
+    "events": [
+      {
+        "year": 1368,
+        "theme": "政治",
+        "title": "应天建国",
+        "body": "朱元璋在应天称帝，洪武纪年开始。",
+        "slug": "",
+        "source": "故宫博物院 · 应天建国",
+        "url": "https://www.dpm.org.cn/explode/others/252442.html"
+      },
+      {
+        "year": 1392,
+        "theme": "政治",
+        "title": "册立皇太孙",
+        "body": "皇太子朱标去世，朱允炆随后被立为皇太孙。",
+        "slug": "",
+        "source": "故宫博物院 · 建文",
+        "url": "https://www.dpm.org.cn/court/lineage/226245.html"
+      },
+      {
+        "year": 1402,
+        "theme": "军事",
+        "title": "靖难之役的结局",
+        "body": "燕军入南京，朱棣即位。建文帝下落，故宫博物院条目记为不明。",
+        "slug": "",
+        "source": "故宫博物院 · 建文",
+        "url": "https://www.dpm.org.cn/court/lineage/226245.html"
+      },
+      {
+        "year": 1405,
+        "theme": "航海",
+        "title": "郑和首航",
+        "body": "郑和、王景弘等奉命通使西洋，先到占城。",
+        "slug": "zheng-he",
+        "source": "明史卷304 · 郑和传",
+        "url": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7304"
+      },
+      {
+        "year": 1406,
+        "theme": "文化",
+        "title": "营建北京宫殿",
+        "body": "永乐帝决定在北京营建宫殿，筹备物料。",
+        "slug": "",
+        "source": "故宫博物院 · 永乐",
+        "url": "https://www.dpm.org.cn/court/lineage/226257.html"
+      },
+      {
+        "year": 1411,
+        "theme": "政治",
+        "title": "朱瞻基为皇长孙",
+        "body": "永乐帝册立朱瞻基为皇长孙，安排讲习经史。",
+        "slug": "",
+        "source": "故宫博物院 · 宣德",
+        "url": "https://www.dpm.org.cn/court/lineage/226252.html"
+      },
+      {
+        "year": 1425,
+        "theme": "军事",
+        "title": "守备南京",
+        "body": "郑和率出海军士承担南京守备。",
+        "slug": "zheng-he",
+        "source": "明史卷304 · 郑和传",
+        "url": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7304"
+      },
+      {
+        "year": 1426,
+        "theme": "军事",
+        "title": "汉王之乱",
+        "body": "汉王起兵，宣德帝亲征平叛。",
+        "slug": "",
+        "source": "故宫博物院 · 宣德",
+        "url": "https://www.dpm.org.cn/court/lineage/226252.html"
+      },
+      {
+        "year": 1430,
+        "theme": "航海",
+        "title": "再奉远航之命",
+        "body": "郑和与王景弘再次奉命出使，目的地包括忽鲁谟斯。",
+        "slug": "zheng-he",
+        "source": "明史卷304 · 郑和传",
+        "url": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7304"
+      },
+      {
+        "year": 1441,
+        "theme": "经济",
+        "title": "仓粮与赈济",
+        "body": "于谦提出每年春天核实河南、山西缺粮人家，再发放仓粮。",
+        "slug": "yu-qian",
+        "source": "明史卷170 · 于谦传",
+        "url": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7170"
+      },
+      {
+        "year": 1449,
+        "theme": "军事",
+        "title": "土木之变",
+        "body": "英宗在土木兵败被俘。朱祁钰受命监国，后即位。",
+        "slug": "",
+        "source": "故宫博物院 · 景泰",
+        "url": "https://www.dpm.org.cn/court/lineage/226260.html"
+      },
+      {
+        "year": 1449,
+        "theme": "军事",
+        "title": "京师保卫战",
+        "body": "于谦反对南迁，在京师九门外布防，亲临德胜门外。",
+        "slug": "yu-qian",
+        "source": "明史卷170 · 于谦传",
+        "url": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7170"
+      },
+      {
+        "year": 1450,
+        "theme": "政治",
+        "title": "英宗还京",
+        "body": "朱祁镇回到北京，居于南宫。",
+        "slug": "",
+        "source": "故宫博物院 · 天顺",
+        "url": "https://www.dpm.org.cn/court/lineage/226253.html"
+      },
+      {
+        "year": 1457,
+        "theme": "政治",
+        "title": "夺门之变",
+        "body": "朱祁镇复位，改元天顺。",
+        "slug": "",
+        "source": "故宫博物院 · 天顺",
+        "url": "https://www.dpm.org.cn/court/lineage/226253.html"
+      },
+      {
+        "year": 1457,
+        "theme": "政治",
+        "title": "于谦遇害",
+        "body": "英宗复位后，于谦被捕下狱，随后被处死。",
+        "slug": "yu-qian",
+        "source": "明史卷170 · 于谦传",
+        "url": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7170"
+      },
+      {
+        "year": 1475,
+        "theme": "政治",
+        "title": "朱祐樘立储",
+        "body": "成化十一年，朱祐樘被立为皇太子。",
+        "slug": "",
+        "source": "故宫博物院 · 弘治",
+        "url": "https://www.dpm.org.cn/court/lineage/226266.html"
+      },
+      {
+        "year": 1489,
+        "theme": "经济",
+        "title": "开封治河",
+        "body": "黄河在开封决口，明孝宗派白昂带人修治。",
+        "slug": "",
+        "source": "故宫博物院 · 弘治",
+        "url": "https://www.dpm.org.cn/court/lineage/226266.html"
+      },
+      {
+        "year": 1521,
+        "theme": "政治",
+        "title": "嘉靖帝入继",
+        "body": "武宗无子，兴献王之子朱厚熜继位，次年改元。",
+        "slug": "",
+        "source": "故宫博物院 · 嘉靖",
+        "url": "https://www.dpm.org.cn/court/lineage/226241.html"
+      },
+      {
+        "year": 1547,
+        "theme": "文化",
+        "title": "张居正登第",
+        "body": "张居正进士及第，进入翰林研读朝廷典章。",
+        "slug": "zhang-juzheng",
+        "source": "明史卷213 · 张居正传",
+        "url": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7213"
+      },
+      {
+        "year": 1561,
+        "theme": "军事",
+        "title": "台州诸战",
+        "body": "《明史》记戚继光在台州一带九战皆捷。",
+        "slug": "qi-jiguang",
+        "source": "明史卷212 · 戚继光传",
+        "url": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B7212"
+      },
+      {
+        "year": 1562,
+        "theme": "军事",
+        "title": "援闽攻横屿",
+        "body": "戚继光部用草束填壕，攻取横屿。",
+        "slug": "qi-jiguang",
+        "source": "明史卷212 · 戚继光传",
+        "url": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B7212"
+      },
+      {
+        "year": 1568,
+        "theme": "军事",
+        "title": "三镇练兵",
+        "body": "戚继光受命主持蓟州、昌平和保定的练兵事务。",
+        "slug": "qi-jiguang",
+        "source": "明史卷212 · 戚继光传",
+        "url": "https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B7212"
+      },
+      {
+        "year": 1572,
+        "theme": "政治",
+        "title": "神宗即位",
+        "body": "朱翊钧继承帝位，次年起用万历年号。",
+        "slug": "",
+        "source": "故宫博物院 · 万历",
+        "url": "https://www.dpm.org.cn/court/lineage/226265.html"
+      },
+      {
+        "year": 1591,
+        "theme": "经济",
+        "title": "景德镇烧造",
+        "body": "故宫博物院记万历十九年景德镇御窑厂烧造瓷器二十余万件。",
+        "slug": "",
+        "source": "故宫博物院 · 万历",
+        "url": "https://www.dpm.org.cn/court/lineage/226265.html"
+      },
+      {
+        "year": 1597,
+        "theme": "文化",
+        "title": "徐光启乡试",
+        "body": "徐光启在乡试中取得第一名。",
+        "slug": "xu-guangqi",
+        "source": "明史卷251 · 徐光启传",
+        "url": "https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2/%E5%8D%B7251"
+      },
+      {
+        "year": 1601,
+        "theme": "政治",
+        "title": "朱常洛立储",
+        "body": "万历二十九年，朱常洛被立为皇太子。",
+        "slug": "",
+        "source": "故宫博物院 · 泰昌",
+        "url": "https://www.dpm.org.cn/court/lineage/226242.html"
+      },
+      {
+        "year": 1604,
+        "theme": "文化",
+        "title": "徐光启登第",
+        "body": "乡试后七年，徐光启中进士。",
+        "slug": "xu-guangqi",
+        "source": "明史卷251 · 徐光启传",
+        "url": "https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2/%E5%8D%B7251"
+      },
+      {
+        "year": 1615,
+        "theme": "政治",
+        "title": "梃击案",
+        "body": "张差闯入皇太子朱常洛所居东宫，引发梃击案。",
+        "slug": "",
+        "source": "故宫博物院 · 泰昌",
+        "url": "https://www.dpm.org.cn/court/lineage/226242.html"
+      },
+      {
+        "year": 1627,
+        "theme": "政治",
+        "title": "信王入继",
+        "body": "天启帝病重，召弟弟朱由检继位。",
+        "slug": "",
+        "source": "故宫博物院 · 崇祯",
+        "url": "https://www.dpm.org.cn/court/lineage/226246.html"
+      },
+      {
+        "year": 1631,
+        "theme": "文化",
+        "title": "进呈历书",
+        "body": "徐光启进呈《日躔历指》等历算著作。",
+        "slug": "xu-guangqi",
+        "source": "明史卷251 · 徐光启传",
+        "url": "https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2/%E5%8D%B7251"
+      },
+      {
+        "year": 1632,
+        "theme": "政治",
+        "title": "徐光启入阁",
+        "body": "徐光启兼东阁大学士，参与机务。",
+        "slug": "xu-guangqi",
+        "source": "明史卷251 · 徐光启传",
+        "url": "https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2/%E5%8D%B7251"
+      },
+      {
+        "year": 1644,
+        "theme": "军事",
+        "title": "北京陷落",
+        "body": "李自成军攻入北京，崇祯帝身亡。本卷纪年止于此，未包含南明。",
+        "slug": "",
+        "source": "故宫博物院 · 北京陷落",
+        "url": "https://www.dpm.org.cn/court/event/159873.html"
+      }
+    ]
+  }
+]

@@ -20,6 +20,8 @@ services:
       STRIPE_SECRET_KEY: ""
       STRIPE_WEBHOOK_SECRET: ""
       STRIPE_PRICE_ID: ""
+      SMTP_HOST: ""
+      IDENTITY_PEPPER: ""
   outbox-relay:
     environment: *test
   agent-worker:

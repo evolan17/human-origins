@@ -298,7 +298,8 @@ def seed():
         originals = {item["slug"]: item for item in items}
         for life in lives:
             seed_life(db, life, originals.get(life["slug"]))
-        index_claims(db)
+        from .readings import enrich
+
         glossary = json.loads(
             (Path(__file__).resolve().parents[2] / "seed" / "glosses.json").read_text("utf8")
         )
@@ -376,6 +377,12 @@ def seed():
             insert(
                 db, Setting, key="topic:landscapes", data={"draft": data, "live": data, "revision": 1}
             )
+        additions = enrich(db, root, items, lives)
+        from .volumes import seed_volumes
+
+        seed_volumes(db, root)
+        db.scalar(select(Setting).where(Setting.key == "glosses:en")).data = {**glossary, **additions}
+        index_claims(db)
 
 
 if __name__ == "__main__":

@@ -20,6 +20,24 @@ from workers.agent import celery
 from workers.relay import deliver
 
 
+def test_composed_turn():
+    from app.dialogue import compose_reply
+
+    memories = {"a": "我在阳山。", "b": "我在潮州。"}
+    sources = {"a": [{"id": "alpha"}], "b": [{"id": "beta"}]}
+    obj = {"claim_ids": ["b", "a"], "opening": "问得好。", "ask": "你想先听哪一件事呢？"}
+    turn = compose_reply(obj, memories, sources, [])
+    assert turn["text"] == "问得好。我在潮州。我在阳山。你想先听哪一件事呢？"
+    assert turn["citations"][0]["id"] == "beta"
+    assert compose_reply({**obj, "claim_ids": ["future"]}, memories, sources, []) is None
+    assert (
+        compose_reply(
+            {**obj, "opening": "我曾当皇帝。", "ask": "你见过电脑吗？"}, memories, sources, []
+        )["text"]
+        == "我在潮州。我在阳山。"
+    )
+
+
 def test_boundaries():
     with Session() as db:
 
@@ -290,9 +308,9 @@ def test_seeded_roles_over_socket(queue):
     cases = [
         ("su-shi", 0, "沙湖遇雨定风波", False, "沙湖"),
         ("li-qingzhao", 0, "1101成婚", False, "赵氏"),
-        ("li-qingzhao", 1, "成婚", True, "赵氏"),
-        ("bi-sheng", 0, "童年家庭", False, "证据不足"),
-        ("bi-sheng", 0, "活版胶泥方法", True, "梦溪笔谈"),
+        ("li-qingzhao", -1, "成婚", True, "赵氏"),
+        ("bi-sheng", -1, "童年家庭", False, "证据不足"),
+        ("bi-sheng", -1, "活版胶泥方法", True, "梦溪笔谈"),
         ("han-yu", 0, "从师求学", True, "师说"),
         ("tao-yuanming", 0, "村人为什么不知汉朝", True, "桃花源记"),
     ]
@@ -327,11 +345,11 @@ def test_ming_continuation(queue):
             assert ids and not (ids & cited)
             cited.update(ids)
             assert "南京" not in str(result) and "忽鲁谟斯" not in str(result)
-        assert len(cited) == 4
+        assert len(cited) == 5
 
 
 def test_future_then_overview(queue):
-    for stage in (0, 1):
+    for stage in (0, -1):
         c, cid, _ = setup_chat("charles-darwin", stage)
         with c.websocket_connect("ws://localhost:8080/api/v1/realtime") as ws:
             for q in (

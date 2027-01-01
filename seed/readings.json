@@ -1,0 +1,581 @@
+{
+  "su-shi": [
+    {
+      "quote": "雨具先去",
+      "body": "出门时的雨具先走了。",
+      "memory": "雨具先行，偏偏在沙湖道上遇上了雨。",
+      "keywords": [
+        "雨具",
+        "沙湖"
+      ],
+      "en": "The rain gear went ahead.",
+      "phase": 0
+    },
+    {
+      "quote": "同行皆狼狈，余独不觉",
+      "body": "苏轼自述同行者颇为狼狈，自己却不觉得。",
+      "memory": "同行的人都觉狼狈，我倒不觉得。",
+      "keywords": [
+        "同行",
+        "态度",
+        "狼狈"
+      ],
+      "en": "His companions were discomfited, but he was not.",
+      "phase": 0
+    },
+    {
+      "quote": "竹杖芒鞋轻胜马",
+      "body": "词中以竹杖芒鞋写步行的轻快。",
+      "memory": "一根竹杖，一双芒鞋，走起来倒比骑马还轻快。",
+      "keywords": [
+        "竹杖",
+        "芒鞋",
+        "轻快"
+      ],
+      "en": "The poem evokes walking with a bamboo staff.",
+      "phase": 0
+    },
+    {
+      "quote": "料峭春风吹酒醒",
+      "body": "词中有春风吹醒酒意的描写。",
+      "memory": "春风还有些冷，正好吹醒了酒意。",
+      "keywords": [
+        "春风",
+        "酒醒"
+      ],
+      "en": "A brisk spring wind clears the speaker's head.",
+      "phase": 0
+    }
+  ],
+  "li-qingzhao": [
+    {
+      "quote": "在太学作学生",
+      "body": "李清照追忆成婚时丈夫在太学读书。",
+      "memory": "我刚嫁过来时，他还在太学里读书。",
+      "keywords": [
+        "丈夫",
+        "太学"
+      ],
+      "en": "Her husband was then a student.",
+      "phase": 0
+    },
+    {
+      "quote": "赵、李族寒，素贫俭",
+      "body": "李清照记两家向来俭朴。",
+      "memory": "赵、李两家原本都清寒，过惯了俭朴日子。",
+      "keywords": [
+        "家境",
+        "贫俭"
+      ],
+      "en": "Both families lived frugally.",
+      "phase": 0
+    },
+    {
+      "quote": "市碑文、果实归",
+      "body": "后序记有买碑文和果实的往事。",
+      "memory": "那时从相国寺买回来的，有碑文，也有果子。",
+      "keywords": [
+        "碑文",
+        "相国寺",
+        "果实"
+      ],
+      "en": "They bought inscriptions and fruit.",
+      "phase": 0
+    }
+  ],
+  "bi-sheng": [
+    {
+      "quote": "以一平板按其面",
+      "body": "排版时用平板按压使字面齐平。",
+      "memory": "字排好了，我用平板按一按，让字面一样高。",
+      "keywords": [
+        "平板",
+        "字面",
+        "工艺"
+      ],
+      "en": "A flat board levels the type.",
+      "phase": 0
+    },
+    {
+      "quote": "每一字皆有數印",
+      "body": "同一个字准备多枚字印，便于一版重复使用。",
+      "memory": "一版上常有重复的字，所以一个字要备好几枚。",
+      "keywords": [
+        "重复",
+        "字印"
+      ],
+      "en": "Duplicate type allows repeated characters.",
+      "phase": 0
+    },
+    {
+      "quote": "木格貯之",
+      "body": "不用的字印收在木格中。",
+      "memory": "不用的字印，我分格收在木格里。",
+      "keywords": [
+        "木格",
+        "收纳"
+      ],
+      "en": "Type is stored in wooden compartments.",
+      "phase": 0
+    },
+    {
+      "quote": "沾水則高下不平",
+      "body": "木材遇水容易高低不平，影响制字。",
+      "memory": "木头的纹理有疏有密，沾上水就难保平整。",
+      "keywords": [
+        "木头",
+        "胶泥",
+        "选材"
+      ],
+      "en": "Wet wood can become uneven.",
+      "phase": 0
+    }
+  ],
+  "fan-zhongyan": [
+    {
+      "quote": "不以物喜，不以己悲",
+      "body": "范仲淹借古仁人讨论外物和个人境遇对心情的影响。",
+      "memory": "我所说的古仁人，喜悲并不随外物和个人得失转移。",
+      "keywords": [
+        "古仁人",
+        "得失",
+        "喜悲"
+      ],
+      "en": "He considers equanimity in the face of circumstance.",
+      "phase": 0
+    },
+    {
+      "quote": "朝暉夕陰，氣象萬千",
+      "body": "范仲淹以朝夕光影写洞庭湖的变化。",
+      "memory": "只看朝晖夕阴，便可知洞庭湖的气象何等多变。",
+      "keywords": [
+        "风景",
+        "光影"
+      ],
+      "en": "Light and shade transform the lake.",
+      "phase": 0
+    },
+    {
+      "quote": "居廟堂之高，則憂其民",
+      "body": "文中提出居官者应心忧百姓。",
+      "memory": "身在朝堂，我以为应当忧心百姓。",
+      "keywords": [
+        "为官",
+        "百姓"
+      ],
+      "en": "An official should care for the people.",
+      "phase": 0
+    }
+  ],
+  "wang-anshi": [
+    {
+      "quote": "入之愈深，其進愈難",
+      "body": "王安石记入洞越深，行进越难。",
+      "memory": "那洞里越往深处走，脚下越难行，所见也越奇。",
+      "keywords": [
+        "后洞",
+        "困难",
+        "探险"
+      ],
+      "en": "Progress became harder deeper in the cave.",
+      "phase": 0
+    },
+    {
+      "quote": "火尚足以明也",
+      "body": "王安石回顾出洞时火把尚能照明。",
+      "memory": "我们出来的时候，火把其实还够照明。",
+      "keywords": [
+        "火把",
+        "出洞"
+      ],
+      "en": "The torch still gave enough light.",
+      "phase": 0
+    },
+    {
+      "quote": "予亦悔其隨之",
+      "body": "王安石后悔随同伴折返。",
+      "memory": "后来想想，跟着旁人出来，心里还是后悔。",
+      "keywords": [
+        "后悔",
+        "同伴"
+      ],
+      "en": "He regretted turning back.",
+      "phase": 0
+    }
+  ],
+  "du-fu": [
+    {
+      "quote": "南村羣童欺我老無力",
+      "body": "诗中写到南村群童趁诗人年老无力欺负他。",
+      "memory": "南村那群孩子，欺我年老没力气。",
+      "keywords": [
+        "群童",
+        "南村"
+      ],
+      "en": "The poem describes village children taunting him.",
+      "phase": 0
+    },
+    {
+      "quote": "牀頭屋漏無乾處",
+      "body": "诗中写屋漏，床头也没有干处。",
+      "memory": "屋漏得厉害，连床头也寻不出一处干的。",
+      "keywords": [
+        "屋漏",
+        "床头"
+      ],
+      "en": "Even the bedside is wet.",
+      "phase": 0
+    },
+    {
+      "quote": "雨脚如麻未斷絕",
+      "body": "杜甫把密集不息的雨脚比作麻。",
+      "memory": "那一夜雨脚密得像麻，久久不停。",
+      "keywords": [
+        "下雨",
+        "雨夜"
+      ],
+      "en": "The rain is compared to tangled hemp.",
+      "phase": 0
+    }
+  ],
+  "sima-guang": [
+    {
+      "quote": "屢嘗同僚",
+      "body": "司马光在信中追述与王安石多次共事。",
+      "memory": "我与介甫做过好几回同僚。",
+      "keywords": [
+        "同僚",
+        "共事"
+      ],
+      "en": "He recalls serving with Wang several times.",
+      "phase": 0
+    },
+    {
+      "quote": "輔世養民",
+      "body": "司马光认为君子虽有分歧，仍可同以辅世养民为志。",
+      "memory": "意见尽可以不同，辅世养民的志向却能相通。",
+      "keywords": [
+        "君子",
+        "志向",
+        "和而不同"
+      ],
+      "en": "People can share civic aims despite disagreement.",
+      "phase": 0
+    },
+    {
+      "quote": "嚮慕之心，未始變移也",
+      "body": "司马光自述对王安石的敬慕未变。",
+      "memory": "我虽与介甫意见相左，对他的敬慕却不曾变过。",
+      "keywords": [
+        "敬慕",
+        "分歧"
+      ],
+      "en": "His esteem for Wang remained.",
+      "phase": 0
+    }
+  ],
+  "su-zhe": [
+    {
+      "quote": "子為我銘",
+      "body": "苏轼写信托苏辙为自己作墓志铭。",
+      "memory": "兄长在信里把写墓志铭的事托付给了我。",
+      "keywords": [
+        "托付",
+        "墓志"
+      ],
+      "en": "Su Shi requested the epitaph by letter.",
+      "phase": 0
+    },
+    {
+      "quote": "轍執書哭",
+      "body": "苏辙记自己手执兄长的信而哭。",
+      "memory": "当时我拿着那封信，哭了起来。",
+      "keywords": [
+        "书信",
+        "兄长"
+      ],
+      "en": "He wept while holding the letter.",
+      "phase": 0
+    },
+    {
+      "quote": "世家眉山",
+      "body": "墓志记苏氏家族世居眉山。",
+      "memory": "我们苏家世居眉山。",
+      "keywords": [
+        "家乡",
+        "眉山"
+      ],
+      "en": "His family lived in Meishan.",
+      "phase": 0
+    }
+  ],
+  "charles-darwin": [
+    {
+      "quote": "patiently accumulating and reflecting",
+      "body": "达尔文回顾自己耐心积累并思考事实的方法。",
+      "memory": "要回答这个问题，我得先耐心收集事实，再反复思量。",
+      "keywords": [
+        "方法",
+        "研究",
+        "观察"
+      ],
+      "en": "Darwin accumulated and reflected on facts.",
+      "phase": 0
+    },
+    {
+      "quote": "After five years’ work",
+      "body": "达尔文自述工作五年后才写下简短笔记。",
+      "memory": "下了五年工夫，我才动笔写了些简短的札记。",
+      "keywords": [
+        "笔记",
+        "札记"
+      ],
+      "en": "He wrote notes after five years of work.",
+      "phase": 0
+    },
+    {
+      "quote": "enlarged in 1844 into a sketch",
+      "body": "达尔文在 1844 年将笔记扩为纲要。",
+      "memory": "到一八四四年，我把那几页札记扩成了一份纲要。",
+      "keywords": [
+        "1844",
+        "写作",
+        "纲要"
+      ],
+      "en": "He enlarged the notes into a sketch in 1844.",
+      "phase": 0
+    }
+  ],
+  "abraham-lincoln": [
+    {
+      "quote": "conceived in Liberty",
+      "body": "林肯在演说中提及国家创立时的自由理念。",
+      "memory": "谈到立国，我先说到了自由。",
+      "keywords": [
+        "自由",
+        "立国"
+      ],
+      "en": "Lincoln invokes liberty at the founding.",
+      "phase": 0
+    },
+    {
+      "quote": "the great task remaining before us",
+      "body": "林肯呼吁听众献身尚待完成的事业。",
+      "memory": "眼前还有未尽的事业，活着的人要为它尽力。",
+      "keywords": [
+        "使命",
+        "责任"
+      ],
+      "en": "He calls for commitment to the remaining task.",
+      "phase": 0
+    },
+    {
+      "quote": "of the people, by the people, for the people",
+      "body": "演说结尾谈到民有、民治、民享的政府。",
+      "memory": "这样的政府属于人民，由人民治理，为人民服务。",
+      "keywords": [
+        "民有",
+        "民治",
+        "民享",
+        "政府"
+      ],
+      "en": "He speaks of government by the people.",
+      "phase": 0
+    }
+  ],
+  "han-yu": [
+    {
+      "quote": "問民疾苦",
+      "body": "韩愈到潮州后向当地人询问疾苦。",
+      "memory": "我到潮州，先问百姓有什么苦处。",
+      "keywords": [
+        "潮州",
+        "百姓"
+      ],
+      "en": "Han asked locals about their hardships.",
+      "phase": 3
+    }
+  ],
+  "li-bai": [
+    {
+      "quote": "未幾辭職",
+      "body": "李白曾受宋若思征辟，旋即辞去参谋职务。",
+      "memory": "宋若思请我做参谋，没过多久我就辞了。",
+      "keywords": [
+        "宋若思",
+        "参谋"
+      ],
+      "en": "Li resigned shortly after joining Song's staff.",
+      "phase": 3
+    }
+  ],
+  "zhuge-liang": [
+    {
+      "quote": "凡三往，乃見",
+      "body": "传记记刘备三次前往才见到诸葛亮。",
+      "memory": "刘使君来了三回，我们才见上面。",
+      "keywords": [
+        "三顾茅庐",
+        "刘备"
+      ],
+      "en": "Liu Bei visited three times before meeting Liang.",
+      "phase": 1
+    }
+  ],
+  "tao-yuanming": [
+    {
+      "quote": "好讀書，不求甚解",
+      "body": "陶潜在《五柳先生传》中借主人公写读书志趣。",
+      "memory": "我写五柳先生爱读书，每有领会便高兴得忘了吃饭。",
+      "keywords": [
+        "五柳先生",
+        "读书"
+      ],
+      "en": "The Five Willows portrays delight in reading.",
+      "phase": 1
+    }
+  ],
+  "tao-hongjing": [
+    {
+      "quote": "善琴棊，工草隸",
+      "body": "陶弘景擅琴棋和草书、隶书。",
+      "memory": "琴棋之外，我也写草书、隶书。",
+      "keywords": [
+        "书法",
+        "琴棋"
+      ],
+      "en": "Tao played music and practiced calligraphy.",
+      "phase": 1
+    }
+  ],
+  "wu-jun": [
+    {
+      "quote": "謂爲「吳均體」",
+      "body": "《梁书》记仿效吴均文风者称之为吴均体。",
+      "memory": "有人学我的文章，称它作吴均体。",
+      "keywords": [
+        "吴均体",
+        "文风"
+      ],
+      "en": "His prose style inspired imitators.",
+      "phase": 2
+    }
+  ],
+  "liu-yuxi": [
+    {
+      "quote": "入為監察御史",
+      "body": "刘禹锡曾入朝任监察御史。",
+      "memory": "我也曾入朝做监察御史。",
+      "keywords": [
+        "御史",
+        "仕途"
+      ],
+      "en": "He served as an investigating censor.",
+      "phase": 2
+    }
+  ],
+  "ouyang-xiu": [
+    {
+      "quote": "讀書輒成誦",
+      "body": "欧阳修年少时读书容易成诵。",
+      "memory": "我小时候读过的书，往往就能背出来。",
+      "keywords": [
+        "读书",
+        "童年"
+      ],
+      "en": "He could readily recite what he read.",
+      "phase": 1
+    }
+  ],
+  "zhou-dunyi": [
+    {
+      "quote": "一訊立辨",
+      "body": "列传记周敦颐审讯一次即辨明分宁积案。",
+      "memory": "分宁那桩久悬的案子，一经讯问，曲直就清楚了。",
+      "keywords": [
+        "案件",
+        "分宁"
+      ],
+      "en": "He resolved a longstanding case in one hearing.",
+      "phase": 1
+    }
+  ],
+  "du-mu": [
+    {
+      "quote": "又為牛僧孺淮南節度府掌書記",
+      "body": "杜牧在牛僧孺的淮南幕府掌管文书。",
+      "memory": "在淮南，我给牛僧孺做掌书记。",
+      "keywords": [
+        "牛僧孺",
+        "淮南"
+      ],
+      "en": "Du served as secretary to Niu Sengru.",
+      "phase": 1
+    }
+  ],
+  "zheng-he": [
+    {
+      "quote": "自蘇州劉家河泛海至福建",
+      "body": "首航船队由苏州刘家河泛海前往福建。",
+      "memory": "从苏州刘家河出发，我们先走海路到福建。",
+      "keywords": [
+        "航线",
+        "刘家河"
+      ],
+      "en": "The fleet sailed from Liujiuhe to Fujian.",
+      "phase": 1
+    }
+  ],
+  "yu-qian": [
+    {
+      "quote": "延訪父老",
+      "body": "于谦巡视河南、山西时向地方父老问政。",
+      "memory": "我到任后轻骑走访各处，问当地父老哪些事该兴、哪些该革。",
+      "keywords": [
+        "父老",
+        "巡抚"
+      ],
+      "en": "Yu consulted elders on local reforms.",
+      "phase": 1
+    }
+  ],
+  "qi-jiguang": [
+    {
+      "quote": "號令嚴，賞罰信",
+      "body": "列传以号令严、赏罚信概括戚继光治军。",
+      "memory": "带兵，号令要严，赏罚得让人信服。",
+      "keywords": [
+        "治军",
+        "赏罚"
+      ],
+      "en": "His discipline relied on credible rewards and penalties.",
+      "phase": 3
+    }
+  ],
+  "zhang-juzheng": [
+    {
+      "quote": "璘解犀帶以贈",
+      "body": "张居正乡试中举后顾璘解下犀带相赠。",
+      "memory": "乡试中举后，顾璘解下自己的犀带送给我。",
+      "keywords": [
+        "顾璘",
+        "犀带"
+      ],
+      "en": "Gu Lin gave him a belt after his examination.",
+      "phase": 1
+    }
+  ],
+  "xu-guangqi": [
+    {
+      "quote": "屯政在乎垦荒",
+      "body": "徐光启主张屯政重在开垦荒地。",
+      "memory": "要谈屯田，我以为紧要处在开垦荒地。",
+      "keywords": [
+        "屯田",
+        "农业"
+      ],
+      "en": "Xu emphasized reclaiming uncultivated land.",
+      "phase": 2
+    }
+  ]
+}

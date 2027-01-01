@@ -24,6 +24,8 @@
 
 ## 会员和支付
 
+下文记录早期单次支付版的验收。当前订阅、退款联动、支付核对和备份方法见[本次更新](volumes-and-study.md)。
+
 [我的馆藏](http://localhost:8080/me)提供积分与研读会员。默认使用 UTC 日历日，每日签到 10 分，70 分兑换 30 天。有效期可叠加。会员可编辑私人研读笔记，到期仍能阅读或清空。笔记并发修改有版本校验。原有免费功能不变。积分流水和笔记表由 [007 迁移](../backend/migrations/versions/007_membership.py) 创建。
 
 在线购买默认关闭。若启用，创建 Stripe 一次性价格，并在 API 环境中配置 STRIPE_SECRET_KEY、STRIPE_PRICE_ID 和 STRIPE_WEBHOOK_SECRET。先使用测试模式和对应的测试密钥。在 Stripe 后台把 HTTPS 回调指向公开域名下的 `/api/v1/payments/stripe`，订阅 `checkout.session.completed` 和 `checkout.session.async_payment_succeeded`。交易价格、币种与支付确认在 [Stripe Checkout](https://docs.stripe.com/api/checkout/sessions/create) 完成。API 通过[官方 SDK 核验原始回调签名](https://docs.stripe.com/webhooks/signature)，再取回会话核对支付状态、商品、数量及归属，按会话编号去重。浏览器跳转不会发放权益。暂不支持订阅、退款联动或对账后台。

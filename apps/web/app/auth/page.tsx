@@ -3,6 +3,8 @@ import { useEffect, useState, FormEvent } from "react";
 import { api } from "@origins/api";
 import { useEnglish } from "../language";
 import { Button } from "../ui/button";
+import { Recovery } from "../personal";
+import Linked from "../linked";
 export default function Auth() {
   const en = useEnglish();
   // Static HTML can appear before React has bound the mode and submit handlers.
@@ -91,6 +93,8 @@ export default function Auth() {
               : "还没有账号？注册"}
         </button>
       </form>
+      <Recovery />
+      {!register && ready && <Linked />}
     </main>
   );
 }

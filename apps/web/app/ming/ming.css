@@ -1,3 +1,41 @@
+.volumeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  color: var(--gold);
+  margin: 14px 0 26px;
+}
+.volumeLinks a:hover {
+  text-decoration: underline;
+}
+.reigns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 16px;
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+}
+.reigns a {
+  display: block;
+  padding: 24px;
+  background: linear-gradient(120deg, #193745e0, #101c2af2);
+  border-top: 1px solid var(--gold);
+  border-left: 3px solid #88392c;
+}
+.reigns a:hover {
+  background: #235061;
+}
+.reigns small {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+}
+.reigns h3 {
+  font: 600 24px/2 var(--serif);
+}
+.reigns p {
+  color: var(--muted);
+}
 .ming {
   --lacquer: #ad4332;
   background:

@@ -18,7 +18,7 @@ def test_lives():
         versions = db.scalars(
             select(Version).join(Person).where(Person.slug == "han-yu").order_by(Version.revision)
         ).all()
-        assert [v.state for v in versions] == ["historical", "published"]
+        assert [v.state for v in versions] == ["historical", "historical", "published"]
         assert len(db.scalars(select(Claim).where(Claim.version_id == versions[0].id)).all()) == 2
         lives = 0
         for p in c.get("persons").json():

@@ -180,6 +180,8 @@ def profile(db, p, v):
     stages = db.scalars(
         select(Stage).where(Stage.version_id == v.id).order_by(Stage.as_of_year, Stage.created_at)
     ).all()
+    if len(stages) > 1 and (stages[-1].boundary or "").startswith("read:"):
+        stages.insert(len(stages) - 2, stages.pop())
     claims = db.scalars(
         select(Claim)
         .where(Claim.version_id == v.id)

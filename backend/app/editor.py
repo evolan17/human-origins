@@ -21,6 +21,7 @@ from .db import (
     Passage,
     Person,
     Review,
+    Setting,
     Stage,
     Timeline,
     Version,
@@ -264,14 +265,52 @@ def fields(obj):
     }
 
 
-def make_draft(db, p):
+def rebind_links(db, mapping):
+    """Only exhibit links change. Conversation citations stay on the original edition."""
+    if not mapping:
+        return
+
+    def migrate(value):
+        if isinstance(value, dict):
+            return {k: mapping.get(v, v) if k == "claim_id" else migrate(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [migrate(v) for v in value]
+        return value
+
+    for setting in db.scalars(
+        select(Setting)
+        .where(Setting.key.in_(["atlas", "studio:maps"]) | Setting.key.like("topic:%"))
+        .order_by(Setting.key)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    ):
+        setting.data = migrate(setting.data)
+
+
+def rebind_unchanged(db, old, claims):
+    by_body = {c.body: c for c in claims if c.status == "verified"}
+
+    def proof(c):
+        return set(
+            db.execute(select(Evidence.passage_id, Evidence.relation).where(Evidence.claim_id == c.id))
+        )
+
+    mapping = {}
+    for c in db.scalars(select(Claim).where(Claim.version_id == old.id)):
+        other = by_body.get(c.body)
+        if other and fields(c) == fields(other) and proof(c) == proof(other):
+            mapping[str(c.id)] = str(other.id)
+    rebind_links(db, mapping)
+
+
+def make_draft(db, p, source=None):
     versions = db.scalars(
         select(Version).where(Version.person_id == p.id).order_by(Version.revision.desc())
     ).all()
-    old = versions[0]
+    old = source or versions[0]
     if old.state == "draft":
         return old
-    v = Version(**fields(old), revision=old.revision + 1, state="draft")
+    v = Version(**fields(old), revision=versions[0].revision + 1, state="draft")
     db.add(v)
     db.flush()
     for s in db.scalars(select(Stage).where(Stage.version_id == old.id).order_by(Stage.created_at)):
@@ -439,6 +478,7 @@ def publish(pid: UUID, data: Note, db: DB, user: Admin) -> Profile:
             reject("未知主张不可进入时间轴或专题")
     old = db.scalar(select(Version).where(Version.person_id == pid, Version.state == "published"))
     if old:
+        rebind_unchanged(db, old, claims)
         old.state = "historical"
         db.flush()
     v.state = "published"

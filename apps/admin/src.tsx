@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import Operations from "./operations";
+import Studio, { Versions } from "./studio";
 import PortraitEditor, { PreviewPortrait } from "./portrait";
 import Topics from "./topics";
 import IntakePanel from "./intake";
@@ -336,6 +337,7 @@ function Panel() {
     });
   }
   if (user === undefined) return <Spin fullscreen />;
+  if (user?.role === "editor") return <Studio editor />;
   if (user?.role !== "admin")
     return (
       <div
@@ -421,6 +423,7 @@ function Panel() {
             ["/sources", "史料库"],
             ["/intake", "采集与导入"],
             ["/topics", "专题管理"],
+            ["/studio", "分卷工作台"],
             ["/reviews", "审核日志"],
             ["/operations", "运营与模型"],
           ].map(([key, label]) => ({
@@ -429,7 +432,9 @@ function Panel() {
           }))}
         />
         <Card loading={busy && !persons.length}>
-          {path === "/intake" ? (
+          {path === "/studio" ? (
+            <Studio />
+          ) : path === "/intake" ? (
             <IntakePanel fields={<BookFields />} refresh={refresh} />
           ) : path === "/topics" ? (
             <Topics persons={persons} />
@@ -556,6 +561,7 @@ function Panel() {
                         >
                           编修档案
                         </Button>
+                        <Versions pid={p.id} refresh={refresh} />
                         <Popconfirm
                           title="归档后此人物不可公开访问，确认？"
                           onConfirm={() => remove("persons/" + p.id)}

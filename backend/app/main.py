@@ -9,18 +9,24 @@ from sqlalchemy import text
 
 from . import (
     auth,
+    billing,
+    biographer,
     catalog,
     conversations,
     editor,
+    identities,
     intake,
     library,
     membership,
     operations,
+    personal,
     portraits,
     realtime,
     roundtable,
+    studio,
     topics,
     translation,
+    volumes,
 )
 
 app = FastAPI(
@@ -33,14 +39,20 @@ def mount(router):
 
 
 mount(auth.router)
+mount(billing.router)
+mount(biographer.router)
 mount(catalog.router)
 mount(editor.router)
 mount(intake.router)
 mount(operations.router)
+mount(personal.router)
+mount(identities.router)
 mount(portraits.router)
 mount(topics.router)
 mount(translation.router)
 mount(library.router)
+mount(volumes.router)
+mount(studio.router)
 mount(membership.router)
 app.include_router(membership.callbacks, prefix="/api/v1")
 mount(conversations.router)

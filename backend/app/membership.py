@@ -11,7 +11,7 @@ from sqlalchemy import func, select
 
 from .auth import DB, Member, limited, origin
 from .db import MembershipEvent as Event
-from .db import Notebook, User, now
+from .db import Notebook, Setting, User, now
 
 router = APIRouter(prefix="/membership")
 callbacks = APIRouter()
@@ -21,6 +21,7 @@ REWARD = 10
 
 
 class MemberEntry(BaseModel):
+    refunded: int | None = None
     kind: str
     points: int
     created_at: datetime
@@ -32,6 +33,8 @@ class Membership(BaseModel):
     expires: datetime | None
     active: bool
     checkout: bool
+    subscription: bool
+    portal: bool
     reward: int = REWARD
     cost: int = COST
     days: int = DAYS
@@ -61,7 +64,9 @@ def checkin_id(uid):
 
 def balance(db, uid):
     points, expires = db.execute(
-        select(func.sum(Event.points), func.max(Event.expires)).where(Event.user_id == uid)
+        select(func.sum(Event.points), func.max(Event.expires)).where(
+            Event.user_id == uid, (Event.amount.is_(None)) | (Event.refunded < Event.amount)
+        )
     ).one()
     return points or 0, expires
 
@@ -79,6 +84,8 @@ def status(db: DB, user: Member) -> Membership:
         expires=expires,
         active=bool(expires and expires > now()),
         checkout=configured(),
+        subscription=configured() and os.getenv("STRIPE_SUBSCRIPTION_PRICE_ID", "").startswith("price_"),
+        portal=bool(db.scalar(select(Setting.id).where(Setting.key == "customer:" + str(user.id)))),
         recent=[MemberEntry.model_validate(r, from_attributes=True) for r in recent],
         notebook=note.body if note else "",
         revision=note.revision if note else 0,
@@ -100,7 +107,7 @@ def checkin(db: DB, user: Member) -> Membership:
     return status(db, user)
 
 
-def grant(db, uid, reference, paid):
+def grant(db, uid, reference, paid, *, until=None, payment=None, amount=None, currency=None):
     lock(db, uid)
     if db.scalar(select(Event.id).where(Event.reference == reference)):
         return
@@ -112,12 +119,19 @@ def grant(db, uid, reference, paid):
         Event(
             user_id=uid,
             reference=reference,
-            kind="checkout" if paid else "redeem",
+            kind="subscription" if until else "checkout" if paid else "redeem",
             points=0 if paid else -COST,
-            expires=max(start, expires or start) + timedelta(days=DAYS),
+            expires=until or max(start, expires or start) + timedelta(days=DAYS),
+            payment_id=payment,
+            amount=amount,
+            currency=currency,
+            refunded=0 if amount else None,
         )
     )
-    db.commit()
+    if payment:
+        db.flush()
+    else:
+        db.commit()
 
 
 class Redemption(BaseModel):
@@ -148,12 +162,30 @@ def write_note(data: MemberNote, db: DB, user: Member) -> Membership:
     return status(db, user)
 
 
-def sessions():
+def service():
     return stripe.StripeClient(
         os.environ["STRIPE_SECRET_KEY"],
         http_client=stripe.RequestsClient(timeout=10),
         max_network_retries=0,
-    ).v1.checkout.sessions
+    ).v1
+
+
+def sessions():
+    return service().checkout.sessions
+
+
+def payment_methods():
+    selected = list(
+        dict.fromkeys(x.strip() for x in os.getenv("STRIPE_PAYMENT_METHODS", "").split(",") if x.strip())
+    )
+    if not selected:
+        return {}
+    if set(selected) - {"card", "alipay", "wechat_pay"}:
+        raise HTTPException(503, "支付方式配置有误")
+    params = {"payment_method_types": selected}
+    if "wechat_pay" in selected:
+        params["payment_method_options"] = {"wechat_pay": {"client": "web"}}
+    return params
 
 
 @router.post("/checkout")
@@ -165,6 +197,7 @@ def checkout(user: Member, data: Redemption) -> str:
         result = sessions().create(
             {
                 "mode": "payment",
+                **payment_methods(),
                 "line_items": [{"price": os.environ["STRIPE_PRICE_ID"], "quantity": 1}],
                 "metadata": {"product": "origins-membership-30"},
                 "client_reference_id": str(user.id),
@@ -189,6 +222,10 @@ async def verified_session(request: Request):
             request.headers.get("stripe-signature", ""),
             os.environ["STRIPE_WEBHOOK_SECRET"],
         )
+        if event.type == "invoice.paid":
+            return "invoice:" + event.data.object.id
+        if event.type == "charge.refunded":
+            return "refund:" + event.data.object.id
         if event.type not in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
             return None
         item = event.data.object
@@ -203,7 +240,13 @@ async def verified_session(request: Request):
 def settle(db: DB, sid: str | None = Depends(verified_session)) -> bool:
     if not sid:
         return True
+    from .billing import refund, settle_invoice, verify_payment
+
     try:
+        if sid.startswith("invoice:"):
+            return settle_invoice(db, sid[8:])
+        if sid.startswith("refund:"):
+            return refund(db, sid[7:])
         session = sessions().retrieve(sid, {"expand": ["line_items"]})
         if session.payment_status != "paid":
             return True
@@ -221,9 +264,11 @@ def settle(db: DB, sid: str | None = Depends(verified_session)) -> bool:
         ):
             raise ValueError
         uid = UUID(session.client_reference_id)
+        verify_payment(
+            db, uid, "stripe:" + sid, session.payment_intent, session.amount_total, session.currency
+        )
     except stripe.StripeError:
         raise HTTPException(502, "无法核对订单")
     except AttributeError, TypeError, ValueError, KeyError:
         raise HTTPException(400, "订单不匹配")
-    grant(db, uid, "stripe:" + sid, True)
     return True

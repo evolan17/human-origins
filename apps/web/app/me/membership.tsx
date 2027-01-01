@@ -32,14 +32,25 @@ export default function Membership() {
     };
   }, []);
   async function act(
-    action: "checkin" | "redeem" | "note" | "checkout" | "refresh",
+    action:
+      | "checkin"
+      | "redeem"
+      | "note"
+      | "checkout"
+      | "refresh"
+      | "subscribe"
+      | "portal",
     body = note,
   ) {
     wait(true);
     fail("");
     try {
       const path = "/membership/" + action;
-      if (action === "checkout") {
+      if (
+        action === "checkout" ||
+        action === "subscribe" ||
+        action === "portal"
+      ) {
         const url = await api<string>(path, "POST", {
           request_id: crypto.randomUUID(),
         });
@@ -134,6 +145,27 @@ export default function Membership() {
         >
           <T zh="积分兑换会员" en="Redeem points" />
         </Button>
+        {data.subscription && (
+          <Button
+            disabled={busy}
+            variant="outline"
+            onClick={() => act("subscribe")}
+          >
+            <T
+              zh="自动续订 · 前往 Stripe 查看周期与价格"
+              en="Recurring plan · View on Stripe"
+            />
+          </Button>
+        )}
+        {data.portal && (
+          <Button
+            disabled={busy}
+            variant="outline"
+            onClick={() => act("portal")}
+          >
+            <T zh="管理订阅与取消续订" en="Manage or cancel subscription" />
+          </Button>
+        )}
         {data.checkout && (
           <Button
             disabled={busy}
@@ -147,6 +179,11 @@ export default function Membership() {
           </Button>
         )}
       </div>
+      {data.subscription && (
+        <p className="note">
+          订阅权益截至账单周期末，重叠时间不重复累计。关闭续订请前往订阅管理。
+        </p>
+      )}
       {error && <p role="alert">{error}</p>}
       {(data.active || data.notebook) && (
         <div>
@@ -193,6 +230,8 @@ export default function Membership() {
               {new Date(x.created_at).toLocaleString(en ? "en" : "zh-CN")}　
               {x.kind === "checkin" ? (
                 <T zh="签到" en="Check-in" />
+              ) : x.kind === "subscription" ? (
+                <T zh="订阅账单" en="Subscription" />
               ) : x.kind === "checkout" ? (
                 <T zh="购买会员" en="Pass purchase" />
               ) : (
@@ -200,6 +239,9 @@ export default function Membership() {
               )}
               　{x.points > 0 ? "+" : ""}
               {x.points}
+              {!!x.refunded && (
+                <T zh=" · 有退款记录" en=" · Refunded in part or full" />
+              )}
             </p>
           ))}
         </details>

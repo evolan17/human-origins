@@ -1,4 +1,5 @@
 import Stages from "../../stages";
+import { SaveReading } from "../../personal";
 import { Gloss } from "../../language";
 import Link from "next/link";
 import { Profile } from "@origins/api";
@@ -50,6 +51,7 @@ export default async function Page(props: Props) {
           <div className="flex flex-wrap items-end gap-3">
             <Stages p={p} current={(await props.searchParams).stage} />
             <Star id={p.id} />
+            <SaveReading slug={p.slug} />
           </div>
         </div>
       </section>
